@@ -233,6 +233,69 @@ ol.install-steps b{color:var(--dark)}
   .cat-row{grid-template-columns:96px 1fr 84px}
   .app-header .hide-mobile{display:none}
 }
+
+/* ---------- UI/UX v1.1.0 (prévia aprovada) ---------- */
+.version-badge{font-size:.78rem;font-weight:700;color:#9fc4b6;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.hero-balance{background:var(--dark);color:#fff;border-radius:20px;padding:22px;margin-bottom:14px}
+.hero-balance .hb-top{display:flex;align-items:center;gap:10px}
+.hero-balance .hb-label{color:#9fc4b6;font-weight:700}
+.hide-btn{margin-left:auto;background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;min-height:44px}
+.hide-btn:hover{border-color:#fff}
+.hero-balance .hb-value{font-size:2.6rem;font-weight:800;line-height:1.1;margin:8px 0 12px;letter-spacing:-.5px}
+.flow-lines{display:grid;gap:6px;font-size:1.05rem;font-weight:700}
+.flow-lines .in{color:#4ade9e}.flow-lines .out{color:#ff9d9f}
+.hero-balance .hb-sub{color:#cfe6da;margin-top:14px;font-size:.94rem;line-height:1.6}
+.spent-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.spent-box b{font-size:1.02rem}
+.spent-box .bar{height:14px;margin:12px 0 8px}
+.spent-box small{color:var(--muted);font-weight:600}
+.due-tag{display:inline-block;font-size:.78rem;font-weight:800;border-radius:999px;padding:4px 10px;margin-top:4px}
+.due-tag.today{background:var(--red-soft);color:#b4232a}
+.due-tag.soon{background:var(--amber-soft);color:#8a5a00}
+.due-tag.ok{background:#eef3f0;color:#43564d}
+.due-tag.over{background:var(--red);color:#fff}
+.pay-btn{border:0;background:transparent;color:var(--green-d);font-weight:800;font-size:1rem;padding:12px 8px;min-height:48px;white-space:nowrap}
+.pay-btn:hover{text-decoration:underline}
+.amount-wrap{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:16px;padding:6px 16px;background:#fff}
+.amount-wrap span{font-size:1.4rem;font-weight:800;color:var(--muted)}
+.amount-wrap input{border:0!important;outline:none;font-size:2rem;font-weight:800;padding:10px 0!important;min-height:60px!important;width:100%}
+.amount-wrap:focus-within{outline:2px solid var(--green);border-color:var(--green)}
+.cat-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cat-chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:11px 18px;font-weight:700;color:var(--ink);min-height:48px}
+.cat-chip.active{background:var(--green-d);border-color:var(--green-d);color:#fff}
+.seg.pill{background:#eef3f0;border-radius:999px;padding:5px;gap:5px}
+.seg.pill button{border:0;background:transparent;border-radius:999px;min-height:50px}
+.seg.pill button.on-desp{background:#fff;color:#b4232a;box-shadow:0 2px 8px rgba(6,35,28,.14)}
+.seg.pill button.on-rec{background:#fff;color:var(--green-d);box-shadow:0 2px 8px rgba(6,35,28,.14)}
+.card-hero{background:var(--dark);color:#fff;border-radius:20px;padding:22px;margin-bottom:14px}
+.card-hero .ch-label{color:#9fc4b6;font-weight:700}
+.card-hero .ch-value{font-size:2.3rem;font-weight:800;margin:8px 0}
+.card-hero .ch-sub{color:#cfe6da;line-height:1.65}
+.card-hero .bar{background:rgba(255,255,255,.22);height:12px;margin:14px 0 10px}
+.card-hero .ch-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.card-hero .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.report-cat{padding:10px 0}
+.report-cat .rc-top{display:flex;gap:10px;align-items:baseline}
+.report-cat .rc-top b{flex:1}
+.report-cat .bar{height:12px;margin-top:8px}
+.report-cat small{color:var(--muted);font-weight:600}
+.backup-card{background:#fff8e6;border:1.5px solid #f0dcae;border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.backup-card h3{margin-bottom:8px}
+.backup-card p{color:#5c4a12;line-height:1.6;margin-bottom:14px}
+.backup-actions{display:flex;gap:10px;flex-wrap:wrap}
+.backup-actions .btn{flex:1;min-height:52px}
+.btn-big{min-height:56px;font-size:1.05rem;width:100%}
+.pix-summary{display:grid;gap:8px;background:#f2f8f4;border:1px solid #cfe6da;border-radius:14px;padding:16px;margin-bottom:14px}
+.pix-summary .ps-row{display:flex;gap:10px}
+.pix-summary .ps-row span{color:var(--muted);font-weight:600;flex:1}
+.pix-summary .ps-row b{text-align:right}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.bottom-nav button{position:relative}
+.bottom-nav button.active::before{content:"";position:absolute;inset:2px 6px;background:var(--green-soft);border-radius:999px;z-index:-1}
+.bottom-nav .nav-launch{color:var(--green-d)}
+.bottom-nav .nav-launch .plus{width:52px;height:52px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:1.7rem;line-height:1;margin-top:-26px;box-shadow:0 10px 22px rgba(0,168,107,.45);border:3px solid #fff}
+@media(max-width:760px){.fab{display:none}.hero-balance .hb-value{font-size:2.25rem}.bottom-nav button{min-width:60px;flex:1}}
+
 @media(max-width:420px){.features{grid-template-columns:1fr 1fr;gap:10px}.feature{padding:16px}}
 </style>
 </head>
@@ -280,10 +343,10 @@ ol.install-steps b{color:var(--dark)}
             <div class="phone-body">
               <div class="mini-card"><span class="dot g"></span>Receitas<small>exemplo</small></div>
               <div class="mini-card"><span class="dot r"></span>Despesas<small>exemplo</small></div>
-              <div class="mini-note pix"><b>Pix por print</b><span>Manda o comprovante e a despesa entra sozinha.</span></div>
+              <div class="mini-note pix"><b>Pix por print</b><span>Manda o comprovante, confere e confirma o lançamento.</span></div>
               <div class="mini-note fix"><b>Fixas e parceladas</b><span>Cadastra uma vez, os próximos meses se geram.</span></div>
             </div>
-            <div class="phone-nav"><b>Início</b><span>Lançar</span><span>Contas</span><span>Metas</span></div>
+            <div class="phone-nav"><b>Início</b><span>Contas</span><span>Lançar</span><span>Relatórios</span><span>Mais</span></div>
           </div>
         </div>
       </div>
@@ -354,7 +417,7 @@ ol.install-steps b{color:var(--dark)}
     <section class="wrap">
       <div class="cta-band">
         <h2>Comece agora, leva um minuto.</h2>
-        <p>Abra o Meu Bolso, informe o saldo da sua conta e lance a primeira despesa — ou mande um print de Pix e veja ele lançar sozinho.</p>
+        <p>Abra o Meu Bolso, informe o saldo da sua conta e lance a primeira despesa — ou mande um print de Pix, confira os dados e confirme o lançamento.</p>
         <button class="btn btn-green btn-hero" data-install>Instalar / Abrir Meu Bolso</button>
       </div>
     </section>
@@ -364,7 +427,7 @@ ol.install-steps b{color:var(--dark)}
     <div class="wrap">
       <a class="logo" href="#" onclick="return false"><span class="mark">R$</span>Meu Bolso</a>
       <span>Seus dados ficam só no seu aparelho.</span>
-      <span style="margin-left:auto">Versão 1.0.0</span>
+      <span style="margin-left:auto">Versão 1.1.0</span>
     </div>
   </footer>
 </div>
@@ -373,7 +436,7 @@ ol.install-steps b{color:var(--dark)}
 <div id="appView" hidden>
   <header class="app-header">
     <div class="wrap">
-      <span class="logo"><span class="mark">R$</span>Meu Bolso</span>
+      <span class="logo"><span class="mark">R$</span>Meu Bolso</span><span class="version-badge">v1.1.0</span>
       <span class="spacer"></span>
       <button class="btn btn-ghost btn-sm hide-mobile" data-install-help>Instalar no celular</button>
       <button class="btn btn-ghost btn-sm" id="backToSite">Voltar ao site</button>
@@ -434,14 +497,102 @@ function addMonthsISO(iso,n){
 }
 function normText(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim()}
 
+
+function daysUntil(iso){
+  var a=new Date(todayISO()+"T12:00:00"),b=new Date(iso+"T12:00:00");
+  return Math.round((b-a)/86400000);
+}
+function dueInfo(iso){
+  var d=daysUntil(iso);
+  if(d<0)return{cls:"over",label:d===-1?"venceu ontem":"vencido há "+(-d)+" dias"};
+  if(d===0)return{cls:"today",label:"vence hoje"};
+  if(d===1)return{cls:"soon",label:"vence amanhã"};
+  if(d<=7)return{cls:"soon",label:"em "+d+" dias"};
+  return{cls:"ok",label:"em "+d+" dias"};
+}
+function relDate(iso){
+  var d=daysUntil(iso);
+  if(d===0)return"hoje";if(d===-1)return"ontem";if(d===1)return"amanhã";
+  return dateBR(iso);
+}
+function nextDayOfMonth(day){
+  var t=new Date(),y=t.getFullYear(),m=t.getMonth();
+  function mk(yy,mm){var last=new Date(yy,mm+1,0).getDate();return yy+"-"+pad(mm+1)+"-"+pad(Math.min(day,last))}
+  var cur=mk(y,m);
+  if(cur>=todayISO())return cur;
+  var n=new Date(y,m+1,1);return mk(n.getFullYear(),n.getMonth());
+}
+function prazoLabel(iso,verb){
+  var d=daysUntil(iso);
+  if(d===0)return verb+" hoje";
+  if(d===1)return verb+" amanhã";
+  return verb+" em "+d+" dias";
+}
+function masked(v){return db.prefs&&db.prefs.hideBalance?"R$ ••••":fmt(v)}
+function backupAgeText(){
+  if(!db.lastBackupAt)return"Você ainda não baixou backup neste aparelho.";
+  var d=daysUntil(String(db.lastBackupAt).slice(0,10));
+  var when=d===0?"hoje":d===-1?"ontem":"há "+(-d)+" dias";
+  return"Último backup: "+when+" ("+dateBR(String(db.lastBackupAt).slice(0,10))+").";
+}
+function backupStale(){
+  if(!db.txs.length)return false;
+  if(!db.lastBackupAt)return true;
+  return daysUntil(String(db.lastBackupAt).slice(0,10))<=-7;
+}
+function backupCardHTML(){
+  return '<div class="backup-card"><h3>Backup dos seus dados</h3>'+
+  '<p>'+backupAgeText()+
+  (backupStale()?" <b>Está na hora de baixar um novo</b> — o backup é a única cópia, porque os dados ficam só neste aparelho, sem login.":
+   " Os dados ficam só neste aparelho, sem login: o backup é a sua cópia de segurança.")+'</p>'+
+  '<div class="backup-actions"><button class="btn btn-green" id="backupDown">Baixar backup</button>'+
+  '<button class="btn btn-ghost" id="backupUp">Restaurar</button></div></div>';
+}
+function recInfoLabel(t){
+  if(!t.recurringId)return"";
+  var r=recById(t.recurringId);if(!r)return"";
+  if(r.kind==="parcelada"){
+    var n=t.occurrenceKey?String(t.occurrenceKey).split(":p")[1]:"";
+    return"parcelada"+(n?" · parcela "+n+"/"+r.installments:"");
+  }
+  return"fixa · todo dia "+Number(r.startDate.slice(8,10));
+}
+function dueRowHTML(t){
+  var di=dueInfo(t.date),info=recInfoLabel(t);
+  return '<div class="row"><div class="grow"><div class="t">'+esc(t.desc)+'</div>'+
+    '<span class="due-tag '+di.cls+'">'+di.label+'</span>'+
+    '<div class="s">'+dateBR(t.date)+(info?" · "+info:"")+" · "+esc(t.category)+"</div></div>"+
+    '<span class="amt '+(t.type==="receita"?"pos":"neg")+'">'+(t.type==="receita"?"+":"−")+" "+fmt(t.amount)+"</span>"+
+    '<button class="pay-btn" data-pay-tx="'+t.id+'">'+(t.type==="receita"?"Receber":"Pagar")+" ›</button></div>";
+}
+function upcomingDues(limit){
+  var horizon=addMonthsISO(todayISO(),1);
+  var items=db.txs.filter(function(t){return !t.paid&&t.date<=horizon})
+    .map(function(t){return{date:t.date,html:dueRowHTML(t)}});
+  db.cards.forEach(function(c){
+    var used=cardUsed(c);if(!(used>0))return;
+    var close=nextDayOfMonth(c.closingDay),due=nextDayOfMonth(c.dueDay);
+    var when=close<due?close:due;
+    if(when>horizon)return;
+    var di=dueInfo(due);
+    items.push({date:when,html:'<div class="row"><div class="grow"><div class="t">'+esc(c.name)+' · fatura</div>'+
+      '<span class="due-tag '+(daysUntil(close)<=3?"soon":"ok")+'">'+prazoLabel(close,"fecha")+'</span>'+
+      '<div class="s">Vence dia '+c.dueDay+" ("+di.label+")</div></div>"+
+      '<span class="amt neg">− '+fmt(used)+"</span>"+
+      '<button class="pay-btn" data-pay-invoice="'+c.id+'">Pagar ›</button></div>'});
+  });
+  return items.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}).slice(0,limit||6);
+}
+
 /* ================= dados ================= */
 var LS_KEY="meu-bolso-v1";
+var APP_VERSION="1.1.0";
 var CATEGORIES=["Moradia","Alimentação","Transporte","Saúde","Educação","Lazer","Compras","Contas e serviços","Cartão de crédito","Salário","Outras receitas","Outros"];
 function emptyDB(){
   return {
     accounts:[{id:"conta-principal",name:"Conta principal",initial:0},{id:"dinheiro",name:"Dinheiro",initial:0}],
     cards:[],txs:[],recurring:[],goals:[],
-    learned:{},deletedOccurrences:[]
+    learned:{},deletedOccurrences:[],lastBackupAt:null,prefs:{notify2days:false,hideBalance:false}
   };
 }
 var db=loadDB();
@@ -451,6 +602,7 @@ function loadDB(){
     if(!raw)return emptyDB();
     var d=JSON.parse(raw),e=emptyDB();
     for(var k in e)if(d[k]==null)d[k]=e[k];
+    d.prefs=Object.assign({},e.prefs,d.prefs||{});
     return d;
   }catch(err){return emptyDB()}
 }
@@ -523,23 +675,29 @@ function renderNav(){
   $("#sideNav").innerHTML=TABS.map(function(t){
     return '<button data-tab="'+t.id+'" class="'+(ui.tab===t.id?"active":"")+'">'+tabIcon(t)+t.label+"</button>";
   }).join("");
-  var mobile=["inicio","lancamentos","contas","fixas","metas"];
-  $("#bottomNav").innerHTML=mobile.map(function(id){
+  function navBtn(id){
     var t=TABS.filter(function(x){return x.id===id})[0];
-    return '<button data-tab="'+t.id+'" class="'+(ui.tab===t.id?"active":"")+'">'+tabIcon(t)+t.label+"</button>";
-  }).join("")+'<button data-tab="mais" class="'+(["relatorios","ajustes"].indexOf(ui.tab)>-1?"active":"")+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais</button>';
+    return '<button data-tab="'+t.id+'" class="'+(ui.tab===t.id?"active":"")+'" aria-current="'+(ui.tab===t.id?"page":"false")+'">'+tabIcon(t)+t.label+"</button>";
+  }
+  $("#bottomNav").innerHTML=navBtn("inicio")+navBtn("contas")+
+    '<button data-tab="lancar" class="nav-launch" aria-label="Lançar"><span class="plus">+</span>Lançar</button>'+
+    navBtn("relatorios")+
+    '<button data-tab="mais" class="'+(["lancamentos","fixas","metas","ajustes"].indexOf(ui.tab)>-1?"active":"")+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais</button>';
   $$("[data-tab]").forEach(function(b){
     b.onclick=function(){
       if(b.dataset.tab==="mais")return openMore();
+      if(b.dataset.tab==="lancar")return openQuickAdd();
       ui.tab=b.dataset.tab;render();
       window.scrollTo(0,0);
     };
   });
 }
 function openMore(){
-  openModal('<h3>Mais opções</h3><p class="hint">Relatórios, backup e ajustes do Meu Bolso.</p>'+
+  openModal('<h3>Mais opções</h3><p class="hint">Lançamentos, fixas, metas, backup e ajustes do Meu Bolso.</p>'+
     '<div class="quick">'+
-    '<button data-more="relatorios"><span class="ic b" style="background:var(--blue)">'+tabIcon(TABS[5])+'</span><span>Relatórios<small>Gráficos por categoria e mês, exportar CSV</small></span></button>'+
+    '<button data-more="lancamentos"><span class="ic" style="background:var(--green-d)">'+tabIcon(TABS[1])+'</span><span>Lançamentos<small>Todos os lançamentos do mês, com busca</small></span></button>'+
+    '<button data-more="fixas"><span class="ic" style="background:#f5a623">'+tabIcon(TABS[3])+'</span><span>Fixas e parceladas<small>Recorrências que geram os próximos meses</small></span></button>'+
+    '<button data-more="metas"><span class="ic" style="background:var(--purple)">'+tabIcon(TABS[4])+'</span><span>Metas<small>Quanto já juntou e quanto falta</small></span></button>'+
     '<button data-more="ajustes"><span class="ic" style="background:var(--dark)">'+tabIcon(TABS[6])+'</span><span>Ajustes e backup<small>Baixar, restaurar ou apagar tudo</small></span></button>'+
     '<button data-more="instalar"><span class="ic g" style="background:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span><span>Instalar no celular<small>Adicionar à tela inicial</small></span></button>'+
     "</div>");
@@ -551,8 +709,6 @@ function openMore(){
     };
   });
 }
-
-/* ================= cálculos ================= */
 function monthTxs(ym){return db.txs.filter(function(t){return monthOf(t.date)===ym})}
 function sum(list){return list.reduce(function(s,t){return s+Number(t.amount||0)},0)}
 function accountBalance(acc){
@@ -634,29 +790,50 @@ function viewInicio(){
   var desp=sum(txs.filter(function(t){return t.type==="despesa"}));
   var pend=txs.filter(function(t){return !t.paid});
   var aPagar=sum(pend.filter(function(t){return t.type==="despesa"}));
-  var limite=addMonthsISO(todayISO(),1);
-  var venc=db.txs.filter(function(t){return !t.paid&&t.date<=limite})
-    .sort(function(a,b){return a.date<b.date?-1:1}).slice(0,8);
-  var recent=db.txs.slice().sort(function(a,b){return a.date>b.date?-1:1}).slice(0,6);
-  var bal=totalBalance();
+  var saldoMes=Math.round((rec-desp)*100)/100;
+  var pct=rec>0?Math.round(desp/rec*100):0;
+  var barCls=pct>=100?"full":pct>=80?"warn":"";
+  var dues=upcomingDues(6);
+  var recent=db.txs.slice().sort(function(a,b){return a.date>b.date?-1:a.date<b.date?1:0}).slice(0,6);
+  var hide=db.prefs&&db.prefs.hideBalance;
   var h=installHintHTML();
+  if(db.prefs&&db.prefs.notify2days){
+    var soon=db.txs.filter(function(t){return !t.paid&&t.type==="despesa"&&daysUntil(t.date)<=2});
+    if(soon.length)h+='<div class="install-hint"><div class="grow"><b>Aviso de vencimento:</b> '+
+      soon.map(function(t){return esc(t.desc)+" ("+dueInfo(t.date).label+", "+fmt(t.amount)+")"}).join("; ")+".</div></div>";
+  }
   h+='<div class="panel-head"><h2>Início</h2><span class="spacer"></span>'+monthNavHTML()+"</div>";
-  h+='<div class="cards">'+
-    '<div class="stat hero-stat"><small>Saldo atual das contas</small><div class="v">'+fmt(bal)+"</div></div>"+
-    '<div class="stat"><small>Receitas do mês</small><div class="v pos">'+fmt(rec)+"</div></div>"+
-    '<div class="stat"><small>Despesas do mês</small><div class="v neg">'+fmt(desp)+"</div></div>"+
-    '<div class="stat"><small>A pagar no mês</small><div class="v">'+fmt(aPagar)+"</div></div></div>";
+  h+='<div class="hero-balance"><div class="hb-top"><span class="hb-label">Saldo do mês</span>'+
+    '<button class="hide-btn" id="toggleHide" aria-pressed="'+!!hide+'">'+(hide?"Mostrar":"Ocultar")+"</button></div>"+
+    '<div class="hb-value">'+masked(saldoMes)+"</div>"+
+    '<div class="flow-lines"><span class="in">Entrou&nbsp; + '+masked(rec)+'</span>'+
+    '<span class="out">Saiu&nbsp;&nbsp;&nbsp; − '+masked(desp)+"</span></div>"+
+    '<div class="hb-sub">Saldo atual das contas: <b>'+masked(totalBalance())+"</b>"+
+    (aPagar>0?" · A pagar neste mês: <b>"+masked(aPagar)+"</b>":"")+"</div></div>";
+  h+='<div class="spent-box">'+
+    (rec>0?'<b>Já gastou '+pct+"% do que entrou</b>"+
+      '<div class="bar" role="progressbar" aria-valuenow="'+Math.min(100,pct)+'" aria-valuemin="0" aria-valuemax="100" aria-label="Percentual gasto do que entrou"><i class="'+barCls+'" style="width:'+Math.min(100,pct)+'%"></i></div>'+
+      "<small>Saiu "+fmt(desp)+" de "+fmt(rec)+" que entrou neste mês.</small>"
+     :"<b>Quanto do que entrou já saiu</b>"+
+      '<div class="bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div>'+
+      "<small>Quando você lançar uma receita neste mês, mostro aqui a porcentagem já gasta.</small>")+
+    "</div>";
   if(db.txs.length===0){
-    h+='<div class="box"><div class="empty"><b>Seu Meu Bolso começa vazio</b>Toque no botão <b>+</b> para lançar a primeira receita ou despesa, importar um comprovante Pix ou cadastrar uma despesa fixa.<br><br>'+
+    h+='<div class="box"><div class="empty"><b>Seu Meu Bolso começa vazio</b>Toque em <b>Lançar</b> para lançar a primeira receita ou despesa, ler um print do Pix ou cadastrar uma despesa fixa.<br><br>'+
       '<button class="btn btn-green" data-quick>Novo lançamento</button></div></div>';
   }
   h+='<div class="grid2">';
   h+='<div class="box"><h3>Próximos vencimentos</h3>';
-  h+=venc.length?'<div class="list">'+venc.map(txRow).join("")+"</div>"
+  h+=dues.length?'<div class="list">'+dues.map(function(d){return d.html}).join("")+"</div>"
     :'<div class="empty">Nada vencendo nos próximos 30 dias.</div>';
   h+="</div>";
   h+='<div class="box"><h3>Últimos lançamentos<span class="spacer"></span><button class="btn btn-ghost btn-sm" data-goto="lancamentos">Ver todos</button></h3>';
-  h+=recent.length?'<div class="list">'+recent.map(txRow).join("")+"</div>"
+  h+=recent.length?'<div class="list">'+recent.map(function(t){
+      return '<div class="row"><div class="grow"><div class="t">'+esc(t.desc)+' '+statusTag(t)+'</div>'+
+      '<div class="s">'+esc(t.category)+" · "+relDate(t.date)+"</div></div>"+
+      '<span class="amt '+(t.type==="receita"?"pos":"neg")+'">'+(t.type==="receita"?"+":"−")+" "+fmt(t.amount)+"</span>"+
+      '<button class="icon-btn" data-edit-tx="'+t.id+'" aria-label="Editar lançamento">✎</button></div>';
+    }).join("")+"</div>"
     :'<div class="empty">Nenhum lançamento ainda.</div>';
   h+="</div></div>";
   if(db.goals.length){
@@ -667,8 +844,11 @@ function viewInicio(){
 }
 function goalProgressHTML(g){
   var pct=g.target>0?Math.min(100,Math.round(g.saved/g.target*100)):0;
-  return '<div style="padding:8px 0"><div style="display:flex;gap:10px;align-items:baseline"><b style="flex:1">'+esc(g.name)+'</b><span>'+fmt(g.saved)+' de '+fmt(g.target)+' · <b>'+pct+"%</b></span></div>"+
-    '<div class="bar" style="margin-top:8px"><i style="width:'+pct+'%"></i></div></div>';
+  var falta=Math.max(0,Math.round((g.target-g.saved)*100)/100);
+  return '<div style="padding:8px 0"><div style="display:flex;gap:10px;align-items:baseline"><b style="flex:1">Meta: '+esc(g.name)+'</b><span><b>'+pct+"%</b></span></div>"+
+    '<div class="bar" style="margin-top:8px" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso da meta '+esc(g.name)+'"><i style="width:'+pct+'%"></i></div>'+
+    '<div style="color:var(--muted);font-size:.92rem;margin-top:6px">'+fmt(g.saved)+" de "+fmt(g.target)+
+    (falta>0?" · faltam <b>"+fmt(falta)+"</b>":" · <b>meta alcançada</b>")+"</div></div>";
 }
 function viewLancamentos(){
   var txs=monthTxs(ui.month).sort(function(a,b){return a.date>b.date?-1:a.date<b.date?1:0});
@@ -692,39 +872,46 @@ function viewLancamentos(){
   return h;
 }
 function viewContas(){
-  var h='<div class="panel-head"><h2>Contas e cartões</h2><span class="spacer"></span>'+
+  var h='<div class="panel-head"><h2>Cartões e contas</h2><span class="spacer"></span>'+
     '<button class="btn btn-ghost btn-sm" id="addCard">+ Cartão</button>'+
     '<button class="btn btn-green btn-sm" id="addAccount">+ Conta</button></div>';
+  if(!db.cards.length){
+    h+='<div class="box"><div class="empty"><b>Nenhum cartão cadastrado</b>Cadastre para acompanhar fatura, limite e vencimento.<br><br><button class="btn btn-green btn-sm" id="addCard2">Cadastrar cartão</button></div></div>';
+  }else{
+    h+=db.cards.map(function(c){
+      var used=cardUsed(c),inv=cardInvoice(c,curMonth());
+      var pct=c.limit>0?Math.min(100,Math.round(used/c.limit*100)):0;
+      var cls=pct>=90?"full":pct>=70?"warn":"";
+      var status=c.limit<=0?"Limite não informado":pct>=90?"Quase no limite do cartão":pct>=70?"Atenção: limite bem usado":"Limite tranquilo";
+      var close=nextDayOfMonth(c.closingDay),due=nextDayOfMonth(c.dueDay);
+      return '<div class="card-hero"><div class="ch-label">'+esc(c.name)+' · fatura atual</div>'+
+        '<div class="ch-value">'+fmt(inv)+"</div>"+
+        '<div class="ch-sub">Limite usado: '+fmt(used)+" de "+fmt(c.limit)+" ("+pct+"%) · "+status+"<br>"+
+        prazoLabel(close,"Fecha")+" (dia "+c.closingDay+") · "+prazoLabel(due,"vence")+" (dia "+c.dueDay+")</div>"+
+        '<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Limite usado do cartão '+esc(c.name)+'"><i class="'+cls+'" style="width:'+pct+'%"></i></div>'+
+        '<div class="ch-actions">'+
+        (used>0?'<button class="btn btn-green" data-pay-invoice="'+c.id+'">Pagar fatura</button>':"")+
+        '<button class="btn btn-ghost" data-edit-card="'+c.id+'">Editar cartão</button></div></div>';
+    }).join("");
+  }
+  var horizon=addMonthsISO(todayISO(),1);
+  var aPagar=db.txs.filter(function(t){return !t.paid&&t.type==="despesa"&&t.date<=horizon})
+    .sort(function(a,b){return a.date<b.date?-1:1}).slice(0,10);
+  h+='<div class="box"><h3>Contas a pagar</h3>';
+  h+=aPagar.length?'<div class="list">'+aPagar.map(dueRowHTML).join("")+"</div>"
+    :'<div class="empty">Nenhuma conta a pagar nos próximos 30 dias.</div>';
+  h+="</div>";
+  h+='<div class="box"><div class="switch-row" style="padding:0"><div class="grow">Avisar 2 dias antes do vencimento'+
+    '<small>O aviso aparece aqui no app quando você abrir. Sem servidor, ele não dispara com o app fechado.</small></div>'+
+    '<label class="switch"><input type="checkbox" id="notify2"'+(db.prefs&&db.prefs.notify2days?" checked":"")+'><i></i></label></div></div>';
   h+='<div class="box"><h3>Minhas contas</h3><div class="list">'+
     db.accounts.map(function(a){
       var bal=accountBalance(a);
       return '<div class="row"><div class="grow"><div class="t">'+esc(a.name)+'</div>'+
         '<div class="s">Saldo inicial '+fmt(a.initial)+"</div></div>"+
-        '<span class="amt '+(bal<0?"neg":"pos")+'">'+fmt(bal)+"</span>"+
+        '<span class="amt '+(bal<0?"neg":"pos")+'">'+masked(bal)+"</span>"+
         '<button class="icon-btn" data-edit-account="'+a.id+'" aria-label="Editar conta">✎</button></div>';
     }).join("")+"</div></div>";
-  h+='<div class="box"><h3>Cartões de crédito</h3>';
-  if(!db.cards.length){
-    h+='<div class="empty"><b>Nenhum cartão cadastrado</b>Cadastre para acompanhar fatura, limite e vencimento.<br><br><button class="btn btn-green btn-sm" id="addCard2">Cadastrar cartão</button></div>';
-  }else{
-    h+='<div class="list">'+db.cards.map(function(c){
-      var used=cardUsed(c),inv=cardInvoice(c,ui.month);
-      var pct=c.limit>0?Math.min(100,Math.round(used/c.limit*100)):0;
-      var cls=pct>=90?"full":pct>=70?"warn":"";
-      return '<div style="padding:14px 2px;border-top:1px solid var(--line)">'+
-        '<div style="display:flex;gap:10px;align-items:baseline"><b style="flex:1">'+esc(c.name)+"</b>"+
-        '<span>Fatura de '+monthShort(ui.month)+': <b>'+fmt(inv)+"</b></span>"+
-        '<button class="icon-btn" data-edit-card="'+c.id+'" aria-label="Editar cartão">✎</button></div>'+
-        '<div class="bar" style="margin:10px 0 8px"><i class="'+cls+'" style="width:'+pct+'%"></i></div>'+
-        '<div style="display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.9rem">'+
-        "<span>Usado "+fmt(used)+" de "+fmt(c.limit)+" ("+pct+"%)</span>"+
-        "<span>· Fecha dia "+c.closingDay+"</span><span>· Vence dia "+c.dueDay+"</span>"+
-        '<span style="flex:1"></span>'+
-        (used>0?'<button class="btn btn-ghost btn-sm" data-pay-invoice="'+c.id+'">Pagar fatura</button>':"")+
-        "</div></div>";
-    }).join("")+"</div>";
-  }
-  h+="</div>";
   return h;
 }
 function viewFixas(){
@@ -743,7 +930,7 @@ function viewFixas(){
     var st=r.status==="paused"?'<span class="tag paused">Pausada</span>':r.status==="ended"?'<span class="tag ended">Encerrada</span>':"";
     return '<div class="row"><div class="grow"><div class="t">'+esc(r.desc)+" "+st+'</div>'+
       '<div class="s">'+kind+" · "+esc(r.category)+" · "+esc(r.cardId?(cardById(r.cardId)||{}).name||"Cartão":(accountById(r.accountId)||{}).name||"Conta")+
-      (next?" · próximo: "+dateBR(next.date):"")+"</div></div>"+
+      (next?" · próximo: "+dateBR(next.date)+" ("+dueInfo(next.date).label+")":"")+"</div></div>"+
       '<span class="amt '+(r.type==="receita"?"pos":"neg")+'">'+fmt(r.amount)+"</span>"+
       '<button class="icon-btn" data-edit-rec="'+r.id+'" aria-label="Editar">✎</button></div>';
   }).join("")+"</div></div>";
@@ -774,10 +961,12 @@ function viewMetas(){
 function viewRelatorios(){
   var txs=monthTxs(ui.month);
   var desp=txs.filter(function(t){return t.type==="despesa"});
+  var totalDesp=sum(desp);
   var byCat={};
   desp.forEach(function(t){byCat[t.category]=(byCat[t.category]||0)+t.amount});
   var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
   var maxCat=cats.length?byCat[cats[0]]:0;
+  var palette=["#00875a","#2f6fed","#d98a00","#8b5cf6","#e5484d","#0e7490","#b45309","#4d7c0f"];
   var months=[];for(var i=5;i>=0;i--)months.push(shiftMonth(ui.month,-i));
   var series=months.map(function(ym){
     var m=monthTxs(ym);
@@ -785,47 +974,53 @@ function viewRelatorios(){
   });
   var maxV=Math.max.apply(null,series.map(function(s){return Math.max(s.rec,s.desp)}).concat([1]));
   var h='<div class="panel-head"><h2>Relatórios</h2><span class="spacer"></span>'+monthNavHTML()+"</div>";
-  h+='<div class="box"><h3>Despesas por categoria — '+monthLabel(ui.month)+"</h3>";
-  h+=cats.length?cats.map(function(c){
-      return '<div class="cat-row"><span style="font-weight:700">'+esc(c)+'</span>'+
-        '<div class="bar"><i style="width:'+Math.round(byCat[c]/maxCat*100)+'%"></i></div>'+
-        '<span class="amt">'+fmt(byCat[c])+"</span></div>";
+  h+='<div class="box"><h3>Para onde foi o dinheiro — '+monthLabel(ui.month)+"</h3>";
+  h+=cats.length?cats.map(function(c,i){
+      var pctTotal=totalDesp>0?Math.round(byCat[c]/totalDesp*100):0;
+      return '<div class="report-cat"><div class="rc-top"><b>'+esc(c)+'</b><span class="amt">'+fmt(byCat[c])+"</span></div>"+
+        '<div class="bar" role="progressbar" aria-valuenow="'+Math.round(byCat[c]/maxCat*100)+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+esc(c)+": "+fmt(byCat[c])+'"><i style="width:'+Math.round(byCat[c]/maxCat*100)+"%;background:"+palette[i%palette.length]+'"></i></div>'+
+        "<small>"+pctTotal+"% das despesas do mês</small></div>";
     }).join("")
     :'<div class="empty">Sem despesas neste mês.</div>';
   h+="</div>";
-  h+='<div class="box"><h3>Últimos 6 meses</h3><div class="legend"><span><i style="background:var(--green)"></i>Receitas</span><span><i style="background:var(--red)"></i>Despesas</span></div>'+
+  if(db.goals.length){
+    h+='<div class="box"><h3>Metas<span class="spacer"></span><button class="btn btn-ghost btn-sm" data-goto="metas">Ver metas</button></h3>'+
+      db.goals.map(goalProgressHTML).join("")+"</div>";
+  }
+  h+='<div class="box"><h3>Últimos 6 meses</h3><div class="legend"><span><i style="background:var(--green)"></i>Receitas (entrou)</span><span><i style="background:var(--red)"></i>Despesas (saiu)</span></div>'+
     '<div class="month-bars">'+series.map(function(s){
       return '<div class="mb"><div class="pair">'+
-        '<div class="col r" style="height:'+Math.max(3,Math.round(s.rec/maxV*120))+'px" title="Receitas '+fmt(s.rec)+'"></div>'+
-        '<div class="col d" style="height:'+Math.max(3,Math.round(s.desp/maxV*120))+'px" title="Despesas '+fmt(s.desp)+'"></div></div>'+
+        '<div class="col r" style="height:'+Math.max(3,Math.round(s.rec/maxV*120))+'px" title="Entrou '+fmt(s.rec)+'"></div>'+
+        '<div class="col d" style="height:'+Math.max(3,Math.round(s.desp/maxV*120))+'px" title="Saiu '+fmt(s.desp)+'"></div></div>'+
         "<small>"+monthShort(s.ym)+"</small></div>";
+    }).join("")+"</div>"+
+    '<div class="list">'+series.slice().reverse().map(function(s){
+      return '<div class="row"><div class="grow"><div class="t" style="text-transform:capitalize">'+monthLabel(s.ym)+'</div></div>'+
+      '<span class="amt pos">+ '+fmt(s.rec)+'</span><span class="amt neg">− '+fmt(s.desp)+"</span></div>";
     }).join("")+"</div></div>";
-  var rec=sum(txs.filter(function(t){return t.type==="receita"})),d=sum(desp);
+  var rec=sum(txs.filter(function(t){return t.type==="receita"})),d=totalDesp;
   h+='<div class="cards" style="grid-template-columns:repeat(3,1fr)">'+
-    '<div class="stat"><small>Receitas do mês</small><div class="v pos">'+fmt(rec)+"</div></div>"+
-    '<div class="stat"><small>Despesas do mês</small><div class="v neg">'+fmt(d)+"</div></div>"+
+    '<div class="stat"><small>Entrou no mês</small><div class="v pos">+ '+fmt(rec)+"</div></div>"+
+    '<div class="stat"><small>Saiu no mês</small><div class="v neg">− '+fmt(d)+"</div></div>"+
     '<div class="stat"><small>Resultado do mês</small><div class="v '+(rec-d<0?"neg":"pos")+'">'+fmt(rec-d)+"</div></div></div>";
-  h+='<div class="box"><h3>Exportar</h3><p style="color:var(--muted);line-height:1.6;margin-bottom:14px">Baixe os lançamentos em planilha (CSV), para abrir no Excel ou Google Planilhas.</p>'+
-    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-green btn-sm" id="csvMonth">CSV deste mês</button>'+
-    '<button class="btn btn-ghost btn-sm" id="csvAll">CSV de tudo</button></div></div>';
+  h+='<div class="box"><h3>Exportar relatório</h3><p style="color:var(--muted);line-height:1.6;margin-bottom:14px">Baixe os lançamentos em planilha (CSV), para abrir no Excel ou Google Planilhas.</p>'+
+    '<button class="btn btn-green btn-big" id="csvMonth">Exportar relatório do mês (CSV)</button>'+
+    '<button class="btn btn-ghost btn-big" id="csvAll" style="margin-top:10px">Exportar tudo (CSV)</button></div>';
+  h+=backupCardHTML();
   return h;
 }
 function viewAjustes(){
   return '<div class="panel-head"><h2>Ajustes e backup</h2></div>'+
-  '<div class="box"><h3>Backup dos seus dados</h3>'+
-  '<p style="color:var(--muted);line-height:1.65;margin-bottom:14px">Seus lançamentos ficam somente neste navegador, sem login e sem servidor. Baixe o backup de vez em quando: é ele que traz tudo de volta se você trocar de celular ou limpar o navegador. Restaurar <b>substitui</b> os dados atuais deste aparelho.</p>'+
-  '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
-  '<button class="btn btn-green btn-sm" id="backupDown">Baixar backup</button>'+
-  '<button class="btn btn-ghost btn-sm" id="backupUp">Restaurar backup</button></div></div>'+
+  backupCardHTML()+
+  '<div class="box"><p style="color:var(--muted);line-height:1.65">Seus lançamentos ficam somente neste navegador, sem login e sem servidor. Restaurar <b>substitui</b> os dados atuais deste aparelho pelos do arquivo.</p></div>'+
   '<div class="box"><h3>Instalar no celular</h3>'+
   '<p style="color:var(--muted);line-height:1.65;margin-bottom:14px">Adicione o Meu Bolso à tela inicial e abra como um aplicativo, com ícone próprio.</p>'+
   '<button class="btn btn-green btn-sm" data-install>Instalar / adicionar à tela inicial</button></div>'+
   '<div class="box"><h3>Apagar tudo</h3>'+
   '<p style="color:var(--muted);line-height:1.65;margin-bottom:14px">Apaga lançamentos, contas, cartões, fixas e metas deste aparelho e volta ao começo, vazio. Baixe um backup antes se quiser guardar.</p>'+
   '<button class="btn btn-danger btn-sm" id="wipeAll">Apagar todos os dados</button></div>'+
-  '<p style="color:var(--muted);font-size:.9rem">Meu Bolso · versão 1.0.0 · '+db.txs.length+" lançamento(s) neste aparelho.</p>";
+  '<p style="color:var(--muted);font-size:.9rem">Meu Bolso · versão '+APP_VERSION+' · '+db.txs.length+" lançamento(s) neste aparelho.</p>";
 }
-
 function bindView(main){
   $$("[data-goto]",main).forEach(function(b){b.onclick=function(){ui.tab=b.dataset.goto;render();window.scrollTo(0,0)}});
   $$("[data-quick]",main).forEach(function(b){b.onclick=openQuickAdd});
@@ -848,6 +1043,18 @@ function bindView(main){
   var bd=$("#backupDown",main);if(bd)bd.onclick=downloadBackup;
   var bu=$("#backupUp",main);if(bu)bu.onclick=function(){$("#backupFile").click()};
   var wa=$("#wipeAll",main);if(wa)wa.onclick=confirmWipe;
+  var th=$("#toggleHide",main);
+  if(th)th.onclick=function(){db.prefs=db.prefs||{};db.prefs.hideBalance=!db.prefs.hideBalance;save();render()};
+  var n2=$("#notify2",main);
+  if(n2)n2.onchange=function(){db.prefs=db.prefs||{};db.prefs.notify2days=n2.checked;save();
+    toast(n2.checked?"Aviso ligado: ao abrir o app, mostro o que vence em até 2 dias.":"Aviso de vencimento desligado.")};
+  $$("[data-pay-tx]",main).forEach(function(b){
+    b.onclick=function(){
+      var t=txById(b.dataset.payTx);if(!t)return;
+      t.paid=true;save();render();
+      toast(t.type==="receita"?"Marcado como recebido.":"Conta paga: "+t.desc+".");
+    };
+  });
   bindInstallButtons(main);
 }
 function payInvoice(card){
@@ -902,7 +1109,7 @@ function readWhere(v){
 /* ================= lançamento rápido ================= */
 function openQuickAdd(){
   openModal('<h3>Novo lançamento</h3><p class="hint">O que você quer lançar?</p><div class="quick">'+
-    '<button id="qPix"><span class="ic" style="background:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M8 15h5"/></svg></span><span>Comprovante Pix<small>Importe o print e a despesa entra sozinha</small></span></button>'+
+    '<button id="qPix"><span class="ic" style="background:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M8 15h5"/></svg></span><span>Ler print do Pix<small>Importe o comprovante, confira e confirme</small></span></button>'+
     '<button id="qDesp"><span class="ic" style="background:var(--red)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span>Despesa<small>Gasto do dia a dia, conta ou cartão</small></span></button>'+
     '<button id="qRec"><span class="ic" style="background:var(--green-d)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></span><span>Receita<small>Salário, venda, dinheiro que entrou</small></span></button>'+
     '<button id="qFixa"><span class="ic" style="background:#f5a623"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v6h-6"/></svg></span><span>Fixa ou parcelada<small>Cadastra uma vez, gera os próximos meses</small></span></button>'+
@@ -916,24 +1123,25 @@ function openTxForm(tx,presetType,prefill){
   var t=tx||Object.assign({type:presetType||"despesa",desc:"",amount:"",date:todayISO(),
     category:presetType==="receita"?"Salário":"Outros",accountId:db.accounts[0].id,cardId:null,paid:true},prefill||{});
   var isNew=!tx;
-  openModal("<h3>"+(isNew?"Novo lançamento":"Editar lançamento")+'</h3><p class="hint">Confira e salve. Dá para editar depois tocando no lápis.</p>'+
-    '<div class="seg"><button type="button" id="segDesp">Despesa</button><button type="button" id="segRec">Receita</button></div>'+
+  var type=t.type,cat=t.category;
+  openModal("<h3>"+(isNew?"Lançar":"Editar lançamento")+'</h3><p class="hint">Valor primeiro, categoria num toque. Dá para editar depois.</p>'+
+    '<div class="seg pill"><button type="button" id="segDesp">Despesa</button><button type="button" id="segRec">Receita</button></div>'+
+    field("Valor",'<div class="amount-wrap"><span>R$</span><input id="fAmount" inputmode="decimal" placeholder="0,00" value="'+(t.amount?moneyInput(t.amount):"")+'" aria-label="Valor em reais"></div>')+
     field("Descrição",'<input id="fDesc" placeholder="Ex.: Mercado, salário, aluguel" value="'+esc(t.desc)+'">')+
+    '<div class="field"><label>Categoria</label><div class="cat-chips" id="catChips">'+
+      CATEGORIES.map(function(c){return '<button type="button" class="cat-chip'+(c===cat?" active":"")+'" data-cat="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(c)+"</button>"}).join("")+
+    "</div></div>"+
     '<div class="field-row">'+
-      field("Valor (R$)",'<input id="fAmount" inputmode="decimal" placeholder="0,00" value="'+(t.amount?moneyInput(t.amount):"")+'">')+
       field("Data",'<input id="fDate" type="date" value="'+t.date+'">')+
-    "</div>"+
-    '<div class="field-row">'+
-      field("Categoria",'<select id="fCat">'+categoryOptions(t.category)+"</select>")+
       field("Conta ou cartão",'<select id="fWhere">'+whereOptions(t.accountId,t.cardId)+"</select>")+
     "</div>"+
     '<div class="switch-row"><div class="grow"><span id="paidLabel"></span><small>Desligue se ainda vai vencer ou entrar.</small></div>'+
     '<label class="switch"><input type="checkbox" id="fPaid"'+(t.paid?" checked":"")+'><i></i></label></div>'+
+    (isNew?'<button class="btn btn-ghost btn-big" id="fPix" style="margin-bottom:10px">Ler print do Pix</button>':"")+
     '<div class="modal-actions">'+
     (isNew?"":'<button class="btn btn-danger" id="fDelete">Excluir</button>')+
     '<button class="btn btn-ghost" id="fCancel">Cancelar</button>'+
-    '<button class="btn btn-green" id="fSave">Salvar</button></div>');
-  var type=t.type;
+    '<button class="btn btn-green" id="fSave">'+(isNew?"Confirmar e lançar":"Salvar")+"</button></div>");
   function paintSeg(){
     $("#segDesp").className=type==="despesa"?"on-desp":"";
     $("#segRec").className=type==="receita"?"on-rec":"";
@@ -942,6 +1150,15 @@ function openTxForm(tx,presetType,prefill){
   paintSeg();
   $("#segDesp").onclick=function(){type="despesa";paintSeg()};
   $("#segRec").onclick=function(){type="receita";paintSeg()};
+  $$("#catChips .cat-chip").forEach(function(b){
+    b.onclick=function(){
+      cat=b.dataset.cat;
+      $$("#catChips .cat-chip").forEach(function(x){
+        x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",x===b?"true":"false");
+      });
+    };
+  });
+  if($("#fPix"))$("#fPix").onclick=function(){closeModal();$("#pixFile").click()};
   $("#fCancel").onclick=closeModal;
   if(!isNew)$("#fDelete").onclick=function(){
     confirmModal("Excluir este lançamento?","Ele sai do mês e dos relatórios."+
@@ -956,10 +1173,10 @@ function openTxForm(tx,presetType,prefill){
     var amount=parseMoney($("#fAmount").value);
     var desc=$("#fDesc").value.trim();
     var date=$("#fDate").value||todayISO();
-    if(!desc)return toast("Escreva uma descrição.");
     if(!(amount>0))return toast("Informe um valor maior que zero.");
+    if(!desc)return toast("Escreva uma descrição.");
     var where=readWhere($("#fWhere").value);
-    var data={type:type,desc:desc,amount:amount,date:date,category:$("#fCat").value,
+    var data={type:type,desc:desc,amount:amount,date:date,category:cat,
       accountId:where.accountId,cardId:where.cardId,paid:$("#fPaid").checked};
     if(isNew){
       data.id=uid();data.source=(prefill&&prefill.source)||"manual";
@@ -974,8 +1191,6 @@ function openTxForm(tx,presetType,prefill){
     toast(isNew?"Lançamento salvo em "+monthLabel(ui.month)+".":"Lançamento atualizado.");
   };
 }
-
-/* ================= contas e cartões ================= */
 function openAccountForm(acc){
   var isNew=!acc;acc=acc||{name:"",initial:0};
   openModal("<h3>"+(isNew?"Nova conta":"Editar conta")+'</h3><p class="hint">O saldo inicial é quanto havia na conta quando você começou a usar o Meu Bolso.</p>'+
@@ -1234,10 +1449,12 @@ function exportCSV(txs,name){
   toast("Planilha baixada.");
 }
 function downloadBackup(){
+  db.lastBackupAt=new Date().toISOString();save();
   download("meu-bolso-backup-"+todayISO()+".json",
-    JSON.stringify({app:"meu-bolso",version:1,exportedAt:new Date().toISOString(),data:db},null,2),
+    JSON.stringify({app:"meu-bolso",version:1,appVersion:APP_VERSION,exportedAt:db.lastBackupAt,data:db},null,2),
     "application/json");
   toast("Backup baixado. Guarde esse arquivo.");
+  render();
 }
 $("#backupFile").addEventListener("change",function(e){
   var file=e.target.files[0];e.target.value="";
@@ -1253,6 +1470,7 @@ $("#backupFile").addEventListener("change",function(e){
       "Restaurar e substituir",function(){
         var e2=emptyDB();
         for(var k in e2)if(data[k]==null)data[k]=e2[k];
+        data.prefs=Object.assign({},e2.prefs,data.prefs||{});
         db=data;save();ui.month=curMonth();render();
         toast("Backup restaurado.");
       },true);
@@ -1262,7 +1480,7 @@ function confirmWipe(){
   confirmModal("Apagar todos os dados?",
     "Lançamentos, contas, cartões, fixas e metas deste aparelho serão apagados e o Meu Bolso volta a começar vazio. Não tem volta.",
     "Apagar tudo",function(){
-      db=emptyDB();save();ui.month=curMonth();ui.tab="inicio";render();
+      var keepPrefs=db.prefs;db=emptyDB();db.prefs=keepPrefs||db.prefs;save();ui.month=curMonth();ui.tab="inicio";render();
       toast("Tudo apagado. Começando do zero.");
     },true);
 }
@@ -1400,33 +1618,74 @@ $("#pixFile").addEventListener("change",function(e){
   });
 });
 function confirmPix(p,rawText){
-  var key=pixKeyOf(p);
-  var dup=db.txs.filter(function(t){return t.pixKey===key})[0];
   var found=p.amount>0;
-  openModal('<h3>Confira o Pix</h3><p class="hint">Li estes dados do comprovante. Ajuste o que precisar e lance com um toque.</p>'+
-    (dup?'<div class="warn-box"><b>Este comprovante já foi lançado</b> em '+dateBR(dup.date)+" ("+esc(dup.desc)+", "+fmt(dup.amount)+"). Se lançar de novo, a despesa duplica.</div>":"")+
+  var suggested=suggestCategory(p.receiver);
+  openModal('<h3>Confira o que foi lido do print</h3><p class="hint">Nada é lançado antes de você confirmar. Corrija o que estiver errado.</p>'+
+    '<div class="pix-summary">'+
+    '<div class="ps-row"><span>Valor</span><b id="psAmount">'+(found?fmt(p.amount):"não encontrado")+"</b></div>"+
+    '<div class="ps-row"><span>Recebedor</span><b id="psReceiver">'+esc(p.receiver||"não encontrado")+"</b></div>"+
+    '<div class="ps-row"><span>Data</span><b id="psDate">'+dateBR(p.date)+(p.time?" · "+esc(p.time):"")+"</b></div>"+
+    '<div class="ps-row"><span>Categoria sugerida</span><b id="psCat">'+esc(suggested)+"</b></div></div>"+
+    '<div id="pixDupBox"></div>'+
     (!found?'<div class="warn-box">Não encontrei o valor no print. Confira a imagem e digite o valor abaixo.</div>':"")+
+    field("Valor",'<div class="amount-wrap"><span>R$</span><input id="pAmount" inputmode="decimal" placeholder="0,00" value="'+(p.amount?moneyInput(p.amount):"")+'" aria-label="Valor do Pix em reais"></div>')+
     field("Recebedor",'<input id="pReceiver" placeholder="Quem recebeu o Pix" value="'+esc(p.receiver)+'">')+
     '<div class="field-row">'+
-      field("Valor (R$)",'<input id="pAmount" inputmode="decimal" placeholder="0,00" value="'+(p.amount?moneyInput(p.amount):"")+'">')+
       field("Data",'<input id="pDate" type="date" value="'+p.date+'">')+
-    "</div>"+
-    '<div class="field-row">'+
-      field("Categoria sugerida",'<select id="pCat">'+categoryOptions(suggestCategory(p.receiver))+"</select>")+
       field("Conta ou cartão",'<select id="pWhere">'+whereOptions(db.accounts[0].id,null)+"</select>")+
     "</div>"+
-    (p.time?'<p class="hint">Horário no comprovante: '+esc(p.time)+"</p>":"")+
-    '<div class="modal-actions"><button class="btn btn-ghost" id="pCancel">Cancelar</button>'+
-    '<button class="btn btn-green" id="pSave">'+(dup?"Lançar mesmo assim":"Lançar despesa")+"</button></div>");
+    '<div class="field"><label>Categoria</label><div class="cat-chips" id="pCatChips">'+
+      CATEGORIES.map(function(c){return '<button type="button" class="cat-chip'+(c===suggested?" active":"")+'" data-cat="'+esc(c)+'" aria-pressed="'+(c===suggested)+'">'+esc(c)+"</button>"}).join("")+
+    "</div></div>"+
+    '<div class="modal-actions"><button class="btn btn-ghost" id="pCancel">Corrigir / cancelar</button>'+
+    '<button class="btn btn-green" id="pSave">Confirmar e lançar</button></div>');
+  var cat=suggested;
+  function currentKey(){
+    return pixKeyOf({amount:parseMoney($("#pAmount").value)||"",receiver:$("#pReceiver").value.trim(),
+      date:$("#pDate").value||todayISO(),time:p.time,e2e:p.e2e});
+  }
+  function refreshDup(){
+    var dup=db.txs.filter(function(t){return t.pixKey===currentKey()})[0];
+    var box=$("#pixDupBox"),btn=$("#pSave");
+    if(dup){
+      box.innerHTML='<div class="warn-box"><b>Este comprovante já foi lançado</b> em '+dateBR(dup.date)+
+        " ("+esc(dup.desc)+", "+fmt(dup.amount)+"). Para não duplicar, o lançamento está barrado. "+
+        "Se for outro Pix de verdade, confira valor, recebedor e data — corrigindo os dados, o botão libera.</div>";
+      btn.disabled=true;btn.textContent="Duplicado — não lançar";
+    }else{
+      box.innerHTML='<div class="ok-box"><b>Não parece duplicado.</b> Confira os dados e confirme para lançar.</div>';
+      btn.disabled=false;btn.textContent="Confirmar e lançar";
+    }
+    var amt=parseMoney($("#pAmount").value);
+    $("#psAmount").textContent=amt>0?fmt(amt):"não encontrado";
+    $("#psReceiver").textContent=$("#pReceiver").value.trim()||"não encontrado";
+    $("#psDate").textContent=dateBR($("#pDate").value||todayISO())+(p.time?" · "+p.time:"");
+    $("#psCat").textContent=cat;
+    return dup;
+  }
+  $$("#pCatChips .cat-chip").forEach(function(b){
+    b.onclick=function(){
+      cat=b.dataset.cat;
+      $$("#pCatChips .cat-chip").forEach(function(x){
+        x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",x===b?"true":"false");
+      });
+      refreshDup();
+    };
+  });
+  ["pAmount","pReceiver","pDate"].forEach(function(id){
+    $("#"+id).addEventListener("input",refreshDup);
+    $("#"+id).addEventListener("change",refreshDup);
+  });
+  refreshDup();
   $("#pCancel").onclick=closeModal;
   $("#pSave").onclick=function(){
     var amount=parseMoney($("#pAmount").value);
     var receiver=$("#pReceiver").value.trim();
     if(!(amount>0))return toast("Informe o valor do Pix.");
     if(!receiver)return toast("Informe quem recebeu.");
+    if(refreshDup())return toast("Este comprovante já foi lançado. Lançamento barrado para não duplicar.");
     var where=readWhere($("#pWhere").value);
     var date=$("#pDate").value||todayISO();
-    var cat=$("#pCat").value;
     db.learned[normText(receiver)]=cat;
     db.txs.push({id:uid(),type:"despesa",desc:"Pix: "+receiver,amount:amount,date:date,
       category:cat,accountId:where.accountId,cardId:where.cardId,paid:true,source:"pix",
