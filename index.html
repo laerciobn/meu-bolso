@@ -559,7 +559,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .tx-check input{width:24px;height:24px;accent-color:var(--accent-solid);cursor:pointer}
 .row.selected{outline:2px solid var(--accent-solid);outline-offset:-2px;border-radius:var(--r-md)}
 
-/* ---------- v1.3.2 Início limpo + aba Lançamentos ---------- */
+/* ---------- v1.4.0 Início limpo + aba Lançamentos ---------- */
 .bottom-nav button{font-size:.68rem;min-width:0;padding-left:2px;padding-right:2px}
 .v3-outside{position:relative}
 .v3-outside .outside-foot{grid-column:1/-1;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
@@ -568,6 +568,20 @@ html,body{max-width:100%;overflow-x:hidden}
 .due-filters .search{flex:1 1 160px;min-width:0}
 .due-filters select.search{flex:0 1 190px}
 @media(max-width:430px){.due-filters select.search{flex:1 1 140px}.v3-outside .outside-foot{flex-wrap:wrap}}
+
+/* ---------- v1.4.0 confirmar lançamentos (notificação/SMS) ---------- */
+.capture-banner{display:flex;gap:12px;align-items:center;background:var(--amber-soft,#fff4e0);border:1px solid var(--amber,#d98a00);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.capture-banner .grow{flex:1;min-width:0}
+.capture-item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px}
+.capture-item .amt{font-size:1.35rem;font-weight:800}
+.capture-meta{color:var(--muted);font-size:.92rem;line-height:1.55;margin:6px 0}
+.capture-raw{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:.86rem;color:var(--muted);word-break:break-word;margin:8px 0}
+.capture-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.capture-actions .btn{flex:1;min-width:96px}
+.bank-check{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.bank-check input{width:22px;height:22px;flex:none}
+.bank-check .grow{flex:1;min-width:0}
+.perm-state{font-weight:700}
 </style>
 </head>
 <body>
@@ -698,7 +712,7 @@ html,body{max-width:100%;overflow-x:hidden}
     <div class="wrap">
       <a class="logo" href="#" onclick="return false"><span class="mark">R$</span>Meu Bolso</a>
       <span>Seus dados ficam só no seu aparelho.</span>
-      <span style="margin-left:auto">Versão 1.3.2</span>
+      <span style="margin-left:auto">Versão 1.4.0</span>
     </div>
   </footer>
 </div>
@@ -707,7 +721,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div id="appView" hidden>
   <header class="app-header">
     <div class="wrap">
-      <span class="logo"><span class="mark">R$</span>Meu Bolso</span><span class="version-badge">v1.3.2</span><button class="theme-shortcut" id="themeShortcut" type="button" aria-label="Alternar tema claro, escuro ou sistema" title="Tema: sistema">◐</button>
+      <span class="logo"><span class="mark">R$</span>Meu Bolso</span><span class="version-badge">v1.4.0</span><button class="theme-shortcut" id="themeShortcut" type="button" aria-label="Alternar tema claro, escuro ou sistema" title="Tema: sistema">◐</button>
       <span class="spacer"></span>
       <button class="btn btn-ghost btn-sm hide-mobile" data-install-help>Instalar no celular</button>
       <button class="btn btn-ghost btn-sm" id="backToSite">Voltar ao site</button>
@@ -857,7 +871,7 @@ function upcomingDues(limit){
 
 /* ================= dados ================= */
 var LS_KEY="meu-bolso-v1";
-var APP_VERSION="1.3.2";
+var APP_VERSION="1.4.0";
 var CATEGORIES=["Moradia","Alimentação","Transporte","Saúde","Educação","Lazer","Compras","Contas e serviços","Cartão de crédito","Salário","Outras receitas","Outros"];
 var CAT_COLORS=["#00875a","#2f6fed","#d98a00","#8b5cf6","#e5484d","#0e7490","#db2777","#475569"];
 var CAT_ICONS=["🏠","🛒","🚗","💊","🎓","🎉","🛍️","🧾","💳","💰","⭐","📌"];
@@ -1137,7 +1151,7 @@ function txRow(t){
     (selectableTx(t)?'<label class="tx-check"><input type="checkbox" data-select-tx="'+t.id+'" '+(ui.selected[t.id]?"checked":"")+' aria-label="Selecionar '+esc(t.desc)+'"></label>':"")+
     '<div class="grow"><div class="t">'+esc(t.desc)+' '+statusTag(t)+'</div>'+
     '<div class="s">'+dateBR(t.date)+" · "+esc(t.category)+" · "+esc(whereLabel(t))+
-    (t.source==="pix"?" · Pix por print":t.source==="recorrente"?" · Fixa/parcelada":"")+((t.tags&&t.tags.length)?" · 🏷 "+t.tags.map(esc).join(", "):"")+"</div></div>"+
+    (t.source==="pix"?" · Pix por print":t.source==="recorrente"?" · Fixa/parcelada":t.source==="notificacao"?" · Notificação do banco":t.source==="sms"?" · SMS do banco":t.source==="teste"?" · Exemplo de teste":"")+((t.tags&&t.tags.length)?" · 🏷 "+t.tags.map(esc).join(", "):"")+"</div></div>"+
     (paidAmountOf(t)>0&&!isSettled(t)?'<div class="s"><b>'+(t.type==="receita"?"Recebido":"Pago")+" "+fmt(paidAmountOf(t))+" de "+fmt(t.amount)+" · falta "+fmt(remainingOf(t))+"</b></div>"+
       '<div class="tx-progress" role="progressbar" aria-valuenow="'+Math.round(paidAmountOf(t)/t.amount*100)+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso do pagamento parcial"><i style="width:'+Math.min(100,Math.round(paidAmountOf(t)/t.amount*100))+'%"></i></div>':"")+
     ((t.partials&&t.partials.length)?'<div class="s tx-history">Histórico: '+t.partials.map(function(x){return dateBR(x.date)+" "+fmt(x.amount)}).join(" · ")+"</div>":"")+
@@ -1184,6 +1198,7 @@ function render(){
   else if(ui.tab==="fixas")main.innerHTML=viewFixas();
   else if(ui.tab==="metas")main.innerHTML=viewMetas();
   else if(ui.tab==="relatorios")main.innerHTML=viewRelatorios();
+  else if(ui.tab==="confirmar")main.innerHTML=viewConfirmar();
   else main.innerHTML=viewAjustes();
   bindMonthNav();bindTxRows(main);bindView(main);
   if(ui.tab==="inicio")applyHomeCards(main);
@@ -1207,7 +1222,7 @@ function viewInicio(){
   var barCls=pct>=100?"full":pct>=80?"warn":"";
   var hide=db.prefs&&db.prefs.hideBalance;
   var dark=resolvedTheme()==="dark";
-  var h='<div class="v3-home">'+installHintHTML();
+  var h='<div class="v3-home">'+installHintHTML()+captureBannerHTML();
   if(db.prefs&&db.prefs.notify2days){
     var soon=db.txs.filter(function(t){return !isSettled(t)&&t.type==="despesa"&&daysUntil(t.date)<=2});
     if(soon.length)h+='<div class="install-hint"><div class="grow"><b>Aviso de vencimento:</b> '+
@@ -1800,6 +1815,8 @@ function openMorePanel(){
       item("exportar","⬆️","Exportar relatório","CSV do mês ou de tudo")+
       item("cards","🃏","Cards da tela inicial","Escolher e ordenar os blocos")+
       item("calculadoras","🧮","Calculadoras","Juros, parcelas, desconto e %")+
+      item("confirmar","✅","Confirmar lançamentos","Compras lidas esperando você")+
+      item("leitura","🔔","Ler notificações e SMS","Avisos de banco, só no APK")+
       item("lembrete","⏰","Lembrete diário","Avisar para lançar todo dia")+"</div>";
   }else if(tab==="geral"){
     body='<div class="quick">'+
@@ -1833,6 +1850,8 @@ function moreAction(action){
   if(action==="exportar")return openExport();
   if(action==="cards")return openHomeCards();
   if(action==="calculadoras")return openCalculators();
+  if(action==="confirmar"){closeModal();return openConfirmar()}
+  if(action==="leitura"){closeModal();ui.tab="ajustes";render();return}
   if(action==="lembrete")return openReminder();
 }
 function openTags(){
@@ -2101,6 +2120,7 @@ function viewAjustes(){
     '<button class="pay-btn" data-edit-category="'+c.id+'">Editar</button></div>';
   }).join("")+"</div>":'<div class="empty"><b>Nenhuma categoria sua ainda</b>As padrão já estão valendo.</div>')+
   '<button class="btn btn-green btn-sm" id="addCategory" style="margin-top:12px">+ Nova categoria</button></div>'+
+  captureCardHTML()+
   backupCardHTML()+
   '<div class="box"><p style="color:var(--muted);line-height:1.65">Seus lançamentos ficam somente neste navegador, sem login e sem servidor. Restaurar <b>substitui</b> os dados atuais deste aparelho pelos do arquivo.</p></div>'+
   '<div class="box"><h3>Instalar no celular</h3>'+
@@ -2168,6 +2188,7 @@ function bindView(main){
   $$("[data-pay-tx]",main).forEach(function(b){
     b.onclick=function(){openPartial(txById(b.dataset.payTx))};
   });
+  bindCapture(main);
   bindInstallButtons(main);
 }
 
@@ -2352,6 +2373,244 @@ function payInvoice(card){
   };
 }
 
+
+/* ================= v1.4.0 ler notificações e SMS (só APK) =================
+   A leitura é opt-in no Android e NUNCA lança sozinha: cai na fila
+   "Confirmar lançamentos" e a pessoa decide Lançar/Editar/Descartar.
+   Na web, só explica que o recurso é do APK. */
+function captureBridge(){return (window.AndroidBridge&&AndroidBridge.captureState)?AndroidBridge:null}
+function captureState(){
+  var b=captureBridge();
+  if(!b)return null;
+  try{return JSON.parse(b.captureState())}catch(e){return null}
+}
+function captureQueue(){var st=captureState();return st&&Array.isArray(st.queue)?st.queue:[]}
+function removeCaptureItem(id){var b=captureBridge();if(b&&b.removeCaptureItem)b.removeCaptureItem(id)}
+function openConfirmar(){ui.tab="confirmar";render();window.scrollTo(0,0)}
+window.openConfirmar=openConfirmar;
+function captureBannerHTML(){
+  var q=captureQueue();
+  if(!q.length)return "";
+  return '<div class="capture-banner" role="status"><div class="grow"><b>'+
+    q.length+(q.length===1?" lançamento para confirmar":" lançamentos para confirmar")+
+    '</b><br><span style="color:var(--muted)">Compra lida do banco. Nada entrou no saldo ainda.</span></div>'+
+    '<button class="btn btn-green btn-sm" data-open-confirmar>Confirmar</button></div>';
+}
+function methodLabel(m){
+  return {credito:"Cartão de crédito",debito:"Débito",pix:"Pix",cartao:"Cartão",
+    transferencia:"Transferência",saque:"Saque"}[m]||"Cartão";
+}
+function sourceLabel(src){
+  return {notificacao:"Notificação do banco",sms:"SMS do banco",teste:"Exemplo de teste"}[src]||src;
+}
+function guessCategory(item){
+  var n=normText(item.merchant||"");
+  if(db.learned&&db.learned[n])return db.learned[n];
+  var rules=[["mercado|supermercado|padaria|ifood|restaurante|lanchonete|acougue","Alimentação"],
+    ["posto|combustivel|uber|99|onibus|metro|estacionamento","Transporte"],
+    ["farmacia|drogaria|hospital|clinica","Saúde"],
+    ["netflix|spotify|cinema|steam|jogo","Lazer"],
+    ["amazon|shopee|mercado livre|magalu|loja","Compras"],
+    ["energia|agua|internet|telefone|vivo|claro|tim","Contas e serviços"],
+    ["aluguel|condominio","Moradia"],["escola|curso|faculdade","Educação"]];
+  for(var i=0;i<rules.length;i++)
+    if(new RegExp(rules[i][0]).test(n))return rules[i][1];
+  return item.type==="receita"?"Outras receitas":"Outros";
+}
+function capturePrefill(item){
+  var isCredit=item.method==="credito"||item.method==="cartao";
+  var card=null;
+  if(isCredit&&item.type==="despesa"&&db.cards.length){
+    card=db.cards.filter(function(c){return item.cardLast4&&c.name.indexOf(item.cardLast4)>-1})[0]||db.cards[0];
+  }
+  var desc=item.merchant||"Compra";
+  if(item.installments>1)desc+=" ("+item.installments+"x)";
+  if(item.status==="estorno")desc="Estorno — "+desc;
+  return {
+    type:item.type,desc:desc,amount:item.amount,date:item.date||todayISO(),
+    category:guessCategory(item),tags:[],
+    accountId:card?null:db.accounts[0].id,cardId:card?card.id:null,
+    /* Crédito entra na fatura pendente; débito/Pix confirmado já pago/recebido. */
+    paid:card?false:true,
+    source:item.source||"notificacao",queueId:item.id,
+    origin:{source:item.source,sender:item.sender||"",method:item.method,
+      cardLast4:item.cardLast4||"",installments:item.installments||1,
+      time:item.time||"",raw:item.raw||""}
+  };
+}
+function launchCaptureItem(item){
+  var pre=capturePrefill(item);
+  var data={id:uid(),type:pre.type,desc:pre.desc,amount:pre.amount,date:pre.date,
+    category:pre.category,tags:[],accountId:pre.accountId,cardId:pre.cardId,
+    paid:pre.paid,source:pre.source,origin:pre.origin};
+  if(data.cardId)data.faturaPaga=false;
+  db.txs.push(data);
+  if(item.merchant)db.learned[normText(item.merchant)]=pre.category;
+  removeCaptureItem(item.id);
+  save();render();
+  toast(data.cardId?"Lançado na fatura do cartão. Só entra no saldo quando pagar a fatura.":
+    (data.type==="receita"?"Recebido lançado e creditado no saldo.":"Pago lançado e debitado do saldo."));
+}
+function viewConfirmar(){
+  var st=captureState();
+  var h='<div class="panel-head"><h2>Confirmar lançamentos</h2></div>';
+  if(!st){
+    return h+'<div class="box"><div class="empty"><b>Recurso do aplicativo Android</b>'+
+      'Ler notificações e SMS do banco funciona só no APK do Meu Bolso, '+
+      'porque o navegador não tem acesso a isso. No APK, em Ajustes, você liga '+
+      'a leitura e cada compra cai aqui para você confirmar antes de lançar.</div></div>';
+  }
+  var q=st.queue||[];
+  h+='<p class="hint" style="margin-bottom:14px">Compras lidas das notificações/SMS dos bancos que você escolheu. '+
+    '<b>Nada foi lançado ainda</b> e nada mexeu no saldo. Confira e toque em Lançar, Editar ou Descartar.</p>';
+  if(!q.length){
+    h+='<div class="box"><div class="empty"><b>Nenhuma compra esperando</b>'+
+      'Quando o banco avisar uma compra, ela aparece aqui para você confirmar.</div></div>';
+  }
+  h+=q.map(function(item){
+    var sources=(item.sources&&item.sources.length?item.sources:[item.source]).map(sourceLabel).join(" + ");
+    return '<article class="capture-item"><div style="display:flex;gap:10px;align-items:baseline">'+
+      '<div class="grow" style="flex:1;min-width:0"><b>'+esc(item.merchant||"Compra")+'</b>'+
+      (item.status==="estorno"?' <span class="tag paid">Estorno</span>':"")+'</div>'+
+      '<span class="amt '+(item.type==="receita"?"pos":"neg")+'">'+(item.type==="receita"?"+":"−")+" "+fmt(item.amount)+'</span></div>'+
+      '<div class="capture-meta">'+methodLabel(item.method)+
+      (item.cardLast4?" · final "+esc(item.cardLast4):"")+
+      (item.installments>1?" · "+item.installments+"x":"")+
+      " · "+dateBR(item.date)+(item.time?" às "+esc(item.time):"")+
+      "<br>Origem: "+esc(sources)+(item.sender?" ("+esc(item.sender)+")":"")+
+      "<br>Categoria sugerida: "+esc(guessCategory(item))+
+      (item.method==="credito"||item.method==="cartao"
+        ?"<br>Se lançar: entra na <b>fatura pendente</b> do cartão, fora do saldo até pagar."
+        :"<br>Se lançar: entra como <b>"+(item.type==="receita"?"recebido":"pago")+"</b> e mexe no saldo.")+
+      '</div>'+
+      (item.raw?'<div class="capture-raw">Texto lido: '+esc(item.raw)+'</div>':"")+
+      '<div class="capture-actions">'+
+      '<button class="btn btn-green" data-capture-launch="'+item.id+'">Lançar</button>'+
+      '<button class="btn btn-ghost" data-capture-edit="'+item.id+'">Editar</button>'+
+      '<button class="btn btn-danger" data-capture-discard="'+item.id+'">Descartar</button></div></article>';
+  }).join("");
+  if(q.length)h+='<button class="btn btn-ghost" id="captureClear">Limpar fila sem lançar</button>';
+  return h;
+}
+function captureCardHTML(){
+  var st=captureState();
+  if(!st){
+    return '<div class="box"><h3>Ler notificações e SMS do banco</h3>'+
+      '<p style="color:var(--muted);line-height:1.65">Recurso do <b>aplicativo Android</b>: '+
+      'o APK lê o aviso de compra do banco e pergunta antes de lançar. '+
+      'No navegador isso não é possível.</p></div>';
+  }
+  var q=(st.queue||[]).length;
+  return '<div class="box"><h3>Ler notificações e SMS do banco</h3>'+
+    '<p style="color:var(--muted);line-height:1.65;margin-bottom:12px">Opcional e desligado por padrão. '+
+    'Só lê os bancos/remetentes que você escolher, tudo fica neste aparelho, sem internet, '+
+    'e <b>nunca lança sozinho</b>: cada compra espera sua confirmação.</p>'+
+    '<p style="line-height:1.7">Notificações: <span class="perm-state">'+(st.notifEnabled?"ligado":"desligado")+
+    '</span> · acesso '+(st.notifAccess?"permitido":"não permitido")+'<br>'+
+    'SMS: <span class="perm-state">'+(st.smsEnabled?"ligado":"desligado")+
+    '</span> · permissão '+(st.smsPermission?"permitida":"não permitida")+'<br>'+
+    'Fila para confirmar: <b>'+q+'</b></p>'+
+    '<div class="capture-actions">'+
+    '<button class="btn btn-green" id="captureConfig">Configurar leitura</button>'+
+    (q?'<button class="btn btn-ghost" data-open-confirmar>Confirmar '+q+' lançamento(s)</button>':"")+
+    '</div></div>';
+}
+function openCaptureConfig(){
+  var st=captureState();
+  if(!st)return toast("Recurso só no aplicativo Android.");
+  var banks=st.banks||[];
+  var chosen={};(st.packages||[]).forEach(function(p){chosen[p]=true});
+  openModal('<h3>Ler notificações e SMS</h3>'+
+    '<p class="hint">Você escolhe o que ler. Notificação: só dos apps de banco marcados abaixo; '+
+    'o Android pede uma permissão especial de acesso a notificações. SMS: só de remetentes '+
+    'permitidos, sem ler sua caixa de entrada. Tudo fica neste aparelho, sem internet, '+
+    'e nada é lançado sem você confirmar.</p>'+
+    '<div class="switch-row"><div class="grow"><span>Ler notificações de banco</span>'+
+    '<small>Acesso a notificações: '+(st.notifAccess?"permitido":"não permitido")+'</small></div>'+
+    '<label class="switch"><input type="checkbox" id="capNotif"'+(st.notifEnabled?" checked":"")+'><i></i></label></div>'+
+    '<button class="btn btn-ghost btn-block" id="capNotifPerm" style="margin-bottom:12px">Abrir permissão de notificações do Android</button>'+
+    field("Bancos monitorados (notificações)",
+      '<div id="capBanks">'+banks.map(function(b){
+        return '<label class="bank-check"><input type="checkbox" data-cap-bank="'+esc(b.pkg)+'"'+
+          (chosen[b.pkg]?" checked":"")+'><span class="grow">'+esc(b.name)+
+          '<br><small style="color:var(--muted)">'+esc(b.pkg)+(b.installed?"":" · não instalado")+'</small></span></label>';
+      }).join("")+'</div>')+
+    field("Outro app (nome do pacote, opcional)",
+      '<input id="capCustomPkg" placeholder="Ex.: com.exemplo.banco">')+
+    '<div class="switch-row"><div class="grow"><span>Ler SMS de banco</span>'+
+    '<small>Permissão de SMS: '+(st.smsPermission?"permitida":"não permitida")+'</small></div>'+
+    '<label class="switch"><input type="checkbox" id="capSms"'+(st.smsEnabled?" checked":"")+'><i></i></label></div>'+
+    '<button class="btn btn-ghost btn-block" id="capSmsPerm" style="margin-bottom:12px">Permitir receber SMS</button>'+
+    field("Remetentes de SMS permitidos (separados por vírgula)",
+      '<input id="capSenders" placeholder="Ex.: 29000, BANCOXYZ" value="'+esc((st.senders||[]).join(", "))+'">')+
+    '<p class="hint">Sem remetente permitido, nenhum SMS é lido. Aviso importante: na Play Store, '+
+    'permissão de SMS é sensível e pode ser recusada; por fora da loja funciona normalmente.</p>'+
+    '<div class="modal-actions"><button class="btn btn-danger" id="capOff">Desligar tudo</button>'+
+    '<button class="btn btn-ghost" id="capTest">Testar com exemplo</button>'+
+    '<button class="btn btn-green" id="capSave">Salvar</button></div>');
+  function collect(off){
+    var pkgs=$$("[data-cap-bank]").filter(function(c){return c.checked})
+      .map(function(c){return c.dataset.capBank});
+    var custom=$("#capCustomPkg").value.trim();
+    if(custom&&pkgs.indexOf(custom)<0)pkgs.push(custom);
+    return {
+      notifEnabled:off?false:$("#capNotif").checked,
+      smsEnabled:off?false:$("#capSms").checked,
+      packages:pkgs,
+      senders:$("#capSenders").value.split(",").map(function(x){return x.trim()}).filter(Boolean)
+    };
+  }
+  $("#capNotifPerm").onclick=function(){captureBridge().openNotificationSettings()};
+  $("#capSmsPerm").onclick=function(){captureBridge().requestSmsPermission()};
+  $("#capSave").onclick=function(){
+    var cfg=collect(false);
+    captureBridge().saveCaptureConfig(JSON.stringify(cfg));
+    if(cfg.notifEnabled&&!st.notifAccess)captureBridge().openNotificationSettings();
+    if(cfg.smsEnabled&&!st.smsPermission)captureBridge().requestSmsPermission();
+    if(captureBridge().requestPostNotifPermission)captureBridge().requestPostNotifPermission();
+    closeModal();render();toast("Leitura configurada. Compras lidas vão para Confirmar lançamentos.");
+  };
+  $("#capOff").onclick=function(){
+    captureBridge().saveCaptureConfig(JSON.stringify(collect(true)));
+    closeModal();render();toast("Leitura desligada. A fila continua guardada até você limpar.");
+  };
+  $("#capTest").onclick=function(){
+    var r=captureBridge().simulateCapture();
+    closeModal();openConfirmar();
+    toast(r==="ok"?"Exemplo na fila. Confira e decida: nada foi lançado.":"Exemplo já estava na fila (sem duplicar).");
+  };
+}
+function bindCapture(main){
+  $$("[data-open-confirmar]",main).forEach(function(b){b.onclick=openConfirmar});
+  var cc=$("#captureConfig",main);if(cc)cc.onclick=openCaptureConfig;
+  $$("[data-capture-launch]",main).forEach(function(b){
+    b.onclick=function(){
+      var item=captureQueue().filter(function(x){return x.id===b.dataset.captureLaunch})[0];
+      if(item)launchCaptureItem(item);
+    };
+  });
+  $$("[data-capture-edit]",main).forEach(function(b){
+    b.onclick=function(){
+      var item=captureQueue().filter(function(x){return x.id===b.dataset.captureEdit})[0];
+      if(item)openTxForm(null,item.type,capturePrefill(item));
+    };
+  });
+  $$("[data-capture-discard]",main).forEach(function(b){
+    b.onclick=function(){
+      removeCaptureItem(b.dataset.captureDiscard);render();
+      toast("Descartado. Nada foi lançado.");
+    };
+  });
+  var clear=$("#captureClear",main);
+  if(clear)clear.onclick=function(){
+    confirmModal("Limpar a fila?","As compras lidas saem da fila sem lançar nada. O saldo não muda.",
+      "Limpar fila",function(){
+        var b=captureBridge();if(b&&b.clearCaptureQueue)b.clearCaptureQueue();
+        render();toast("Fila limpa. Nada foi lançado.");
+      },true);
+  };
+}
+
 /* ================= modal / toast ================= */
 function openModal(html){
   $("#modalRoot").innerHTML='<div class="overlay" id="overlay"><div class="modal" role="dialog" aria-modal="true">'+html+"</div></div>";
@@ -2470,6 +2729,7 @@ function openTxForm(tx,presetType,prefill){
     if(where.cardId)data.faturaPaga=$("#fPaid").checked;
     if(isNew){
       data.id=uid();data.source=(prefill&&prefill.source)||"manual";
+      if(prefill&&prefill.origin)data.origin=prefill.origin;
       if(prefill&&prefill.pixKey)data.pixKey=prefill.pixKey;
       if(prefill&&prefill.receiver)db.learned[normText(prefill.receiver)]=data.category;
       db.txs.push(data);
@@ -2477,6 +2737,7 @@ function openTxForm(tx,presetType,prefill){
       Object.assign(tx,data);
     }
     ui.month=monthOf(date);
+    if(isNew&&prefill&&prefill.queueId)removeCaptureItem(prefill.queueId);
     save();closeModal();render();
     toast(isNew?"Lançamento salvo em "+monthLabel(ui.month)+".":"Lançamento atualizado.");
   };
