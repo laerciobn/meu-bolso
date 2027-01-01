@@ -559,7 +559,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .tx-check input{width:24px;height:24px;accent-color:var(--accent-solid);cursor:pointer}
 .row.selected{outline:2px solid var(--accent-solid);outline-offset:-2px;border-radius:var(--r-md)}
 
-/* ---------- v1.4.2 enxuto + aba Lançamentos ---------- */
+/* ---------- v1.5.0 enxuto + aba Lançamentos ---------- */
 .bottom-nav button{font-size:.68rem;min-width:0;padding-left:2px;padding-right:2px}
 .v3-outside{position:relative}
 .v3-outside .outside-foot{grid-column:1/-1;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
@@ -569,7 +569,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .due-filters select.search{flex:0 1 190px}
 @media(max-width:430px){.due-filters select.search{flex:1 1 140px}.v3-outside .outside-foot{flex-wrap:wrap}}
 
-/* ---------- v1.4.2 confirmar lançamentos (notificação/SMS) ---------- */
+/* ---------- v1.5.0 confirmar lançamentos (notificação/SMS) ---------- */
 .capture-banner{display:flex;gap:12px;align-items:center;background:var(--amber-soft,#fff4e0);border:1px solid var(--amber,#d98a00);border-radius:16px;padding:14px 16px;margin:0 0 16px}
 .capture-banner .grow{flex:1;min-width:0}
 .capture-item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px}
@@ -583,7 +583,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .bank-check .grow{flex:1;min-width:0}
 .perm-state{font-weight:700}
 
-/* ---------- v1.4.2 enxuto: lançamento direto ---------- */
+/* ---------- v1.5.0 enxuto: lançamento direto ---------- */
 .v3-actions{margin-top:14px}
 .v3-action{position:relative;min-height:86px;padding:11px 4px;gap:7px;border-radius:18px}
 .v3-action .qa-ic{width:44px;height:44px}
@@ -602,7 +602,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .tx-more .field{margin-top:12px}
 @media(max-width:760px){.v3-action{min-height:82px}.v3-action .qa-ic{width:42px;height:42px}}
 
-/* ---------- v1.4.2 compacto: telas menores no celular, toque >=40px ---------- */
+/* ---------- v1.5.0 compacto: telas menores no celular, toque >=40px ---------- */
 :root{--fs-caption:.74rem;--fs-small:.84rem;--fs-body:.92rem;--fs-strong:1rem;--fs-title:1.12rem;--r-md:14px;--r-lg:16px;--r-xl:20px}
 body{font-size:.95rem;line-height:1.4}
 .app-header .wrap{height:52px}
@@ -765,12 +765,83 @@ body{font-size:.95rem;line-height:1.4}
 }
 @media(min-width:640px){.overlay{padding:16px}.modal{border-radius:20px;padding:18px}}
 
-/* v1.4.2 botão Voltar visível no topo de modais e telas internas */
+/* v1.5.0 botão Voltar visível no topo de modais e telas internas */
 .modal-top{display:flex;align-items:center;margin:-2px 0 10px}
 .screen-top{display:flex;align-items:center;margin:0 0 10px}
 .back-btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 16px 8px 12px;min-height:42px;font-weight:850;font-size:.94rem}
 .back-btn:active{transform:scale(.98)}
 .back-btn .back-arrow{font-size:1.15rem;line-height:1;color:var(--green-d)}
+
+/* ---------- v1.5.0: icones, inicio limpo, lancamentos, dashboard, ajuda ---------- */
+.version-badge{display:inline-block!important;font-size:.72rem;padding:3px 8px}
+.cat-ico{display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border-radius:12px;border:1px solid var(--line);font-size:1.05rem;line-height:1}
+.tx-row{align-items:flex-start}
+.tx-amt-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:none}
+.tx-rest{font-size:.72rem;color:var(--amber);font-weight:700;white-space:nowrap}
+.home-version{text-align:center;color:var(--muted);font-size:.8rem;margin:14px 0 2px}
+.link-btn{border:0;background:transparent;color:var(--green-d);font-weight:800;cursor:pointer;padding:4px 2px;font-size:.8rem}
+.pend-resumo{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.pend-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pend-main small{color:var(--muted);font-weight:700}
+.pend-main b{font-size:1.25rem}
+.pend-main span{color:var(--muted);font-size:.86rem;line-height:1.45}
+.pend-over{color:var(--red)!important;font-weight:800}
+.tx-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tx-summary>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:11px 13px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.tx-summary small{color:var(--muted);font-weight:700;font-size:.76rem}
+.tx-summary b{font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-summary b.pos{color:var(--green-d)} .tx-summary b.neg{color:var(--red)}
+.tx-summary span{color:var(--muted);font-size:.78rem}
+.chip-scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chip-scroll::-webkit-scrollbar{display:none}
+.chip-scroll .chip{flex:none}
+.tx-advanced{margin:2px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:4px 14px}
+.tx-advanced summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:40px;display:flex;align-items:center}
+.tx-advanced-body{display:grid;gap:10px;padding-bottom:14px}
+.tx-advanced-body .search{width:100%}
+.tx-select-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 12px}
+.tx-select-row span{color:var(--muted);font-size:.84rem}
+.tx-group{padding-top:12px}
+.tx-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.tx-group-head h3{margin:0;font-size:.98rem;text-transform:capitalize}
+.tx-group-head span{color:var(--muted);font-size:.82rem}
+.tx-group-head .pos{color:var(--green-d)} .tx-group-head .neg{color:var(--red)}
+.dash-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.dash-kpis .stat{padding:13px 14px}
+.dash-kpis .v{font-size:1.18rem}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.dash-card{margin-bottom:0}
+.dash-card .rep-donut{max-width:190px}
+.dash-perf{color:var(--muted);line-height:1.6;margin-bottom:12px}
+.mini-bars{display:flex;align-items:flex-end;gap:8px;height:132px;padding-top:8px}
+.mini-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end;min-width:0}
+.mini-bar-track{display:flex;align-items:flex-end;gap:3px;height:104px;width:100%;justify-content:center}
+.mini-bar-track i{display:block;width:11px;border-radius:5px 5px 2px 2px;min-height:3px}
+.mini-bar-track i.in{background:var(--green)} .mini-bar-track i.out{background:var(--red)}
+.mini-bar-col small{color:var(--muted);font-size:.72rem;text-transform:capitalize}
+.mini-line{width:100%;height:auto}
+.mini-line .series{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.mini-line .axis{stroke:var(--line);stroke-width:1}
+.mini-line text{fill:var(--muted);font-size:10px}
+.help-list{display:grid;gap:8px;margin:10px 0}
+.help-item{background:var(--surface-muted,var(--card));border:1px solid var(--line);border-radius:14px;padding:2px 14px}
+.help-item summary{cursor:pointer;font-weight:800;padding:11px 0;min-height:40px;display:flex;align-items:center}
+.help-item p{color:var(--muted);line-height:1.6;padding:0 0 13px;margin:0}
+.cat-defaults{display:flex;flex-wrap:wrap;gap:8px}
+.cat-default{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:.86rem}
+.cat-default .cat-ico{width:30px;height:30px;border-radius:50%;font-size:.92rem}
+@media(max-width:760px){
+ .app-shell{padding-bottom:calc(126px + var(--bottom-pad))}
+ .v3-home{padding-bottom:10px}
+ .dash-kpis{grid-template-columns:1fr 1fr}
+ .dash-grid{grid-template-columns:1fr}
+ .tx-summary{grid-template-columns:repeat(3,1fr);gap:7px}
+ .tx-summary>div{padding:9px 10px}
+ .tx-summary b{font-size:.94rem}
+ .cat-ico{width:34px;height:34px;border-radius:10px;font-size:.98rem}
+ .pend-resumo{align-items:flex-start}
+}
+@media(max-width:380px){.tx-summary span{display:none}.version-badge{font-size:.66rem;padding:2px 6px}}
 </style>
 </head>
 <body>
@@ -901,7 +972,7 @@ body{font-size:.95rem;line-height:1.4}
     <div class="wrap">
       <a class="logo" href="#" onclick="return false"><span class="mark">R$</span>Meu Bolso</a>
       <span>Seus dados ficam só no seu aparelho.</span>
-      <span style="margin-left:auto">Versão 1.4.2</span>
+      <span style="margin-left:auto">Versão 1.5.0</span>
     </div>
   </footer>
 </div>
@@ -910,7 +981,7 @@ body{font-size:.95rem;line-height:1.4}
 <div id="appView" hidden>
   <header class="app-header">
     <div class="wrap">
-      <span class="logo"><span class="mark">R$</span>Meu Bolso</span><span class="version-badge">v1.4.2</span><button class="theme-shortcut" id="themeShortcut" type="button" aria-label="Alternar tema claro, escuro ou sistema" title="Tema: sistema">◐</button>
+      <span class="logo"><span class="mark">R$</span>Meu Bolso</span><span class="version-badge">v1.5.0</span><button class="theme-shortcut" id="themeShortcut" type="button" aria-label="Alternar tema claro, escuro ou sistema" title="Tema: sistema">◐</button>
       <span class="spacer"></span>
       <button class="btn btn-ghost btn-sm hide-mobile" data-install-help>Instalar no celular</button>
       <button class="btn btn-ghost btn-sm" id="backToSite">Voltar ao site</button>
@@ -1060,13 +1131,22 @@ function upcomingDues(limit){
 
 /* ================= dados ================= */
 var LS_KEY="meu-bolso-v1";
-var APP_VERSION="1.4.2";
+var APP_VERSION="1.5.0";
 var CATEGORIES=["Moradia","Alimentação","Transporte","Saúde","Educação","Lazer","Compras","Contas e serviços","Cartão de crédito","Salário","Outras receitas","Outros"];
-/* v1.4.2: padrão separada por tipo — receita não mostra categoria de despesa e vice-versa. "Outros" vale pros dois. */
+/* v1.5.0: padrão separada por tipo — receita não mostra categoria de despesa e vice-versa. "Outros" vale pros dois. */
 var CATEGORIES_DESPESA=["Moradia","Alimentação","Transporte","Saúde","Educação","Lazer","Compras","Contas e serviços","Cartão de crédito","Outros"];
 var CATEGORIES_RECEITA=["Salário","Outras receitas","Outros"];
 var CAT_COLORS=["#00875a","#2f6fed","#d98a00","#8b5cf6","#e5484d","#0e7490","#db2777","#475569"];
-var CAT_ICONS=["🏠","🛒","🚗","💊","🎓","🎉","🛍️","🧾","💳","💰","⭐","📌"];
+var CAT_ICONS=["🏠","🛒","🚗","💊","🎓","🎉","🛍️","🧾","💳","💰","⭐","📌","⛽","🍔","💡","📱","🏋️","✈️","🎁","🐶","👶","🔧","💼","📈"];
+/* v1.5.0: icone e cor padrao de cada categoria, pra reconhecer de relance. */
+var CAT_META_PADRAO={
+ "Moradia":{icon:"🏠",color:"#2f6fed"},"Alimentação":{icon:"🛒",color:"#d98a00"},
+ "Transporte":{icon:"🚗",color:"#0e7490"},"Saúde":{icon:"💊",color:"#e5484d"},
+ "Educação":{icon:"🎓",color:"#8b5cf6"},"Lazer":{icon:"🎉",color:"#db2777"},
+ "Compras":{icon:"🛍️",color:"#c026d3"},"Contas e serviços":{icon:"🧾",color:"#475569"},
+ "Cartão de crédito":{icon:"💳",color:"#7c3aed"},"Salário":{icon:"💰",color:"#00875a"},
+ "Outras receitas":{icon:"⭐",color:"#0e7490"},"Outros":{icon:"📌",color:"#64748b"},
+ "Ajuste de saldo":{icon:"⚖️",color:"#475569"}};
 function customCategories(){return Array.isArray(db.categories)?db.categories:[]}
 function categoriesFor(type){
   var out=(type==="receita"?CATEGORIES_RECEITA:CATEGORIES_DESPESA).slice();
@@ -1077,8 +1157,15 @@ function categoriesFor(type){
 }
 function categoryMeta(name){
   var c=customCategories().filter(function(x){return x.name===name})[0];
-  return c||{name:name,color:null,icon:null};
+  if(c)return{name:c.name,color:c.color||"#00875a",icon:c.icon||"📌"};
+  var d=CAT_META_PADRAO[name];
+  return{name:name,color:d?d.color:"#64748b",icon:d?d.icon:"📌"};
 }
+function categoryIconHTML(name){
+  var m=categoryMeta(name);
+  return '<span class="cat-ico" style="background:'+m.color+'22;border-color:'+m.color+'55" aria-hidden="true">'+m.icon+"</span>";
+}
+function categoryLabelHTML(name){return categoryIconHTML(name)+"<span>"+esc(name)+"</span>"}
 function categoryInUse(name){
   return db.txs.filter(function(t){return t.category===name}).length+
     (db.recurring||[]).filter(function(r){return r.category===name}).length;
@@ -1339,16 +1426,19 @@ function whereLabel(t){
 function selectableTx(t){return ui.selectMode&&!isAdjustment(t)&&!t.cardId&&remainingOf(t)>0}
 function txRow(t){
   var sign=isAdjustment(t)?(adjustmentValue(t)<0?"−":"+"):(t.type==="receita"?"+":"−");
-  return '<div class="row'+(selectableTx(t)&&ui.selected[t.id]?" selected":"")+'">'+
+  var parcial=paidAmountOf(t)>0&&!isSettled(t);
+  return '<div class="row tx-row'+(selectableTx(t)&&ui.selected[t.id]?" selected":"")+'">'+
     (selectableTx(t)?'<label class="tx-check"><input type="checkbox" data-select-tx="'+t.id+'" '+(ui.selected[t.id]?"checked":"")+' aria-label="Selecionar '+esc(t.desc)+'"></label>':"")+
+    categoryIconHTML(t.category)+
     '<div class="grow"><div class="t">'+esc(t.desc)+' '+statusTag(t)+'</div>'+
-    '<div class="s">'+dateBR(t.date)+" · "+esc(t.category)+" · "+esc(whereLabel(t))+
-    (t.source==="pix"?" · Pix por print":t.source==="recorrente"?" · Fixa/parcelada":t.source==="notificacao"?" · Notificação do banco":t.source==="sms"?" · SMS do banco":t.source==="teste"?" · Exemplo de teste":"")+((t.tags&&t.tags.length)?" · 🏷 "+t.tags.map(esc).join(", "):"")+"</div></div>"+
-    (paidAmountOf(t)>0&&!isSettled(t)?'<div class="s"><b>'+(t.type==="receita"?"Recebido":"Pago")+" "+fmt(paidAmountOf(t))+" de "+fmt(t.amount)+" · falta "+fmt(remainingOf(t))+"</b></div>"+
+    '<div class="s">'+esc(t.category)+" · "+esc(whereLabel(t))+
+    (t.source==="pix"?" · Pix por print":t.source==="recorrente"?" · Fixa/parcelada":t.source==="notificacao"?" · Notificação do banco":t.source==="sms"?" · SMS do banco":t.source==="teste"?" · Exemplo de teste":"")+((t.tags&&t.tags.length)?" · 🏷 "+t.tags.map(esc).join(", "):"")+"</div>"+
+    (parcial?'<div class="s"><b>'+(t.type==="receita"?"Recebido":"Pago")+" "+fmt(paidAmountOf(t))+" de "+fmt(t.amount)+" · falta "+fmt(remainingOf(t))+"</b></div>"+
       '<div class="tx-progress" role="progressbar" aria-valuenow="'+Math.round(paidAmountOf(t)/t.amount*100)+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso do pagamento parcial"><i style="width:'+Math.min(100,Math.round(paidAmountOf(t)/t.amount*100))+'%"></i></div>':"")+
     ((t.partials&&t.partials.length)?'<div class="s tx-history">Histórico: '+t.partials.map(function(x){return dateBR(x.date)+" "+fmt(x.amount)}).join(" · ")+"</div>":"")+
     "</div>"+
-    '<span class="amt '+((t.type==="receita"||adjustmentValue(t)>0)?"pos":"neg")+'">'+sign+" "+fmt(t.amount)+"</span>"+
+    '<div class="tx-amt-wrap"><span class="amt '+((t.type==="receita"||adjustmentValue(t)>0)?"pos":"neg")+'">'+sign+" "+fmt(t.amount)+"</span>"+
+    (parcial?'<span class="tx-rest">falta '+fmt(remainingOf(t))+"</span>":"")+"</div>"+
     (isAdjustment(t)?"":'<button class="pay-btn" data-partial-tx="'+t.id+'">'+(isSettled(t)?"Histórico":(t.type==="receita"?"Receber":"Pagar"))+"</button>"+
     '<button class="icon-btn" data-toggle-paid="'+t.id+'" title="'+(isSettled(t)?"Marcar pendente":"Marcar pago")+'" aria-label="Alternar pago">'+(isSettled(t)?"↩":"✓")+"</button>")+
     '<button class="icon-btn" data-edit-tx="'+t.id+'" aria-label="Editar">✎</button></div>';
@@ -1429,32 +1519,18 @@ function viewInicio(){
   var rec=sumPaid(txs.filter(function(t){return t.type==="receita"}));
   var desp=sumPaid(txs.filter(function(t){return t.type==="despesa"}));
   var pendPay=txs.filter(function(t){return t.type==="despesa"&&remainingOf(t)>0});
-  var pendRec=txs.filter(function(t){return t.type==="receita"&&remainingOf(t)>0});
-  var aPagar=sumRemaining(pendPay),aReceber=sumRemaining(pendRec);
-  var saldo=totalBalance(),disponivel=Math.round((saldo-aPagar)*100)/100;
-  var pct=rec>0?Math.round(desp/rec*100):0;
-  var barCls=pct>=100?"full":pct>=80?"warn":"";
+  var aPagarMes=sumRemaining(pendPay);
+  var saldo=totalBalance(),disponivel=Math.round((saldo-aPagarMes)*100)/100;
   var hide=db.prefs&&db.prefs.hideBalance;
-  var dark=resolvedTheme()==="dark";
   var h='<div class="v3-home">';
-  h+='<div class="v3-top"><div><h2>'+(dark?"Quanto posso usar?":"Meu Bolso")+'</h2><p>'+monthLabel(ui.month)+'</p></div>'+monthNavHTML()+"</div>";
-  if(dark){
-    h+='<section class="v3-safe" aria-label="Disponível com segurança"><div class="v3-balance-row"><span class="v3-eyebrow">Disponível com segurança</span>'+
-      '<button class="v3-eye" id="toggleHide" aria-label="'+(hide?"Mostrar valores":"Ocultar valores")+'" aria-pressed="'+!!hide+'">'+(hide?"◉":"◎")+"</button></div>"+
-      '<div class="v3-balance">'+masked(disponivel)+"</div>"+
-      '<p class="v3-note">Saldo confirmado '+masked(saldo)+"<br>menos "+masked(aPagar)+" a pagar neste mês</p>"+
-      '<div class="v3-safe-grid"><div><small>Confirmado</small><b>'+masked(saldo)+'</b></div>'+
-      '<div><small>A pagar</small><b>− '+masked(aPagar)+'</b></div>'+
-      '<div><small>A receber</small><b>+ '+masked(aReceber)+"</b></div></div></section>";
-  }else{
-    h+='<section aria-label="Saldo confirmado"><div class="v3-balance-row"><span class="v3-eyebrow">Saldo confirmado</span>'+
-      '<button class="v3-eye" id="toggleHide" aria-label="'+(hide?"Mostrar valores":"Ocultar valores")+'" aria-pressed="'+!!hide+'">'+(hide?"◉":"◎")+"</button></div>"+
-      '<div class="v3-balance">'+masked(saldo)+"</div>"+
-      '<p class="v3-note">Só entra o que você marcou pago ou recebido.</p>'+
-      '<div class="v3-flow"><div><small>Recebido</small><b class="in">+ '+masked(rec)+'</b></div>'+
-      '<div><small>Pago</small><b class="out">− '+masked(desp)+"</b></div>"+
-      '<div class="bar" role="progressbar" aria-valuenow="'+Math.min(100,pct)+'" aria-valuemin="0" aria-valuemax="100" aria-label="Percentual pago do que foi recebido"><i class="'+barCls+'" style="width:'+Math.min(100,pct)+'%"></i></div></div></section>';
-  }
+  h+='<div class="v3-top"><div><h2>Quanto posso usar?</h2></div>'+monthNavHTML()+"</div>";
+  h+='<section class="v3-safe" aria-label="Disponível com segurança"><div class="v3-balance-row"><span class="v3-eyebrow">Disponível com segurança</span>'+
+    '<button class="v3-eye" id="toggleHide" aria-label="'+(hide?"Mostrar valores":"Ocultar valores")+'" aria-pressed="'+!!hide+'">'+(hide?"◉":"◎")+"</button></div>"+
+    '<div class="v3-balance">'+masked(disponivel)+"</div>"+
+    '<p class="v3-note">Saldo confirmado '+masked(saldo)+" menos "+masked(aPagarMes)+" a pagar neste mês.</p>"+
+    '<div class="v3-safe-grid"><div><small>Saldo confirmado</small><b>'+masked(saldo)+'</b></div>'+
+    '<div><small>Recebido no mês</small><b>+ '+masked(rec)+'</b></div>'+
+    '<div><small>Pago no mês</small><b>− '+masked(desp)+"</b></div></div></section>";
   var queueCount=captureQueue().length;
   h+='<div class="v3-actions" aria-label="Ações principais">'+
     '<button class="v3-action despesa" data-new-type="despesa" aria-label="Nova despesa"><span class="qa-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13m0 0 6-6m-6 6-6-6"/></svg></span>Despesa</button>'+
@@ -1464,15 +1540,18 @@ function viewInicio(){
   var allPendPay=db.txs.filter(function(t){return t.type==="despesa"&&remainingOf(t)>0});
   var allPendRec=db.txs.filter(function(t){return t.type==="receita"&&remainingOf(t)>0});
   var overdue=allPendPay.concat(allPendRec).filter(function(t){return t.date<todayISO()});
-  h+='<div class="v3-outside" aria-label="Pendências fora do saldo"><div><small>Fora do saldo</small><b class="pay">A pagar</b><span>'+masked(sumRemaining(allPendPay))+" · "+allPendPay.length+(allPendPay.length===1?" conta":" contas")+'</span></div>'+
-    '<div><small>&nbsp;</small><b class="receive">A receber</b><span>'+masked(sumRemaining(allPendRec))+" · "+allPendRec.length+(allPendRec.length===1?" receita":" receitas")+"</span></div>"+
-    '<div class="outside-foot"><span>'+(overdue.length?overdue.length+(overdue.length===1?" vencida":" vencidas")+" · "+masked(sumRemaining(overdue))+" em atraso":"Nada vencido")+'</span>'+
-    '<button class="btn btn-green btn-sm" data-pending>Ver vencimentos</button></div></div>';
+  h+='<div class="v3-outside pend-resumo" aria-label="Pendências fora do saldo">'+
+    '<div class="pend-main"><small>Fora do saldo · pendências</small>'+
+    '<b>'+masked(sumRemaining(allPendPay)+sumRemaining(allPendRec))+'</b>'+
+    '<span>A pagar '+masked(sumRemaining(allPendPay))+" ("+allPendPay.length+") · A receber "+masked(sumRemaining(allPendRec))+" ("+allPendRec.length+")"+
+    (overdue.length?"<br><span class=\"pend-over\">"+overdue.length+(overdue.length===1?" vencida":" vencidas")+" · "+masked(sumRemaining(overdue))+" em atraso</span>":"<br>Nada vencido")+"</span></div>"+
+    '<button class="btn btn-green btn-sm" data-pending>Ver vencimentos</button></div>';
   var cardTotal=db.cards.reduce(function(sum,c){return sum+cardUsed(c)},0);
   h+='<div class="v3-section"><h3>Contas e cartão</h3><button data-goto="contas">Gerenciar</button></div>'+
     '<div class="v3-accounts-summary">'+
-    '<button class="v3-account-summary" data-goto="contas"><small>Contas</small><b>'+masked(saldo)+'</b><span>'+db.accounts.length+(db.accounts.length===1?" conta":" contas")+' · saldo confirmado</span></button>'+
-    '<button class="v3-account-summary" data-goto="contas"><small>Cartões</small><b>'+masked(cardTotal)+'</b><span>'+(db.cards.length?db.cards.length+(db.cards.length===1?" cartão":" cartões")+" · fatura fora do saldo":"Nenhum cartão")+'</span></button></div>';
+    '<button class="v3-account-summary" data-goto="contas"><small>🏦 Contas</small><b>'+masked(saldo)+'</b><span>'+db.accounts.length+(db.accounts.length===1?" conta":" contas")+' · saldo confirmado</span></button>'+
+    '<button class="v3-account-summary" data-goto="contas"><small>💳 Cartões</small><b>'+masked(cardTotal)+'</b><span>'+(db.cards.length?db.cards.length+(db.cards.length===1?" cartão":" cartões")+" · fatura fora do saldo":"Nenhum cartão")+'</span></button></div>';
+  h+='<p class="home-version">Meu Bolso · versão '+APP_VERSION+' · <button type="button" class="link-btn" data-help>Ajuda</button></p>';
   return h+"</div>";
 }
 function goalProgressHTML(g){
@@ -1482,6 +1561,14 @@ function goalProgressHTML(g){
     '<div class="bar" style="margin-top:8px" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso da meta '+esc(g.name)+'"><i style="width:'+pct+'%"></i></div>'+
     '<div style="color:var(--muted);font-size:.92rem;margin-top:6px">'+fmt(g.saved)+" de "+fmt(g.target)+
     (falta>0?" · faltam <b>"+fmt(falta)+"</b>":" · <b>meta alcançada</b>")+"</div></div>";
+}
+function txGroupLabel(iso){
+  var today=todayISO();
+  if(iso===today)return "Hoje · "+dateBR(iso);
+  if(iso===isoAddDays(today,-1))return "Ontem · "+dateBR(iso);
+  if(iso===isoAddDays(today,1))return "Amanhã · "+dateBR(iso);
+  var d=new Date(iso+"T12:00:00");
+  return d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")+" · "+dateBR(iso)+(iso<today?" · vencido":"");
 }
 function viewLancamentos(){
   var today=todayISO();
@@ -1506,34 +1593,35 @@ function viewLancamentos(){
     var q=normText(ui.txSearch);
     txs=txs.filter(function(t){return normText(t.desc+" "+t.category+" "+(t.tags||[]).join(" ")).indexOf(q)>-1});
   }
+  var pendAll=db.txs.filter(function(t){return !isAdjustment(t)&&remainingOf(t)>0});
+  var pp=sumRemaining(pendAll.filter(function(t){return t.type==="despesa"}));
+  var pr=sumRemaining(pendAll.filter(function(t){return t.type==="receita"}));
+  var od=pendAll.filter(function(t){return t.date<today});
+  var h='<div class="panel-head"><h2>Lançamentos</h2><span class="spacer"></span>'+(dueMode?"":monthNavHTML())+"</div>";
+  h+='<div class="tx-summary" aria-label="Resumo de pendências">'+
+    '<div><small>A pagar</small><b class="neg">− '+fmt(pp)+'</b><span>'+pendAll.filter(function(t){return t.type==="despesa"}).length+' conta(s)</span></div>'+
+    '<div><small>A receber</small><b class="pos">+ '+fmt(pr)+'</b><span>'+pendAll.filter(function(t){return t.type==="receita"}).length+' receita(s)</span></div>'+
+    '<div><small>Vencidas</small><b class="'+(od.length?"neg":"")+'">'+od.length+'</b><span>'+(od.length?fmt(sumRemaining(od))+" em atraso":"em dia")+"</span></div></div>";
   var chips=[["pendentes","Pendentes"],["vencidos","Vencidos"],["hoje","Hoje"],["proximos","Próximos"],
     ["todas","Todos"],["receitas","Receitas"],["despesas","Despesas"],["ajustes","Ajustes"]];
-  var h='<div class="panel-head"><h2>Lançamentos e vencimentos</h2><span class="spacer"></span>'+
-    (dueMode?"":monthNavHTML())+"</div>";
-  var pendAll=db.txs.filter(function(t){return !isAdjustment(t)&&remainingOf(t)>0});
-  if(pendAll.length){
-    var pp=sumRemaining(pendAll.filter(function(t){return t.type==="despesa"}));
-    var pr=sumRemaining(pendAll.filter(function(t){return t.type==="receita"}));
-    var od=pendAll.filter(function(t){return t.date<today});
-    h+='<div class="v3-pending-summary"><span class="v3-eyebrow">Pendências · fora do saldo</span>'+
-      '<div class="total">'+fmt(pp+pr)+'</div><p>'+
-      (pp>0?"A pagar <b>"+fmt(pp)+"</b>":"")+(pp>0&&pr>0?" · ":"")+(pr>0?"A receber <b>"+fmt(pr)+"</b>":"")+
-      (od.length?"<br><b>"+od.length+(od.length===1?" vencida":" vencidas")+"</b> · "+fmt(sumRemaining(od))+" em atraso":"")+
-      '<br>Só o valor marcado pago ou recebido mexe no saldo. Parcial mantém restante e histórico.</p></div>';
-  }
+  h+='<div class="due-filters chip-scroll" role="group" aria-label="Filtros de lançamentos">'+chips.map(function(c){
+      return '<button class="chip'+(ui.txFilter===c[0]?" active":"")+'" data-filter="'+c[0]+'" aria-pressed="'+(ui.txFilter===c[0])+'">'+c[1]+"</button>";
+    }).join("")+"</div>";
   var cats=[];
   db.txs.forEach(function(t){if(t.category&&cats.indexOf(t.category)<0)cats.push(t.category)});
   cats.sort();
-  h+='<div class="due-filters" role="group" aria-label="Filtros de lançamentos">'+chips.map(function(c){
-      return '<button class="chip'+(ui.txFilter===c[0]?" active":"")+'" data-filter="'+c[0]+'" aria-pressed="'+(ui.txFilter===c[0])+'">'+c[1]+"</button>";
-    }).join("")+
+  var advOpen=!!(ui.txSearch||ui.txCategory||ui.tagFilter||ui.txType);
+  h+='<details class="tx-advanced"'+(advOpen?" open":"")+'><summary>🔎 Buscar e filtrar'+(advOpen?" · filtro ligado":"")+'</summary><div class="tx-advanced-body">'+
+    '<input class="search" id="txSearch" placeholder="Buscar descrição, categoria ou tag…" value="'+esc(ui.txSearch)+'">'+
     '<select class="search" id="txCategory" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option>'+
-    cats.map(function(c){return '<option value="'+esc(c)+'"'+(ui.txCategory===c?" selected":"")+">"+esc(c)+"</option>"}).join("")+"</select>"+
-    '<input class="search" id="txSearch" placeholder="Buscar lançamento…" value="'+esc(ui.txSearch)+'"></div>';
-  if(ui.txType)h+='<div class="select-bar"><div class="grow"><b>Só '+(ui.txType==="receita"?"receitas":"despesas")+'</b></div><button class="btn btn-ghost btn-sm" id="txTypeClear">Limpar filtro</button></div>';
+    cats.map(function(c){return '<option value="'+esc(c)+'"'+(ui.txCategory===c?" selected":"")+">"+categoryMeta(c).icon+" "+esc(c)+"</option>"}).join("")+"</select>"+
+    (ui.txType?'<div class="select-bar"><div class="grow"><b>Só '+(ui.txType==="receita"?"receitas":"despesas")+'</b></div><button class="btn btn-ghost btn-sm" id="txTypeClear">Limpar</button></div>':"")+
+    (ui.tagFilter?'<div class="select-bar"><div class="grow"><b>Tag: '+esc(ui.tagFilter)+'</b></div><button class="btn btn-ghost btn-sm" id="tagFilterClear">Limpar</button></div>':"")+
+    "</div></details>";
   var visiblePending=txs.filter(function(t){return !isAdjustment(t)&&!t.cardId&&remainingOf(t)>0});
   if(visiblePending.length&&!ui.selectMode)
-    h+='<div style="margin:4px 0 12px"><button class="btn btn-ghost btn-sm" id="selectModeBtn">☑ Selecionar para pagar/receber</button></div>';
+    h+='<div class="tx-select-row"><button class="btn btn-ghost btn-sm" id="selectModeBtn">☑ Selecionar para pagar/receber</button>'+
+      '<span>'+txs.length+' lançamento(s) nesta lista</span></div>';
   if(ui.selectMode){
     var sel=selectedTxs();
     var selPay=sumRemaining(sel.filter(function(t){return t.type==="despesa"}));
@@ -1544,14 +1632,25 @@ function viewLancamentos(){
       '<button class="btn btn-ghost btn-sm" id="selectCancelBtn">Cancelar seleção</button>'+
       '<button class="btn btn-green" id="settleSelectedBtn" '+(sel.length?"":"disabled")+'>'+(selRec>0&&!selPay?"Receber selecionadas":selPay>0&&selRec>0?"Baixar selecionadas":"Pagar selecionadas")+'</button></div>';
   }
-  if(ui.tagFilter)h+='<div class="select-bar"><div class="grow"><b>Tag: '+esc(ui.tagFilter)+'</b></div><button class="btn btn-ghost btn-sm" id="tagFilterClear">Limpar filtro</button></div>';
   var emptyMsg={pendentes:"Nada pendente. Tudo confirmado.",vencidos:"Nada vencido. Em dia!",
     hoje:"Nada vencendo hoje.",proximos:"Nada vencendo daqui pra frente."}[ui.txFilter]||
     "Nada por aqui neste mês";
-  h+='<div class="box">';
-  h+=txs.length?'<div class="list">'+txs.map(txRow).join("")+"</div>"
-    :'<div class="empty"><b>'+emptyMsg+'</b>Toque no botão <b>+</b> para lançar.</div>';
-  h+="</div>";
+  if(!txs.length){
+    h+='<div class="box"><div class="empty"><b>'+emptyMsg+'</b>Toque no botão <b>+</b> para lançar.</div></div>';
+    return h;
+  }
+  var groups={},order=[];
+  txs.forEach(function(t){if(!groups[t.date]){groups[t.date]=[];order.push(t.date)}groups[t.date].push(t)});
+  h+=order.map(function(iso){
+    var list=groups[iso];
+    var dayRec=sumPaid(list.filter(function(t){return t.type==="receita"}));
+    var dayDesp=sumPaid(list.filter(function(t){return t.type==="despesa"}));
+    var dayPend=sumRemaining(list.filter(function(t){return !isAdjustment(t)}));
+    return '<section class="box tx-group" aria-label="'+esc(txGroupLabel(iso))+'"><div class="tx-group-head"><h3>'+esc(txGroupLabel(iso))+'</h3>'+
+      '<span>'+list.length+' item(ns)'+(dayPend>0?" · falta "+fmt(dayPend):"")+
+      (dayRec>0?' · <b class="pos">+ '+fmt(dayRec)+"</b>":"")+(dayDesp>0?' · <b class="neg">− '+fmt(dayDesp)+"</b>":"")+"</span></div>"+
+      '<div class="list">'+list.map(txRow).join("")+"</div></section>";
+  }).join("");
   return h;
 }
 function viewContas(){
@@ -1732,8 +1831,7 @@ function donutHTML(items,total,centerLabel,emptyText){
 function legendHTML(items,posTotal){
   return '<div class="rep-legend">'+items.map(function(x,i){
     var pct=posTotal>0&&x.value>0?Math.round(x.value/posTotal*100):0;
-    return '<div class="rep-legend-row"><span class="rep-dot" style="background:'+
-      repPalette()[i%repPalette().length]+'" aria-hidden="true"></span><span class="grow"><b>'+esc(x.label)+
+    return '<div class="rep-legend-row">'+(CAT_META_PADRAO[x.label]||customCategories().some(function(c){return c.name===x.label})?categoryIconHTML(x.label):'<span class="rep-dot" style="background:'+repPalette()[i%repPalette().length]+'" aria-hidden="true"></span>')+'<span class="grow"><b>'+esc(x.label)+
       "</b><small>"+pct+"% do total</small></span><span class=\"val\">"+fmt(x.value)+"</span></div>";
   }).join("")+"</div>";
 }
@@ -1772,7 +1870,7 @@ function detailHTML(title,events){
   if(!events.length)return '<div class="rep-detail"><h4>'+esc(title)+'</h4><p class="rep-period">Nenhum valor confirmado aqui.</p></div>';
   return '<div class="rep-detail"><h4>Detalhe — '+esc(title)+"</h4>"+
     events.slice().sort(function(a,b){return a.date>b.date?-1:1}).map(function(e){
-      return '<div class="row"><div class="grow"><div class="t">'+esc(e.desc)+'</div><div class="s">'+
+      return '<div class="row">'+categoryIconHTML(e.category)+'<div class="grow"><div class="t">'+esc(e.desc)+'</div><div class="s">'+
         dateBR(e.date)+" · "+esc(e.category)+" · "+esc(e.where)+"</div></div>"+
         '<span class="amt '+(e.type==="receita"?"pos":"neg")+'">'+(e.type==="receita"?"+":"−")+" "+fmt(e.amount)+"</span></div>";
     }).join("")+"</div>";
@@ -1940,7 +2038,7 @@ function balanceByHTML(ym,by){
     if(!items.length)return '<div class="empty">Nada confirmado.</div>';
     return '<div class="rep-legend">'+items.map(function(x,i){
       var pct=total>0?Math.round(x.value/total*100):0;
-      return '<div class="rep-legend-row"><span class="rep-dot" style="background:'+repPalette()[i%10]+'"></span>'+
+      return '<div class="rep-legend-row">'+(by==="categoria"?categoryIconHTML(x.label):'<span class="rep-dot" style="background:'+repPalette()[i%10]+'"></span>')+
         '<span class="grow"><b>'+esc(x.label)+'</b><small>'+pct+'%</small></span><span class="val">'+fmt(x.value)+'</span></div>';
     }).join("")+"</div>";
   }
@@ -2020,7 +2118,8 @@ function openMorePanel(){
       item("tema","◐","Tema","Claro, escuro ou sistema")+
       item("backup","💾","Backup","Baixar ou restaurar seus dados")+
       item("fixas","🔁","Fixas e parceladas","Recorrências dos próximos meses")+
-      item("lancamentos","🧾","Lançamentos e vencimentos","Pendentes, vencidos, hoje e próximos")+"</div>";
+      item("lancamentos","🧾","Lançamentos e vencimentos","Pendentes, vencidos, hoje e próximos")+
+      item("ajuda","❓","Ajuda","Como usar o Meu Bolso, passo a passo")+"</div>";
   }else{
     body='<p class="hint">Meu Bolso · versão '+APP_VERSION+'<br>Controle financeiro pessoal: saldo só com pago/recebido, parcial com histórico, Pix por print e dados só neste aparelho, sem login.</p>'+
       '<div class="quick">'+item("ajuda","❓","Ajuda","Como funciona a regra do saldo")+
@@ -2041,7 +2140,7 @@ function moreAction(action){
   if(action==="lancamentos"){closeModal();ui.tab="lancamentos";render();return}
   if(action==="categorias"||action==="tema"||action==="backup"){closeModal();ui.tab="ajustes";render();return}
   if(action==="instalar"){closeModal();return installHelp()}
-  if(action==="ajuda")return openModal('<h3>Ajuda</h3><p class="hint">Pendente não mexe no saldo. Só debita quando marcar que pagou e só credita quando marcar que recebeu. Pagamento parcial debita só a parte paga e guarda o restante com histórico. Ajuste de saldo corrige a conta sem virar receita nem despesa.</p><div class="modal-actions"><button class="btn btn-green" onclick="closeModal()">Entendi</button></div>');
+  if(action==="ajuda")return openHelp();
   if(action==="tags")return openTags();
   if(action==="importar")return openImport();
   if(action==="exportar")return openExport();
@@ -2050,6 +2149,30 @@ function moreAction(action){
   if(action==="confirmar"){closeModal();return openConfirmar()}
   if(action==="leitura"){closeModal();ui.tab="ajustes";render();return}
   if(action==="lembrete")return openReminder();
+}
+function openHelp(){
+  var sec=[
+   ["🚀 Começar","1) Confira o saldo em Contas (se estiver errado, use Ajustar saldo). 2) Toque em Despesa ou Receita no Início e lance. 3) Faça backup em Ajustes de vez em quando. Sem login: os dados ficam só neste aparelho."],
+   ["⬇️ Despesa e ⬆️ Receita","No Início, toque em Despesa ou Receita: o formulário já abre no tipo certo, com o valor pronto para digitar. Escolha a categoria pelo ícone, a conta ou cartão e a data. O botão Voltar fecha sem salvar."],
+   ["✅ Pago / Recebido (regra do saldo)","Lançamento novo nasce pendente e NÃO mexe no saldo. Só debita quando você marcar que pagou e só credita quando marcar que recebeu (interruptor Já paguei/Já recebi ou botão Pagar/Receber na lista)."],
+   ["◐ Pagamento parcial","Conta de R$ 200 e só pagou R$ 100? Toque em Pagar, informe 100 e a data. O saldo debita só os 100, ficam 100 pendentes com selo Pago parcial e o histórico guardado. Dá para estornar uma parte no Histórico."],
+   ["📅 Vencimentos e selecionar várias","Na aba Lançamentos ficam Pendentes, Vencidos, Hoje e Próximos, agrupados por data. Use ☑ Selecionar para marcar várias contas com checkbox e pagar/receber tudo de uma vez; parcial baixa só o restante."],
+   ["💳 Cartão e fatura","Compra no cartão entra na fatura e fica fora do saldo. Só debita da conta quando você pagar a fatura em Contas (aceita pagamento parcial da fatura também)."],
+   ["🧾 Pix por print","Toque em Pix print, escolha o comprovante e confira valor, recebedor e data antes de lançar. Se o mesmo Pix já foi lançado, o app avisa e barra o duplicado."],
+   ["🔔 Notificações e SMS do banco (APK)","Em Ajustes > Ler notificações e SMS, ligue e escolha seus bancos/remetentes. Passou o cartão, o aviso cai em Confirmar: você confere e toca Lançar, Editar ou Descartar. Nunca lança sozinho e não lê sua caixa de entrada."],
+   ["🏷️ Categorias com ícone","Cada categoria tem ícone e cor para reconhecer de relance na lista e nos relatórios. Em Ajustes > Minhas categorias você cria as suas, escolhendo nome, tipo, cor e ícone."],
+   ["📊 Relatórios e dashboard","Relatórios mostra o dashboard do mês (recebido, pago, resultado, economia), rosca por categoria, barras de 6 meses e linha do saldo. Toque num gráfico/barra para detalhar. Só entra pago/recebido; parcial pela data de cada parte; ajuste fica fora."],
+   ["⚖️ Ajuste de saldo","Em Contas > Ajustar saldo você corrige o saldo para o valor certo sem virar receita nem despesa. Serve para saldo antigo que você não sabe quanto era."],
+   ["💾 Backup e restaurar","Em Ajustes, Baixar backup guarda um arquivo com tudo. Restaurar substitui os dados deste aparelho pelos do arquivo (confirme antes). Trocar de celular = baixar o backup num e restaurar no outro."],
+   ["🔒 Privacidade","Sem login, sem servidor e sem anúncios: lançamentos, fila de confirmação e categorias ficam só neste aparelho. A leitura de notificações/SMS é opcional, só dos bancos que você escolher, e dá para desligar tudo em Ajustes."]
+  ];
+  openModal('<h3>❓ Ajuda · Meu Bolso v'+APP_VERSION+'</h3>'+
+    '<p class="hint">Toque num assunto para abrir. Regra principal: pendente não mexe no saldo — só pago/recebido conta.</p>'+
+    '<div class="help-list">'+sec.map(function(x,i){
+      return '<details class="help-item"'+(i===0?" open":"")+'><summary>'+x[0]+"</summary><p>"+x[1]+"</p></details>";
+    }).join("")+"</div>"+
+    '<p class="hint">Meu Bolso · versão '+APP_VERSION+'</p>'+
+    '<div class="modal-actions"><button class="btn btn-green" onclick="closeModal()">Entendi</button></div>');
 }
 function openTags(){
   var tags=allTags();
@@ -2254,25 +2377,85 @@ function applyHomeCards(main){
     var top=home.querySelector(".v3-top");if(top)top.style.order="1";
   }catch(e){}
 }
+function miniBarsHTML(rows){
+  var max=Math.max.apply(null,rows.map(function(r){return Math.max(r.rec,r.desp)}).concat([1]));
+  return '<div class="mini-bars">'+rows.map(function(r){
+    return '<div class="mini-bar-col" title="'+esc(r.label)+": + "+fmt(r.rec)+" / − "+fmt(r.desp)+'">'+
+      '<div class="mini-bar-track"><i class="in" style="height:'+Math.max(2,Math.round(r.rec/max*100))+'%"></i>'+
+      '<i class="out" style="height:'+Math.max(2,Math.round(r.desp/max*100))+'%"></i></div>'+
+      '<small>'+esc(monthShort(r.key))+"</small></div>";
+  }).join("")+'</div><div class="rep-legend-inline"><span><i style="background:var(--green)"></i>Recebido</span><span><i style="background:var(--red)"></i>Pago</span></div>';
+}
+function miniLineHTML(points){
+  var W=320,H=120,L=8,R=8,T=12,B=22;
+  var vals=points.map(function(p){return p.value});
+  var max=Math.max.apply(null,vals.concat([0])),min=Math.min.apply(null,vals.concat([0]));
+  if(max===min)max=min+1;
+  function X(i){return points.length===1?W/2:L+i*(W-L-R)/(points.length-1)}
+  function Y(v){return T+(H-T-B)*(1-(v-min)/(max-min))}
+  var line=points.map(function(p,i){return X(i).toFixed(1)+","+Y(p.value).toFixed(1)}).join(" ");
+  var zeroY=Y(0);
+  return '<svg class="mini-line" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Saldo confirmado ao fim de cada mês: '+
+    esc(points.map(function(p){return monthShort(p.key)+" "+fmt(p.value)}).join(", "))+'">'+
+    '<line class="axis" x1="'+L+'" y1="'+zeroY+'" x2="'+(W-R)+'" y2="'+zeroY+'"/>'+
+    '<polyline class="series" points="'+line+'" stroke="var(--green)"/>'+
+    points.map(function(p,i){return '<circle cx="'+X(i)+'" cy="'+Y(p.value)+'" r="3.5" fill="var(--green)"><title>'+esc(monthLabel(p.key)+": "+fmt(p.value))+"</title></circle>"+
+      '<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(monthShort(p.key))+"</text>"}).join("")+"</svg>"+
+    '<p class="rep-period">Saldo confirmado: <b>'+fmt(points.length?points[points.length-1].value:0)+"</b></p>";
+}
+function dashboardHTML(){
+  var events=confirmedEvents(),ym=ui.month;
+  var p=monthPerformance(ym);
+  var months=[];for(var k=5;k>=0;k--)months.push(shiftMonth(ym,-k));
+  var rows=months.map(function(mm){
+    var ev=eventsIn(events,mm+"-01",mm+"-"+pad(monthLastDay(mm)),null);
+    return{key:mm,label:monthLabel(mm),rec:sumEvents(ev.filter(function(e){return e.type==="receita"})),
+      desp:sumEvents(ev.filter(function(e){return e.type==="despesa"}))};
+  });
+  var saldoIni=db.accounts.reduce(function(s,a){return s+Number(a.initial||0)},0);
+  var linePoints=months.map(function(mm){
+    var end=mm+"-"+pad(monthLastDay(mm));
+    var net=events.filter(function(e){return e.date<=end}).reduce(function(s,e){return s+(e.type==="receita"?e.amount:-e.amount)},0);
+    var adj=db.txs.filter(function(t){return isAdjustment(t)&&t.date<=end}).reduce(function(s,t){return s+adjustmentValue(t)},0);
+    return{key:mm,value:round2(saldoIni+net+adj)};
+  });
+  var despItems=groupEvents(eventsIn(events,ym+"-01",ym+"-"+pad(monthLastDay(ym)),"despesa"),function(e){return e.category});
+  return '<section class="dash" aria-label="Dashboard do mês">'+
+    '<div class="dash-kpis">'+
+    '<div class="stat"><small>⬆ Recebido</small><div class="v pos">+ '+fmt(p.rec)+'</div><small>'+monthLabel(ym)+'</small></div>'+
+    '<div class="stat"><small>⬇ Pago</small><div class="v neg">− '+fmt(p.desp)+'</div><small>'+p.pctGasto+'% do recebido</small></div>'+
+    '<div class="stat"><small>Resultado</small><div class="v '+(p.balanco<0?"neg":"pos")+'">'+fmt(p.balanco)+'</div><small>recebido − pago</small></div>'+
+    '<div class="stat"><small>Economia</small><div class="v '+(p.economia<0?"neg":"pos")+'">'+p.economia+'%</div><small>dos ganhos · projeção '+fmt(p.projecao)+'</small></div></div>'+
+    '<div class="dash-grid">'+
+    '<div class="box dash-card"><h3>🍩 Para onde foi o dinheiro</h3>'+
+      donutHTML(despItems,p.desp,"Pago","Pague uma despesa para ela aparecer aqui.")+
+      '<button class="btn btn-ghost btn-sm" data-dash-report="desp-cat">Abrir relatório</button></div>'+
+    '<div class="box dash-card"><h3>▦ Recebido x pago · 6 meses</h3>'+miniBarsHTML(rows)+
+      '<button class="btn btn-ghost btn-sm" data-dash-report="balanco-mensal">Abrir balanço mensal</button></div>'+
+    '<div class="box dash-card"><h3>⌁ Saldo confirmado · 6 meses</h3>'+miniLineHTML(linePoints)+
+      '<button class="btn btn-ghost btn-sm" data-dash-report="fluxo-anual">Abrir fluxo de caixa</button></div>'+
+    '<div class="box dash-card"><h3>🏆 Meu Desempenho</h3><p class="dash-perf">Economia de <b>'+p.economia+'%</b> · gastou <b>'+p.pctGasto+'%</b> do que recebeu.<br>Balanço '+fmt(p.balanco)+' ('+(round2(p.balanco-p.prev.balanco)>=0?"▲ +":"▼ ")+fmt(round2(p.balanco-p.prev.balanco))+' vs mês anterior).</p>'+
+      '<button class="btn btn-ghost btn-sm" data-dash-report="desempenho">Abrir desempenho</button> '+
+      '<button class="btn btn-ghost btn-sm" data-dash-report="balanco-cat">Balanço por categoria</button></div>'+
+    "</div></section>";
+}
 function viewRelatorios(){
   var def=reportDef(ui.reportKind);
-  var events=confirmedEvents(),ym=ui.month;
-  var monthEvents=eventsIn(events,ym+"-01",ym+"-"+pad(monthLastDay(ym)),null);
-  var rec=sumEvents(monthEvents.filter(function(e){return e.type==="receita"}));
-  var desp=sumEvents(monthEvents.filter(function(e){return e.type==="despesa"}));
+  var ym=ui.month;
   var txs=monthTxs(ym);
   var pendDesp=sumRemaining(txs.filter(function(t){return t.type==="despesa"}));
   var pendRec=sumRemaining(txs.filter(function(t){return t.type==="receita"}));
   var h='<div class="panel-head"><h2>Relatórios</h2><span class="spacer"></span>'+monthNavHTML()+"</div>";
+  h+=dashboardHTML();
   h+='<p class="rep-note">Gráficos só com dinheiro confirmado: receita recebida e despesa paga. '+
-     'Pagamento parcial entra pelo valor e pela data de cada parte. Pendente e compra no cartão sem fatura paga ficam fora.</p>';
+     'Pagamento parcial entra pelo valor e pela data de cada parte. Pendente, ajuste de saldo e compra no cartão sem fatura paga ficam fora.</p>';
   h+='<div class="box"><div class="rep-controls">'+
     '<div class="rep-seg" role="group" aria-label="Tipo de gráfico">'+
     [["rosca","◍ Rosca"],["linha","⌁ Linha"],["barras","▦ Barras"]].map(function(o){
       return '<button type="button" data-report-chart="'+o[0]+'" class="'+(def.chart===o[0]?"active":"")+
         '" aria-pressed="'+(def.chart===o[0])+'">'+o[1]+"</button>";
     }).join("")+"</div>"+
-    '<div class="rep-field"><label for="reportKind">Relatório</label><select id="reportKind">'+
+    '<div class="rep-field"><label for="reportKind">Relatório detalhado</label><select id="reportKind">'+
     ["rosca","linha","barras"].map(function(chart){
       return '<optgroup label="'+(chart==="rosca"?"Rosca":chart==="linha"?"Linha":"Barras")+'">'+
         REPORTS.filter(function(r){return r.chart===chart}).map(function(r){
@@ -2280,10 +2463,6 @@ function viewRelatorios(){
         }).join("")+"</optgroup>";
     }).join("")+"</select></div></div>"+
     "<h3>"+esc(def.label)+"</h3>"+reportBodyHTML()+"</div>";
-  h+='<div class="cards" style="grid-template-columns:repeat(3,1fr)">'+
-    '<div class="stat"><small>Entrou no mês</small><div class="v pos">+ '+fmt(rec)+"</div></div>"+
-    '<div class="stat"><small>Saiu no mês</small><div class="v neg">− '+fmt(desp)+"</div></div>"+
-    '<div class="stat"><small>Resultado do mês</small><div class="v '+(rec-desp<0?"neg":"pos")+'">'+fmt(round2(rec-desp))+"</div></div></div>";
   if(db.goals.length){
     h+='<div class="box"><h3>Metas<span class="spacer"></span><button class="btn btn-ghost btn-sm" data-goto="metas">Ver metas</button></h3>'+
       db.goals.map(goalProgressHTML).join("")+"</div>";
@@ -2311,7 +2490,12 @@ function viewAjustes(){
     return '<div class="row"><span class="dot" style="background:'+(c.color||"var(--green)")+'"></span><div class="grow"><div class="t">'+(c.icon?c.icon+" ":"")+esc(c.name)+'</div><div class="s">'+(c.type==="ambas"?"Despesa e receita":c.type==="receita"?"Receita":"Despesa")+" · "+categoryInUse(c.name)+' lançamento(s)</div></div>'+
     '<button class="pay-btn" data-edit-category="'+c.id+'">Editar</button></div>';
   }).join("")+"</div>":'<div class="empty"><b>Nenhuma categoria sua ainda</b>As padrão já estão valendo.</div>')+
-  '<button class="btn btn-green btn-sm" id="addCategory" style="margin-top:12px">+ Nova categoria</button></div>'+
+  '<button class="btn btn-green btn-sm" id="addCategory" style="margin-top:12px">+ Nova categoria</button>'+
+  '<p style="color:var(--muted);margin:14px 0 8px"><b>Categorias padrão</b></p><div class="cat-defaults">'+
+  CATEGORIES_DESPESA.map(function(c){return '<span class="cat-default">'+categoryIconHTML(c)+esc(c)+"</span>"}).join("")+
+  CATEGORIES_RECEITA.filter(function(c){return c!=="Outros"}).map(function(c){return '<span class="cat-default">'+categoryIconHTML(c)+esc(c)+"</span>"}).join("")+
+  '</div></div>'+
+  '<div class="box"><h3>❓ Ajuda</h3><p style="color:var(--muted);line-height:1.6;margin-bottom:12px">Como lançar, pagar parcial, cartão, Pix por print, notificações/SMS, relatórios e backup — explicado simples.</p><button class="btn btn-green btn-sm" data-help>Abrir ajuda</button></div>'+
   captureCardHTML()+
   backupCardHTML()+
   '<div class="box"><p style="color:var(--muted);line-height:1.65">Seus lançamentos ficam somente neste navegador, sem login e sem servidor. Restaurar <b>substitui</b> os dados atuais deste aparelho pelos do arquivo.</p></div>'+
@@ -2352,6 +2536,9 @@ function bindView(main){
     if(first){ui.reportKind=first.kind;ui.reportDetail=null;render()}
   }});
   var rk=$("#reportKind",main);if(rk)rk.onchange=function(){ui.reportKind=rk.value;ui.reportDetail=null;render()};
+  $$("[data-dash-report]",main).forEach(function(b){b.onclick=function(){ui.reportKind=b.dataset.dashReport;ui.reportDetail=null;render();
+    var el=$("#reportKind");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}});
+  $$("[data-help]",main).forEach(function(b){b.onclick=openHelp});
   $$("[data-report-detail]",main).forEach(function(b){b.onclick=function(){
     ui.reportDetail=ui.reportDetail===b.dataset.reportDetail?null:b.dataset.reportDetail;render();
   }});
@@ -2568,7 +2755,7 @@ function payInvoice(card){
 }
 
 
-/* ================= v1.4.2 ler notificações e SMS (só APK) =================
+/* ================= v1.5.0 ler notificações e SMS (só APK) =================
    A leitura é opt-in no Android e NUNCA lança sozinha: cai na fila
    "Confirmar lançamentos" e a pessoa decide Lançar/Editar/Descartar.
    Na web, só explica que o recurso é do APK. */
@@ -2831,7 +3018,7 @@ function confirmModal(title,text,okLabel,onOk,danger){
 }
 function field(label,inner){return '<div class="field"><label>'+label+"</label>"+inner+"</div>"}
 function categoryOptions(sel,type){
-  return categoriesFor(type||"despesa").map(function(c){return '<option'+(c===sel?" selected":"")+">"+esc(c)+"</option>"}).join("");
+  return categoriesFor(type||"despesa").map(function(c){return '<option value="'+esc(c)+'"'+(c===sel?" selected":"")+">"+categoryMeta(c).icon+" "+esc(c)+"</option>"}).join("");
 }
 function whereOptions(selAccount,selCard){
   var h='<optgroup label="Contas">'+db.accounts.map(function(a){
