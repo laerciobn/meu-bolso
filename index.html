@@ -15,6 +15,18 @@
   --red:#e5484d; --red-soft:#fdecec; --amber:#d98a00; --amber-soft:#fdf3dd;
   --blue:#2f6fed; --blue-soft:#e7eefc; --purple:#8b5cf6; --purple-soft:#f0eafd;
   --radius:16px; --shadow:0 10px 30px rgba(6,35,28,.10);
+  /* Meu Bolso Design System v1 — tokens (ver manual visual) */
+  --on-accent:#fff; --on-dark:#eaf6f0; --on-dark-muted:#9fc4b6;
+  --success:var(--green-d); --accent-solid:#00875a; --accent-solid-hover:#006e47; --danger-solid:#c81e1e; --danger:var(--red); --warning:var(--amber); --info:var(--blue);
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px;
+  --r-sm:12px; --r-md:16px; --r-lg:20px; --r-xl:28px; --r-pill:999px;
+  --fs-caption:.78rem; --fs-small:.88rem; --fs-body:.95rem; --fs-strong:1.05rem;
+  --fs-title:1.28rem; --fs-display:clamp(2.2rem,9vw,3rem);
+  --shadow-sm:0 4px 14px rgba(6,35,28,.06); --shadow-md:0 10px 28px rgba(6,35,28,.08);
+  --shadow-lg:0 18px 38px rgba(6,60,44,.16); --shadow-accent:0 10px 22px rgba(0,168,107,.35);
+  --touch:44px; --chart-grid:#dde7e1;
+  --chart-1:#00875a; --chart-2:#2f6fed; --chart-3:#d98a00; --chart-4:#8b5cf6; --chart-5:#e5484d;
+  --chart-6:#0e7490; --chart-7:#b45309; --chart-8:#4d7c0f; --chart-9:#db2777; --chart-10:#475569;
   --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 *{box-sizing:border-box}
@@ -78,7 +90,7 @@ p{margin:0}
 .feature .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px;color:#fff}
 .feature h3{font-size:1.02rem;margin-bottom:6px}
 .feature p{color:var(--muted);font-size:.92rem;line-height:1.5}
-.ic.g{background:var(--green)} .ic.a{background:#f5a623} .ic.b{background:var(--blue)} .ic.p{background:var(--purple)}
+.ic.g{background:var(--green)} .ic.a{background:var(--amber)} .ic.b{background:var(--blue)} .ic.p{background:var(--purple)}
 .section{padding:56px 0}
 .section.alt{background:#fff;border-block:1px solid var(--line)}
 .section h2{font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--dark);margin:10px 0 12px}
@@ -150,7 +162,7 @@ p{margin:0}
 .empty b{color:var(--dark);display:block;font-size:1.05rem;margin-bottom:4px}
 .bar{height:10px;background:#e8efec;border-radius:99px;overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
-.bar>i.warn{background:#f5a623}.bar>i.full{background:var(--red)}
+.bar>i.warn{background:var(--amber)}.bar>i.full{background:var(--red)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;color:var(--muted);min-height:40px}
 .chip.active{background:var(--dark);color:#fff;border-color:var(--dark)}
@@ -347,7 +359,12 @@ body{background:linear-gradient(180deg,#eef6f1 0,#f4f7f5 240px)}
 
 /* ---------- UI/UX V3 claro/escuro v1.2.0 ---------- */
 :root{color-scheme:light;--surface:#fff;--surface2:#eef5f1;--heading:#10231d;--track:#e3ede7;--focus:#007a4d}
-html[data-theme="dark"]{color-scheme:dark;--dark:#07120f;--dark2:#0d2b22;--green:#00b978;--green-d:#35d99a;--green-soft:#12382c;--bg:#07120f;--card:#0e211b;--surface:#0e211b;--surface2:#132b23;--ink:#f2f8f5;--heading:#f2f8f5;--muted:#a9c2b7;--line:#24443a;--track:#1c382f;--red:#ff7b80;--red-soft:#3a1d22;--amber:#ffb84d;--amber-soft:#382a14;--blue:#7aa8ff;--blue-soft:#1b2c4d;--purple:#b79cff;--purple-soft:#2b2347;--shadow:0 14px 34px rgba(0,0,0,.34);--focus:#35d99a}
+html[data-theme="dark"]{color-scheme:dark;--dark:#07120f;--dark2:#0d2b22;--green:#00b978;--green-d:#35d99a;--green-soft:#12382c;--bg:#07120f;--card:#0e211b;--surface:#0e211b;--surface2:#132b23;--ink:#f2f8f5;--heading:#f2f8f5;--muted:#a9c2b7;--line:#24443a;--track:#1c382f;--red:#ff7b80;--red-soft:#3a1d22;--amber:#ffb84d;--amber-soft:#382a14;--blue:#7aa8ff;--blue-soft:#1b2c4d;--purple:#b79cff;--purple-soft:#2b2347;--shadow:0 14px 34px rgba(0,0,0,.34);--focus:#35d99a; --on-accent:#04150f; --accent-solid:#00b978; --accent-solid-hover:#35d99a; --danger-solid:#ff7b80; --on-dark:#eaf6f0; --on-dark-muted:#9fc4b6;
+  --shadow-sm:0 4px 14px rgba(0,0,0,.25); --shadow-md:0 10px 28px rgba(0,0,0,.30);
+  --shadow-lg:0 18px 38px rgba(0,0,0,.42); --shadow-accent:0 10px 22px rgba(0,185,120,.30);
+  --chart-grid:#24443a;
+  --chart-1:#35d99a; --chart-2:#7aa8ff; --chart-3:#ffb84d; --chart-4:#b79cff; --chart-5:#ff7b80;
+  --chart-6:#38bdf8; --chart-7:#f59e0b; --chart-8:#a3e635; --chart-9:#f472b6; --chart-10:#94a3b8}
 body{background:var(--bg)}
 html[data-theme="dark"] body{background:radial-gradient(900px 520px at 85% -10%,#0d3b2c 0,transparent 55%),var(--bg)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -433,7 +450,7 @@ html[data-theme="dark"] .chip.active{color:#04150f}
 }
 @media(max-width:380px){.v3-top p{display:none}.v3-top .month-nav b{min-width:92px}.v3-safe-grid small{font-size:.78rem}.v3-action{font-size:.76rem}.v3-outside{padding:15px}.v3-outside>div+div{padding-left:12px}}
 
-/* ---------- Relatórios v1.3.0 ---------- */
+/* ---------- Relatórios v1.3.1 ---------- */
 .rep-note{color:var(--muted);line-height:1.6;margin:-4px 0 16px}
 .rep-controls{display:grid;gap:14px;margin-bottom:18px}
 .rep-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface2);border-radius:999px;padding:5px}
@@ -480,6 +497,67 @@ html[data-theme="dark"] .chip.active{color:#04150f}
 .rep-legend-inline{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted);font-weight:800;margin-top:10px}
 .rep-legend-inline i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
 @media(max-width:420px){.rep-total{font-size:1.7rem}.rep-seg button{font-size:.92rem}}
+
+/* ============ Meu Bolso Design System v1 (v1.3.1) ============
+   Regra: tela nova usa token e componente daqui; cor solta, raio
+   solto e fonte solta são desvio. Manual: meu-bolso-manual-visual. */
+body{font-size:var(--fs-body);line-height:1.45}
+h1{font-size:var(--fs-title)} h2{font-size:1.12rem} h3{font-size:var(--fs-strong)}
+.btn{border-radius:var(--r-pill);min-height:var(--touch);font-size:var(--fs-body)}
+.btn-sm{min-height:40px;font-size:var(--fs-small)}
+.btn-green{background:var(--accent-solid);color:var(--on-accent)}
+.btn-green:hover{background:var(--accent-solid-hover)}
+.btn-danger{background:var(--danger-solid);color:var(--on-accent)}
+.btn-ghost{background:var(--surface);color:var(--ink)}
+.card,.box,.stat,.feature,.step,.spent-box,.v3-pending-summary,.v3-next,.v3-safe{
+  border-radius:var(--r-lg);border:1px solid var(--line);box-shadow:var(--shadow-md)}
+.mini-card,.tx-row,.account-row,.goal-row,.rep-row{border-radius:var(--r-md)}
+input,select,textarea{border-radius:var(--r-sm);min-height:var(--touch);font-size:1rem}
+.chip,.pill,.seg button,.rep-seg button,.filter-chip{border-radius:var(--r-pill);min-height:40px}
+.bottom-nav button,.side-nav button{min-height:52px}
+.bottom-nav button.active,.side-nav button.active{color:var(--green-d)}
+.modal,.sheet{border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:var(--shadow-lg)}
+.toast{border-radius:var(--r-pill);box-shadow:var(--shadow-lg)}
+.empty,.empty-state{border:1.5px dashed var(--line);border-radius:var(--r-lg);
+  color:var(--muted);text-align:center;padding:var(--sp-6) var(--sp-4)}
+.progress,.bar{background:var(--track);border-radius:var(--r-pill);overflow:hidden}
+.progress i,.bar i{background:var(--green);border-radius:var(--r-pill)}
+.amt,.money,.v3-balance,.total,td.num,.rep-row b{font-variant-numeric:tabular-nums}
+.pos{color:var(--success)} .neg{color:var(--danger)} .warn{color:var(--warning)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{
+  outline:3px solid var(--focus);outline-offset:2px}
+
+/* anti-overflow modal/telas 360-430px (print 14:22) */
+html,body{max-width:100%;overflow-x:hidden}
+.overlay{padding:0}
+.modal{width:100%;max-width:min(520px,100vw);box-sizing:border-box;padding:22px 16px calc(22px + var(--bottom-pad));overflow-x:hidden}
+.modal *,.app-shell *{min-width:0}
+.field input,.field select,.field textarea,.amount-wrap input{max-width:100%}
+.amount-wrap{max-width:100%}
+.amount-wrap input{font-size:clamp(1.6rem,8vw,2rem)}
+.cat-chips{max-width:100%}
+.cat-chip{max-width:100%;white-space:normal;text-align:center}
+.switch-row .grow{min-width:0}
+.switch{flex:none}
+.modal-actions .btn{flex:1 1 130px;min-width:0;white-space:normal}
+.seg button{min-width:0;white-space:normal}
+@media(max-width:430px){
+  .field-row{grid-template-columns:1fr}
+  .modal{padding-left:16px;padding-right:16px}
+  .cat-chip{padding:10px 14px}
+}
+@media(min-width:640px){.overlay{padding:20px}.modal{border-radius:var(--r-xl)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* seleção múltipla (manual visual: checkbox 44px, barra de ação fixa) */
+.select-bar{position:sticky;bottom:calc(84px + var(--bottom-pad));z-index:30;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:12px 14px;margin:12px 0}
+.select-bar .grow{flex:1;min-width:150px}
+.tx-check{display:grid;place-items:center;width:44px;height:44px;flex:none;cursor:pointer}
+.tx-check input{width:24px;height:24px;accent-color:var(--accent-solid);cursor:pointer}
+.row.selected{outline:2px solid var(--accent-solid);outline-offset:-2px;border-radius:var(--r-md)}
 </style>
 </head>
 <body>
@@ -610,7 +688,7 @@ html[data-theme="dark"] .chip.active{color:#04150f}
     <div class="wrap">
       <a class="logo" href="#" onclick="return false"><span class="mark">R$</span>Meu Bolso</a>
       <span>Seus dados ficam só no seu aparelho.</span>
-      <span style="margin-left:auto">Versão 1.3.0</span>
+      <span style="margin-left:auto">Versão 1.3.1</span>
     </div>
   </footer>
 </div>
@@ -619,7 +697,7 @@ html[data-theme="dark"] .chip.active{color:#04150f}
 <div id="appView" hidden>
   <header class="app-header">
     <div class="wrap">
-      <span class="logo"><span class="mark">R$</span>Meu Bolso</span><span class="version-badge">v1.3.0</span><button class="theme-shortcut" id="themeShortcut" type="button" aria-label="Alternar tema claro, escuro ou sistema" title="Tema: sistema">◐</button>
+      <span class="logo"><span class="mark">R$</span>Meu Bolso</span><span class="version-badge">v1.3.1</span><button class="theme-shortcut" id="themeShortcut" type="button" aria-label="Alternar tema claro, escuro ou sistema" title="Tema: sistema">◐</button>
       <span class="spacer"></span>
       <button class="btn btn-ghost btn-sm hide-mobile" data-install-help>Instalar no celular</button>
       <button class="btn btn-ghost btn-sm" id="backToSite">Voltar ao site</button>
@@ -769,7 +847,7 @@ function upcomingDues(limit){
 
 /* ================= dados ================= */
 var LS_KEY="meu-bolso-v1";
-var APP_VERSION="1.3.0";
+var APP_VERSION="1.3.1";
 var CATEGORIES=["Moradia","Alimentação","Transporte","Saúde","Educação","Lazer","Compras","Contas e serviços","Cartão de crédito","Salário","Outras receitas","Outros"];
 function emptyDB(){
   return {
@@ -857,7 +935,7 @@ function removeFutureOccurrences(rec){
 }
 
 /* ================= estado da tela ================= */
-var ui={tab:"inicio",month:curMonth(),txFilter:"todas",txSearch:"",hintDismissed:false,reportKind:"desp-cat",reportDetail:null};
+var ui={tab:"inicio",month:curMonth(),txFilter:"todas",txSearch:"",hintDismissed:false,reportKind:"desp-cat",reportDetail:null,selectMode:false,selected:{}};
 var TABS=[
   {id:"inicio",label:"Início",icon:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>'},
   {id:"lancamentos",label:"Lançamentos",icon:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/>'},
@@ -893,7 +971,7 @@ function openMore(){
   openModal('<h3>Mais opções</h3><p class="hint">Lançamentos, fixas, metas, backup e ajustes do Meu Bolso.</p>'+
     '<div class="quick">'+
     '<button data-more="lancamentos"><span class="ic" style="background:var(--green-d)">'+tabIcon(TABS[1])+'</span><span>Lançamentos<small>Todos os lançamentos do mês, com busca</small></span></button>'+
-    '<button data-more="fixas"><span class="ic" style="background:#f5a623">'+tabIcon(TABS[3])+'</span><span>Fixas e parceladas<small>Recorrências que geram os próximos meses</small></span></button>'+
+    '<button data-more="fixas"><span class="ic" style="background:var(--amber)">'+tabIcon(TABS[3])+'</span><span>Fixas e parceladas<small>Recorrências que geram os próximos meses</small></span></button>'+
     '<button data-more="metas"><span class="ic" style="background:var(--purple)">'+tabIcon(TABS[4])+'</span><span>Metas<small>Quanto já juntou e quanto falta</small></span></button>'+
     '<button data-more="ajustes"><span class="ic" style="background:var(--dark)">'+tabIcon(TABS[6])+'</span><span>Ajustes e backup<small>Baixar, restaurar ou apagar tudo</small></span></button>'+
     '<button data-more="instalar"><span class="ic g" style="background:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span><span>Instalar no celular<small>Adicionar à tela inicial</small></span></button>'+
@@ -952,9 +1030,12 @@ function whereLabel(t){
   if(t.cardId){var c=cardById(t.cardId);return c?c.name:"Cartão"}
   var a=accountById(t.accountId);return a?a.name:"Conta";
 }
+function selectableTx(t){return ui.selectMode&&!isAdjustment(t)&&!t.cardId&&remainingOf(t)>0}
 function txRow(t){
   var sign=isAdjustment(t)?(adjustmentValue(t)<0?"−":"+"):(t.type==="receita"?"+":"−");
-  return '<div class="row"><div class="grow"><div class="t">'+esc(t.desc)+' '+statusTag(t)+'</div>'+
+  return '<div class="row'+(selectableTx(t)&&ui.selected[t.id]?" selected":"")+'">'+
+    (selectableTx(t)?'<label class="tx-check"><input type="checkbox" data-select-tx="'+t.id+'" '+(ui.selected[t.id]?"checked":"")+' aria-label="Selecionar '+esc(t.desc)+'"></label>':"")+
+    '<div class="grow"><div class="t">'+esc(t.desc)+' '+statusTag(t)+'</div>'+
     '<div class="s">'+dateBR(t.date)+" · "+esc(t.category)+" · "+esc(whereLabel(t))+
     (t.source==="pix"?" · Pix por print":t.source==="recorrente"?" · Fixa/parcelada":"")+"</div></div>"+
     (paidAmountOf(t)>0&&!isSettled(t)?'<div class="s"><b>'+(t.type==="receita"?"Recebido":"Pago")+" "+fmt(paidAmountOf(t))+" de "+fmt(t.amount)+" · falta "+fmt(remainingOf(t))+"</b></div>"+
@@ -1139,6 +1220,19 @@ function viewLancamentos(){
       return '<button class="chip'+(ui.txFilter===c[0]?" active":"")+'" data-filter="'+c[0]+'">'+c[1]+"</button>";
     }).join("")+
     '<input class="search" id="txSearch" placeholder="Buscar lançamento…" value="'+esc(ui.txSearch)+'"></div>';
+  var visiblePending=txs.filter(function(t){return !isAdjustment(t)&&!t.cardId&&remainingOf(t)>0});
+  if(visiblePending.length&&!ui.selectMode)
+    h+='<div style="margin:4px 0 12px"><button class="btn btn-ghost btn-sm" id="selectModeBtn">☑ Selecionar para pagar/receber</button></div>';
+  if(ui.selectMode){
+    var sel=selectedTxs();
+    var selPay=sumRemaining(sel.filter(function(t){return t.type==="despesa"}));
+    var selRec=sumRemaining(sel.filter(function(t){return t.type==="receita"}));
+    h+='<div class="select-bar" role="region" aria-label="Seleção para pagar ou receber"><div class="grow"><b>'+sel.length+' selecionada(s)</b><br><span style="color:var(--muted)">'+
+      (selPay>0?"A pagar "+fmt(selPay):"")+(selPay>0&&selRec>0?" · ":"")+(selRec>0?"A receber "+fmt(selRec):"")+(sel.length?"":"Marque as contas abaixo")+'</span></div>'+
+      '<button class="btn btn-ghost btn-sm" id="selectAllBtn">Selecionar todas visíveis</button>'+
+      '<button class="btn btn-ghost btn-sm" id="selectCancelBtn">Cancelar seleção</button>'+
+      '<button class="btn btn-green" id="settleSelectedBtn" '+(sel.length?"":"disabled")+'>'+(selRec>0&&!selPay?"Receber selecionadas":selPay>0&&selRec>0?"Baixar selecionadas":"Pagar selecionadas")+'</button></div>';
+  }
   h+='<div class="box">';
   h+=txs.length?'<div class="list">'+txs.map(txRow).join("")+"</div>"
     :'<div class="empty"><b>Nada por aqui neste mês</b>Toque no botão <b>+</b> para lançar.</div>';
@@ -1233,7 +1327,7 @@ function viewMetas(){
   }).join("")+"</div>";
   return h;
 }
-/* ================= relatórios v1.3.0 =================
+/* ================= relatórios v1.3.1 =================
    Só valores confirmados entram: parcial pelo valor/data de cada
    pagamento ou recebimento; pendente fica fora; compra no cartão só
    entra quando a fatura é paga (total ou parcial). */
@@ -1255,7 +1349,8 @@ var REPORTS=[
  {kind:"fluxo-anual",chart:"barras",label:"Fluxo de caixa anual"},
  {kind:"desp-dia-semana",chart:"barras",label:"Despesas por dia da semana"}
 ];
-var REP_PALETTE=["#00875a","#2f6fed","#d98a00","#8b5cf6","#e5484d","#0e7490","#b45309","#4d7c0f","#db2777","#475569"];
+function repPalette(){var cs=(typeof getComputedStyle==="function")?getComputedStyle(document.documentElement):{getPropertyValue:function(){return ""}},out=[];for(var i=1;i<=10;i++){var v=cs.getPropertyValue("--chart-"+i).trim();out.push(v||"#00875a")}return out}
+var REP_PALETTE=repPalette();
 function reportDef(kind){return REPORTS.filter(function(r){return r.kind===kind})[0]||REPORTS[0]}
 function round2(v){return Math.round(Number(v||0)*100)/100}
 function confirmedEvents(){
@@ -1306,7 +1401,7 @@ function donutHTML(items,total,centerLabel,emptyText){
   var C=2*Math.PI*80,acc=0,segs="";
   positive.forEach(function(x,i){
     var frac=x.value/posTotal,len=Math.max(0,frac*C-2);
-    segs+='<circle cx="110" cy="110" r="80" fill="none" stroke="'+REP_PALETTE[i%REP_PALETTE.length]+
+    segs+='<circle cx="110" cy="110" r="80" fill="none" stroke="'+repPalette()[i%repPalette().length]+
       '" stroke-width="34" stroke-dasharray="'+len.toFixed(1)+" "+C.toFixed(1)+
       '" stroke-dashoffset="'+(-acc*C).toFixed(1)+'" transform="rotate(-90 110 110)"><title>'+
       esc(x.label)+": "+fmt(x.value)+" ("+Math.round(frac*100)+"%)</title></circle>";
@@ -1323,7 +1418,7 @@ function legendHTML(items,posTotal){
   return '<div class="rep-legend">'+items.map(function(x,i){
     var pct=posTotal>0&&x.value>0?Math.round(x.value/posTotal*100):0;
     return '<div class="rep-legend-row"><span class="rep-dot" style="background:'+
-      REP_PALETTE[i%REP_PALETTE.length]+'" aria-hidden="true"></span><span class="grow"><b>'+esc(x.label)+
+      repPalette()[i%repPalette().length]+'" aria-hidden="true"></span><span class="grow"><b>'+esc(x.label)+
       "</b><small>"+pct+"% do total</small></span><span class=\"val\">"+fmt(x.value)+"</span></div>";
   }).join("")+"</div>";
 }
@@ -1410,7 +1505,7 @@ function reportBodyHTML(){
   }
   if(def.chart==="linha"){
     var type2=def.kind.indexOf("rec-")===0?"receita":"despesa";
-    var color=type2==="receita"?"#00a86b":"#e5484d",points=[],period="";
+    var color=type2==="receita"?repPalette()[0]:repPalette()[4],points=[],period="";
     if(def.kind.endsWith("-semana")){
       var end=todayISO(),start=isoAddDays(end,-6);
       period="Últimos 7 dias: "+dateBR(start)+" a "+dateBR(end);
@@ -1571,6 +1666,13 @@ function bindView(main){
   $$("[data-theme-choice]",main).forEach(function(b){b.onclick=function(){setTheme(b.dataset.themeChoice);toast("Tema: "+(b.dataset.themeChoice==="light"?"claro":b.dataset.themeChoice==="dark"?"escuro":"sistema")+".")}});
   $$("[data-pending]",main).forEach(function(b){b.onclick=function(){ui.tab="lancamentos";ui.txFilter="pendentes";render();window.scrollTo(0,0)}});
   $$("[data-pending-type]",main).forEach(function(b){b.onclick=function(){ui.tab="lancamentos";ui.txFilter=b.dataset.pendingType==="receita"?"receitas":"despesas";render();window.scrollTo(0,0)}});
+  var smb=$("#selectModeBtn",main);if(smb)smb.onclick=function(){ui.selectMode=true;ui.selected={};render()};
+  var sab=$("#selectAllBtn",main);if(sab)sab.onclick=function(){
+    $$("[data-select-tx]",main).forEach(function(cb){ui.selected[cb.dataset.selectTx]=true});render()};
+  var scb=$("#selectCancelBtn",main);if(scb)scb.onclick=function(){ui.selectMode=false;ui.selected={};render()};
+  var ssb=$("#settleSelectedBtn",main);if(ssb)ssb.onclick=openSettleSelected;
+  $$("[data-select-tx]",main).forEach(function(cb){cb.onchange=function(){
+    if(cb.checked)ui.selected[cb.dataset.selectTx]=true;else delete ui.selected[cb.dataset.selectTx];render()}});
   $$("[data-pay-tx]",main).forEach(function(b){
     b.onclick=function(){openPartial(txById(b.dataset.payTx))};
   });
@@ -1659,6 +1761,41 @@ function openAdjustment(existing,accountId){
     toast("Ajuste de "+(d>0?"+":"−")+" "+fmt(Math.abs(d))+" lançado. Fora dos relatórios.");
   };
   paint();
+}
+function selectedTxs(){return db.txs.filter(function(t){return ui.selected[t.id]&&!isAdjustment(t)&&!t.cardId&&remainingOf(t)>0})}
+function settleSelected(ids,date,accountId){
+  var done=0,totalPay=0,totalRec=0;
+  (ids||[]).forEach(function(id){
+    var t=txById(id);if(!t||isAdjustment(t)||t.cardId)return;
+    var rest=remainingOf(t);if(rest<=0.004)return; /* já baixado: não duplica */
+    t.partials=t.partials||[];
+    if(t.paid&&!t.partials.length&&paidAmountOf(t)>0)t.partials.push({id:uid(),amount:paidAmountOf(t),date:t.date});
+    t.partials.push({id:uid(),amount:rest,date:date||todayISO(),batch:true});
+    if(accountId)t.accountId=accountId;
+    t.paid=true;done++;
+    if(t.type==="receita")totalRec+=rest;else totalPay+=rest;
+  });
+  return{done:done,totalPay:Math.round(totalPay*100)/100,totalRec:Math.round(totalRec*100)/100};
+}
+function openSettleSelected(){
+  var list=selectedTxs();if(!list.length)return toast("Marque pelo menos uma conta.");
+  var pay=list.filter(function(t){return t.type==="despesa"}),rec=list.filter(function(t){return t.type==="receita"});
+  var totalPay=sumRemaining(pay),totalRec=sumRemaining(rec);
+  var verb=pay.length&&rec.length?"Baixar selecionadas":rec.length?"Receber selecionadas":"Pagar selecionadas";
+  openModal("<h3>"+verb+"</h3><p class=\"hint\">"+list.length+" conta(s) marcada(s). Cada uma baixa pelo <b>restante</b> (parcial já pago não entra de novo) e fica no histórico. O saldo só mexe ao confirmar.</p>"+
+    '<div class="pix-summary">'+list.map(function(t){return "<div><span>"+esc(t.desc)+"</span><b>"+(t.type==="receita"?"+":"−")+" "+fmt(remainingOf(t))+"</b></div>"}).join("")+
+    (totalPay>0?"<div><span>Total a pagar</span><b>− "+fmt(totalPay)+"</b></div>":"")+
+    (totalRec>0?"<div><span>Total a receber</span><b>+ "+fmt(totalRec)+"</b></div>":"")+"</div>"+
+    field("Conta de onde sai / onde entra",'<select id="batchAccount">'+db.accounts.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+"</option>"}).join("")+"</select>")+
+    field("Data",'<input id="batchDate" type="date" value="'+todayISO()+'">')+
+    '<div class="modal-actions"><button class="btn btn-ghost" id="batchCancel">Voltar</button>'+
+    '<button class="btn btn-green" id="batchSave">Confirmar baixa</button></div>');
+  $("#batchCancel").onclick=closeModal;
+  $("#batchSave").onclick=function(){
+    var r=settleSelected(list.map(function(t){return t.id}),$("#batchDate").value||todayISO(),$("#batchAccount").value);
+    ui.selected={};ui.selectMode=false;save();closeModal();render();
+    toast(r.done+" conta(s) baixada(s)."+(r.totalPay>0?" Saiu "+fmt(r.totalPay)+".":"")+(r.totalRec>0?" Entrou "+fmt(r.totalRec)+".":""));
+  };
 }
 function openPartial(t){
   if(!t)return;
@@ -1768,7 +1905,7 @@ function openQuickAdd(){
     '<button id="qPix"><span class="ic" style="background:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M8 15h5"/></svg></span><span>Ler print do Pix<small>Importe o comprovante, confira e confirme</small></span></button>'+
     '<button id="qDesp"><span class="ic" style="background:var(--red)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span>Despesa<small>Gasto do dia a dia, conta ou cartão</small></span></button>'+
     '<button id="qRec"><span class="ic" style="background:var(--green-d)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></span><span>Receita<small>Salário, venda, dinheiro que entrou</small></span></button>'+
-    '<button id="qFixa"><span class="ic" style="background:#f5a623"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v6h-6"/></svg></span><span>Fixa ou parcelada<small>Cadastra uma vez, gera os próximos meses</small></span></button>'+
+    '<button id="qFixa"><span class="ic" style="background:var(--amber)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v6h-6"/></svg></span><span>Fixa ou parcelada<small>Cadastra uma vez, gera os próximos meses</small></span></button>'+
     "</div>");
   $("#qPix").onclick=function(){closeModal();$("#pixFile").click()};
   $("#qDesp").onclick=function(){openTxForm(null,"despesa")};
