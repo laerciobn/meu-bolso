@@ -234,7 +234,7 @@ ol.install-steps b{color:var(--dark)}
   .app-header .hide-mobile{display:none}
 }
 
-/* ---------- UI/UX v1.1.2 (prévia aprovada) ---------- */
+/* ---------- UI/UX v1.1.3 (prévia aprovada) ---------- */
 .version-badge{font-size:.78rem;font-weight:700;color:#9fc4b6;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 10px;white-space:nowrap}
 .hero-balance{background:var(--dark);color:#fff;border-radius:20px;padding:22px;margin-bottom:14px}
 .hero-balance .hb-top{display:flex;align-items:center;gap:10px}
@@ -474,7 +474,7 @@ body{background:linear-gradient(180deg,#eef6f1 0,#f4f7f5 240px)}
     <div class="wrap">
       <a class="logo" href="#" onclick="return false"><span class="mark">R$</span>Meu Bolso</a>
       <span>Seus dados ficam só no seu aparelho.</span>
-      <span style="margin-left:auto">Versão 1.1.2</span>
+      <span style="margin-left:auto">Versão 1.1.3</span>
     </div>
   </footer>
 </div>
@@ -483,7 +483,7 @@ body{background:linear-gradient(180deg,#eef6f1 0,#f4f7f5 240px)}
 <div id="appView" hidden>
   <header class="app-header">
     <div class="wrap">
-      <span class="logo"><span class="mark">R$</span>Meu Bolso</span><span class="version-badge">v1.1.2</span>
+      <span class="logo"><span class="mark">R$</span>Meu Bolso</span><span class="version-badge">v1.1.3</span>
       <span class="spacer"></span>
       <button class="btn btn-ghost btn-sm hide-mobile" data-install-help>Instalar no celular</button>
       <button class="btn btn-ghost btn-sm" id="backToSite">Voltar ao site</button>
@@ -633,7 +633,7 @@ function upcomingDues(limit){
 
 /* ================= dados ================= */
 var LS_KEY="meu-bolso-v1";
-var APP_VERSION="1.1.2";
+var APP_VERSION="1.1.3";
 var CATEGORIES=["Moradia","Alimentação","Transporte","Saúde","Educação","Lazer","Compras","Contas e serviços","Cartão de crédito","Salário","Outras receitas","Outros"];
 function emptyDB(){
   return {
@@ -761,23 +761,34 @@ function sum(list){return list.reduce(function(s,t){return s+Number(t.amount||0)
 /* Regra do saldo: só entra/sai o que a pessoa marcou Pago/Recebido.
    Pendente, fixa/parcelada futura e compra no cartão ficam fora;
    cartão só conta quando a fatura é marcada paga. */
-function isSettled(t){return t.cardId?!!t.faturaPaga:!!t.paid}
+function paidAmountOf(t){
+  var total=Number(t.amount||0);
+  if(t.cardId&&t.faturaPaga)return total;
+  if(Array.isArray(t.partials)&&t.partials.length)
+    return Math.min(total,Math.round(t.partials.reduce(function(s,x){return s+Number(x.amount||0)},0)*100)/100);
+  return (!t.cardId&&t.paid)?total:0;
+}
+function remainingOf(t){return Math.max(0,Math.round((Number(t.amount||0)-paidAmountOf(t))*100)/100)}
+function isSettled(t){return remainingOf(t)<=0.004}
+function sumPaid(list){return Math.round(list.reduce(function(s,t){return s+paidAmountOf(t)},0)*100)/100}
+function sumRemaining(list){return Math.round(list.reduce(function(s,t){return s+remainingOf(t)},0)*100)/100}
 function accountBalance(acc){
   var bal=Number(acc.initial||0);
   db.txs.forEach(function(t){
-    if(t.accountId===acc.id&&isSettled(t))bal+=t.type==="receita"?t.amount:-t.amount;
+    if(t.accountId===acc.id)bal+=t.type==="receita"?paidAmountOf(t):-paidAmountOf(t);
   });
   return Math.round(bal*100)/100;
 }
 function totalBalance(){return db.accounts.reduce(function(s,a){return s+accountBalance(a)},0)}
 function cardUsed(card){
-  return sum(db.txs.filter(function(t){return t.cardId===card.id&&t.type==="despesa"&&!t.faturaPaga}));
+  return sumRemaining(db.txs.filter(function(t){return t.cardId===card.id&&t.type==="despesa"}));
 }
 function cardInvoice(card,ym){
   return sum(db.txs.filter(function(t){return t.cardId===card.id&&t.type==="despesa"&&monthOf(t.date)===ym}));
 }
 function statusTag(t){
   if(isSettled(t))return '<span class="tag paid">'+(t.type==="receita"?"Recebido":"Pago")+"</span>";
+  if(paidAmountOf(t)>0)return '<span class="tag pending">'+(t.type==="receita"?"Recebido parcial":"Pago parcial")+"</span>";
   if(t.date<todayISO())return '<span class="tag overdue">Vencido</span>';
   return '<span class="tag pending">Pendente</span>';
 }
@@ -790,7 +801,11 @@ function txRow(t){
   return '<div class="row"><div class="grow"><div class="t">'+esc(t.desc)+' '+statusTag(t)+'</div>'+
     '<div class="s">'+dateBR(t.date)+" · "+esc(t.category)+" · "+esc(whereLabel(t))+
     (t.source==="pix"?" · Pix por print":t.source==="recorrente"?" · Fixa/parcelada":"")+"</div></div>"+
+    (paidAmountOf(t)>0&&!isSettled(t)?'<div class="s"><b>'+(t.type==="receita"?"Recebido":"Pago")+" "+fmt(paidAmountOf(t))+" de "+fmt(t.amount)+" · falta "+fmt(remainingOf(t))+"</b></div>":"")+
+    ((t.partials&&t.partials.length)?'<div class="s">Histórico: '+t.partials.map(function(x){return dateBR(x.date)+" "+fmt(x.amount)}).join(" · ")+"</div>":"")+
+    "</div>"+
     '<span class="amt '+(t.type==="receita"?"pos":"neg")+'">'+sign+" "+fmt(t.amount)+"</span>"+
+    '<button class="pay-btn" data-partial-tx="'+t.id+'">'+(isSettled(t)?"Histórico":(t.type==="receita"?"Receber":"Pagar"))+"</button>"+
     '<button class="icon-btn" data-toggle-paid="'+t.id+'" title="'+(isSettled(t)?"Marcar pendente":"Marcar pago")+'" aria-label="Alternar pago">'+(isSettled(t)?"↩":"✓")+"</button>"+
     '<button class="icon-btn" data-edit-tx="'+t.id+'" aria-label="Editar">✎</button></div>';
 }
@@ -799,13 +814,16 @@ function bindTxRows(root){
     b.onclick=function(){
       var t=txById(b.dataset.togglePaid);if(!t)return;
       var nowSettled=!isSettled(t);
-      t.paid=nowSettled;if(t.cardId)t.faturaPaga=nowSettled;
+      t.paid=nowSettled;t.partials=[];if(t.cardId)t.faturaPaga=nowSettled;
       save();render();
       toast(nowSettled?"Marcado como "+(t.type==="receita"?"recebido":"pago")+". Só agora entrou no saldo.":"Voltou para pendente e saiu do saldo.");
     };
   });
   $$("[data-edit-tx]",root).forEach(function(b){
     b.onclick=function(){openTxForm(txById(b.dataset.editTx))};
+  });
+  $$("[data-partial-tx]",root).forEach(function(b){
+    b.onclick=function(){openPartial(txById(b.dataset.partialTx))};
   });
 }
 function monthNavHTML(){
@@ -839,11 +857,10 @@ function installHintHTML(){
 }
 function viewInicio(){
   var txs=monthTxs(ui.month);
-  var rec=sum(txs.filter(function(t){return t.type==="receita"&&isSettled(t)}));
-  var desp=sum(txs.filter(function(t){return t.type==="despesa"&&isSettled(t)}));
-  var pend=txs.filter(function(t){return !isSettled(t)});
-  var aPagar=sum(pend.filter(function(t){return t.type==="despesa"}));
-  var aReceber=sum(pend.filter(function(t){return t.type==="receita"}));
+  var rec=sumPaid(txs.filter(function(t){return t.type==="receita"}));
+  var desp=sumPaid(txs.filter(function(t){return t.type==="despesa"}));
+  var aPagar=sumRemaining(txs.filter(function(t){return t.type==="despesa"}));
+  var aReceber=sumRemaining(txs.filter(function(t){return t.type==="receita"}));
   var saldoMes=Math.round((rec-desp)*100)/100;
   var pct=rec>0?Math.round(desp/rec*100):0;
   var barCls=pct>=100?"full":pct>=80?"warn":"";
@@ -1035,19 +1052,19 @@ function viewMetas(){
 }
 function viewRelatorios(){
   var txs=monthTxs(ui.month);
-  var desp=txs.filter(function(t){return t.type==="despesa"&&isSettled(t)});
-  var pendDesp=sum(txs.filter(function(t){return t.type==="despesa"&&!isSettled(t)}));
-  var pendRec=sum(txs.filter(function(t){return t.type==="receita"&&!isSettled(t)}));
-  var totalDesp=sum(desp);
+  var desp=txs.filter(function(t){return t.type==="despesa"&&paidAmountOf(t)>0});
+  var pendDesp=sumRemaining(txs.filter(function(t){return t.type==="despesa"}));
+  var pendRec=sumRemaining(txs.filter(function(t){return t.type==="receita"}));
+  var totalDesp=sumPaid(desp);
   var byCat={};
-  desp.forEach(function(t){byCat[t.category]=(byCat[t.category]||0)+t.amount});
+  desp.forEach(function(t){byCat[t.category]=(byCat[t.category]||0)+paidAmountOf(t)});
   var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
   var maxCat=cats.length?byCat[cats[0]]:0;
   var palette=["#00875a","#2f6fed","#d98a00","#8b5cf6","#e5484d","#0e7490","#b45309","#4d7c0f"];
   var months=[];for(var i=5;i>=0;i--)months.push(shiftMonth(ui.month,-i));
   var series=months.map(function(ym){
     var m=monthTxs(ym);
-    return {ym:ym,rec:sum(m.filter(function(t){return t.type==="receita"&&isSettled(t)})),desp:sum(m.filter(function(t){return t.type==="despesa"&&isSettled(t)}))};
+    return {ym:ym,rec:sumPaid(m.filter(function(t){return t.type==="receita"})),desp:sumPaid(m.filter(function(t){return t.type==="despesa"}))};
   });
   var maxV=Math.max.apply(null,series.map(function(s){return Math.max(s.rec,s.desp)}).concat([1]));
   var h='<div class="panel-head"><h2>Relatórios</h2><span class="spacer"></span>'+monthNavHTML()+"</div>";
@@ -1075,7 +1092,7 @@ function viewRelatorios(){
       return '<div class="row"><div class="grow"><div class="t" style="text-transform:capitalize">'+monthLabel(s.ym)+'</div></div>'+
       '<span class="amt pos">+ '+fmt(s.rec)+'</span><span class="amt neg">− '+fmt(s.desp)+"</span></div>";
     }).join("")+"</div></div>";
-  var rec=sum(txs.filter(function(t){return t.type==="receita"&&isSettled(t)})),d=totalDesp;
+  var rec=sumPaid(txs.filter(function(t){return t.type==="receita"})),d=totalDesp;
   h+='<div class="cards" style="grid-template-columns:repeat(3,1fr)">'+
     '<div class="stat"><small>Entrou no mês</small><div class="v pos">+ '+fmt(rec)+"</div></div>"+
     '<div class="stat"><small>Saiu no mês</small><div class="v neg">− '+fmt(d)+"</div></div>"+
@@ -1131,22 +1148,71 @@ function bindView(main){
   if(n2)n2.onchange=function(){db.prefs=db.prefs||{};db.prefs.notify2days=n2.checked;save();
     toast(n2.checked?"Aviso ligado: ao abrir o app, mostro o que vence em até 2 dias.":"Aviso de vencimento desligado.")};
   $$("[data-pay-tx]",main).forEach(function(b){
-    b.onclick=function(){
-      var t=txById(b.dataset.payTx);if(!t)return;
-      t.paid=true;save();render();
-      toast(t.type==="receita"?"Marcado como recebido.":"Conta paga: "+t.desc+".");
-    };
+    b.onclick=function(){openPartial(txById(b.dataset.payTx))};
   });
   bindInstallButtons(main);
 }
+function openPartial(t){
+  if(!t)return;
+  var verb=t.type==="receita"?"Receber":"Pagar";
+  var hist=(t.partials&&t.partials.length)?t.partials.map(function(x){
+    return '<div class="row"><div class="grow"><div class="t">'+fmt(x.amount)+'</div><div class="s">'+dateBR(x.date)+'</div></div>'+
+      '<button class="btn btn-ghost btn-sm" data-undo-partial="'+x.id+'">Estornar</button></div>';
+  }).join(""):'<div class="empty">Nenhum pagamento parcial ainda.</div>';
+  openModal("<h3>"+verb+" — "+esc(t.desc)+'</h3><p class="hint">Total '+fmt(t.amount)+" · já "+(t.type==="receita"?"recebido":"pago")+" <b>"+fmt(paidAmountOf(t))+"</b> · falta <b>"+fmt(remainingOf(t))+"</b>. Só o valor lançado aqui mexe no saldo.</p>"+
+    (remainingOf(t)>0?field("Valor agora (R$)",'<div class="amount-wrap"><span>R$</span><input id="ppAmount" inputmode="decimal" value="'+moneyInput(remainingOf(t))+'" aria-label="Valor do pagamento"></div>')+
+    field("Data",'<input id="ppDate" type="date" value="'+todayISO()+'">'):"")+
+    '<h4 style="margin:14px 0 6px">Histórico</h4><div class="list">'+hist+"</div>"+
+    '<div class="modal-actions"><button class="btn btn-ghost" id="ppCancel">Fechar</button>'+
+    (remainingOf(t)>0?'<button class="btn btn-green" id="ppSave">'+verb+" esse valor</button>":"")+"</div>");
+  $("#ppCancel").onclick=closeModal;
+  $$("[data-undo-partial]").forEach(function(b){
+    b.onclick=function(){
+      t.partials=(t.partials||[]).filter(function(x){return x.id!==b.dataset.undoPartial});
+      t.paid=false;if(t.cardId)t.faturaPaga=false;
+      save();render();openPartial(t);
+      toast("Parcial estornado. Saiu do saldo.");
+    };
+  });
+  var saveBtn=$("#ppSave");
+  if(saveBtn)saveBtn.onclick=function(){
+    var amount=parseMoney($("#ppAmount").value);
+    if(!(amount>0))return toast("Informe um valor maior que zero.");
+    if(amount>remainingOf(t)+0.004)return toast("Valor maior que o restante ("+fmt(remainingOf(t))+").");
+    amount=Math.min(amount,remainingOf(t));
+    t.partials=t.partials||[];
+    /* legado pago total sem historico vira parcial registrado */
+    if(t.paid&&!t.partials.length&&paidAmountOf(t)>0)t.partials.push({id:uid(),amount:paidAmountOf(t),date:t.date});
+    t.partials.push({id:uid(),amount:Math.round(amount*100)/100,date:$("#ppDate").value||todayISO()});
+    t.paid=isSettled(t);if(t.cardId)t.faturaPaga=isSettled(t);
+    save();closeModal();render();
+    toast(isSettled(t)?(t.type==="receita"?"Recebido por completo.":"Pago por completo."):verb+" parcial de "+fmt(amount)+". Falta "+fmt(remainingOf(t))+".");
+  };
+}
 function payInvoice(card){
   var used=cardUsed(card);
-  confirmModal("Pagar fatura do "+card.name+"?",
-    "Serão marcados como pagos "+fmt(used)+" em compras no cartão. Só agora esse valor entra no Saiu e nos relatórios. Não lance de novo na mão, para não duplicar.",
-    "Pagar fatura",function(){
-      db.txs.forEach(function(t){if(t.cardId===card.id&&t.type==="despesa"){t.faturaPaga=true;t.paid=true}});
-      save();render();toast("Fatura do "+card.name+" paga.");
-    });
+  openModal("<h3>Pagar fatura do "+esc(card.name)+'</h3><p class="hint">Fatura aberta: <b>'+fmt(used)+"</b>. Pode pagar tudo ou uma parte — só o valor pago entra no Saiu e nos relatórios. Não lance de novo na mão, para não duplicar.</p>"+
+    field("Valor agora (R$)",'<div class="amount-wrap"><span>R$</span><input id="invAmount" inputmode="decimal" value="'+moneyInput(used)+'"></div>')+
+    field("Data",'<input id="invDate" type="date" value="'+todayISO()+'">')+
+    '<div class="modal-actions"><button class="btn btn-ghost" id="invCancel">Cancelar</button>'+
+    '<button class="btn btn-green" id="invSave">Pagar esse valor</button></div>');
+  $("#invCancel").onclick=closeModal;
+  $("#invSave").onclick=function(){
+    var amount=parseMoney($("#invAmount").value);
+    if(!(amount>0))return toast("Informe um valor maior que zero.");
+    if(amount>used+0.004)return toast("Valor maior que a fatura aberta ("+fmt(used)+").");
+    var left=Math.round(amount*100)/100,date=$("#invDate").value||todayISO();
+    db.txs.filter(function(t){return t.cardId===card.id&&t.type==="despesa"&&remainingOf(t)>0})
+      .sort(function(a,b){return a.date<b.date?-1:1})
+      .forEach(function(t){
+        if(left<=0)return;
+        var part=Math.min(left,remainingOf(t));
+        t.partials=t.partials||[];t.partials.push({id:uid(),amount:part,date:date});
+        t.paid=isSettled(t);t.faturaPaga=isSettled(t);left=Math.round((left-part)*100)/100;
+      });
+    save();closeModal();render();
+    toast(cardUsed(card)<=0.004?"Fatura do "+card.name+" paga por completo.":"Pagamento parcial da fatura: "+fmt(amount)+". Falta "+fmt(cardUsed(card))+".");
+  };
 }
 
 /* ================= modal / toast ================= */
@@ -1256,6 +1322,7 @@ function openTxForm(tx,presetType,prefill){
     var desc=$("#fDesc").value.trim();
     var date=$("#fDate").value||todayISO();
     if(!(amount>0))return toast("Informe um valor maior que zero.");
+    if(!isNew&&amount<paidAmountOf(tx)-0.004)return toast("Valor menor que o já pago ("+fmt(paidAmountOf(tx))+"). Estorne um parcial antes.");
     if(!desc)return toast("Escreva uma descrição.");
     var where=readWhere($("#fWhere").value);
     var data={type:type,desc:desc,amount:amount,date:date,category:cat,
@@ -1519,11 +1586,12 @@ function download(name,content,type){
 }
 function exportCSV(txs,name){
   if(!txs.length)return toast("Nenhum lançamento para exportar.");
-  var rows=[["Data","Tipo","Descrição","Categoria","Conta/Cartão","Valor","Situação"]];
+  var rows=[["Data","Tipo","Descrição","Categoria","Conta/Cartão","Valor","Pago/Recebido","Restante","Situação"]];
   txs.slice().sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(t){
     rows.push([dateBR(t.date),t.type==="receita"?"Receita":"Despesa",t.desc,t.category,whereLabel(t),
       (t.type==="receita"?"":"-")+Number(t.amount).toFixed(2).replace(".",","),
-      isSettled(t)?(t.type==="receita"?"Recebido":"Pago"):"Pendente"]);
+      paidAmountOf(t).toFixed(2).replace(".",","),remainingOf(t).toFixed(2).replace(".",","),
+      isSettled(t)?(t.type==="receita"?"Recebido":"Pago"):(paidAmountOf(t)>0?"Parcial":"Pendente")]);
   });
   var csv="\ufeff"+rows.map(function(r){
     return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(";");
