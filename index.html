@@ -558,6 +558,16 @@ html,body{max-width:100%;overflow-x:hidden}
 .tx-check{display:grid;place-items:center;width:44px;height:44px;flex:none;cursor:pointer}
 .tx-check input{width:24px;height:24px;accent-color:var(--accent-solid);cursor:pointer}
 .row.selected{outline:2px solid var(--accent-solid);outline-offset:-2px;border-radius:var(--r-md)}
+
+/* ---------- v1.3.2 Início limpo + aba Lançamentos ---------- */
+.bottom-nav button{font-size:.68rem;min-width:0;padding-left:2px;padding-right:2px}
+.v3-outside{position:relative}
+.v3-outside .outside-foot{grid-column:1/-1;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.v3-outside .outside-foot span{color:var(--muted);font-size:.88rem;flex:1}
+.due-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.due-filters .search{flex:1 1 160px;min-width:0}
+.due-filters select.search{flex:0 1 190px}
+@media(max-width:430px){.due-filters select.search{flex:1 1 140px}.v3-outside .outside-foot{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -688,7 +698,7 @@ html,body{max-width:100%;overflow-x:hidden}
     <div class="wrap">
       <a class="logo" href="#" onclick="return false"><span class="mark">R$</span>Meu Bolso</a>
       <span>Seus dados ficam só no seu aparelho.</span>
-      <span style="margin-left:auto">Versão 1.3.1</span>
+      <span style="margin-left:auto">Versão 1.3.2</span>
     </div>
   </footer>
 </div>
@@ -697,7 +707,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div id="appView" hidden>
   <header class="app-header">
     <div class="wrap">
-      <span class="logo"><span class="mark">R$</span>Meu Bolso</span><span class="version-badge">v1.3.1</span><button class="theme-shortcut" id="themeShortcut" type="button" aria-label="Alternar tema claro, escuro ou sistema" title="Tema: sistema">◐</button>
+      <span class="logo"><span class="mark">R$</span>Meu Bolso</span><span class="version-badge">v1.3.2</span><button class="theme-shortcut" id="themeShortcut" type="button" aria-label="Alternar tema claro, escuro ou sistema" title="Tema: sistema">◐</button>
       <span class="spacer"></span>
       <button class="btn btn-ghost btn-sm hide-mobile" data-install-help>Instalar no celular</button>
       <button class="btn btn-ghost btn-sm" id="backToSite">Voltar ao site</button>
@@ -847,7 +857,7 @@ function upcomingDues(limit){
 
 /* ================= dados ================= */
 var LS_KEY="meu-bolso-v1";
-var APP_VERSION="1.3.1";
+var APP_VERSION="1.3.2";
 var CATEGORIES=["Moradia","Alimentação","Transporte","Saúde","Educação","Lazer","Compras","Contas e serviços","Cartão de crédito","Salário","Outras receitas","Outros"];
 var CAT_COLORS=["#00875a","#2f6fed","#d98a00","#8b5cf6","#e5484d","#0e7490","#db2777","#475569"];
 var CAT_ICONS=["🏠","🛒","🚗","💊","🎓","🎉","🛍️","🧾","💳","💰","⭐","📌"];
@@ -943,7 +953,7 @@ function emptyDB(){
   return {
     accounts:[{id:"conta-principal",name:"Conta principal",initial:0},{id:"dinheiro",name:"Dinheiro",initial:0}],
     cards:[],txs:[],recurring:[],goals:[],
-    learned:{},categories:[],deletedOccurrences:[],lastBackupAt:null,prefs:{notify2days:false,hideBalance:false,theme:"system",homeCards:["saldo","proxima","acoes","pendencias","contas","vencimentos","recentes","metas"],reminderOn:false,reminderTime:"09:00",reminderLastShown:null}
+    learned:{},categories:[],deletedOccurrences:[],lastBackupAt:null,prefs:{notify2days:false,hideBalance:false,theme:"system",homeCards:["saldo","acoes","pendencias","contas","metas"],reminderOn:false,reminderTime:"09:00",reminderLastShown:null}
   };
 }
 var db=loadDB();
@@ -1025,7 +1035,7 @@ function removeFutureOccurrences(rec){
 }
 
 /* ================= estado da tela ================= */
-var ui={tab:"inicio",month:curMonth(),txFilter:"todas",txSearch:"",hintDismissed:false,reportKind:"desp-cat",reportDetail:null,selectMode:false,selected:{},tagFilter:"",moreTab:"gerenciar"};
+var ui={tab:"inicio",month:curMonth(),txFilter:"todas",txSearch:"",hintDismissed:false,reportKind:"desp-cat",reportDetail:null,selectMode:false,selected:{},tagFilter:"",txType:"",txCategory:"",moreTab:"gerenciar"};
 var TABS=[
   {id:"inicio",label:"Início",icon:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>'},
   {id:"lancamentos",label:"Lançamentos",icon:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/>'},
@@ -1044,10 +1054,10 @@ function renderNav(){
     var t=TABS.filter(function(x){return x.id===id})[0];
     return '<button data-tab="'+t.id+'" class="'+(ui.tab===t.id?"active":"")+'" aria-current="'+(ui.tab===t.id?"page":"false")+'">'+tabIcon(t)+t.label+"</button>";
   }
-  $("#bottomNav").innerHTML=navBtn("inicio")+navBtn("contas")+
+  $("#bottomNav").innerHTML=navBtn("inicio")+navBtn("lancamentos")+
     '<button data-tab="lancar" class="nav-launch" aria-label="Lançar"><span class="plus">+</span>Lançar</button>'+
     navBtn("relatorios")+
-    '<button data-tab="mais" class="'+(["lancamentos","fixas","metas","ajustes"].indexOf(ui.tab)>-1?"active":"")+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais</button>';
+    '<button data-tab="mais" class="'+(["contas","fixas","metas","ajustes"].indexOf(ui.tab)>-1?"active":"")+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais</button>';
   $$("[data-tab]").forEach(function(b){
     b.onclick=function(){
       if(b.dataset.tab==="mais")return openMorePanel();
@@ -1195,15 +1205,14 @@ function viewInicio(){
   var saldo=totalBalance(),disponivel=Math.round((saldo-aPagar)*100)/100;
   var pct=rec>0?Math.round(desp/rec*100):0;
   var barCls=pct>=100?"full":pct>=80?"warn":"";
-  var dues=upcomingDues(6);
-  var recent=db.txs.slice().sort(function(a,b){return a.date>b.date?-1:a.date<b.date?1:0}).slice(0,6);
   var hide=db.prefs&&db.prefs.hideBalance;
   var dark=resolvedTheme()==="dark";
   var h='<div class="v3-home">'+installHintHTML();
   if(db.prefs&&db.prefs.notify2days){
     var soon=db.txs.filter(function(t){return !isSettled(t)&&t.type==="despesa"&&daysUntil(t.date)<=2});
     if(soon.length)h+='<div class="install-hint"><div class="grow"><b>Aviso de vencimento:</b> '+
-      soon.map(function(t){return esc(t.desc)+" ("+dueInfo(t.date).label+", falta "+fmt(remainingOf(t))+")"}).join("; ")+".</div></div>";
+      soon.length+(soon.length===1?" conta vence":" contas vencem")+' em até 2 dias.</div>'+
+      '<button class="btn btn-green btn-sm" data-pending>Ver</button></div>';
   }
   h+='<div class="v3-top"><div><h2>'+(dark?"Quanto posso usar?":"Meu Bolso")+'</h2><p>'+monthLabel(ui.month)+'</p></div>'+monthNavHTML()+"</div>";
   if(dark){
@@ -1223,35 +1232,18 @@ function viewInicio(){
       '<div><small>Pago</small><b class="out">− '+masked(desp)+"</b></div>"+
       '<div class="bar" role="progressbar" aria-valuenow="'+Math.min(100,pct)+'" aria-valuemin="0" aria-valuemax="100" aria-label="Percentual pago do que foi recebido"><i class="'+barCls+'" style="width:'+Math.min(100,pct)+'%"></i></div></div></section>';
   }
-  var horizon=addMonthsISO(todayISO(),1);
-  var next=db.txs.filter(function(t){return remainingOf(t)>0&&t.date<=horizon})
-    .sort(function(a,b){
-      var pa=paidAmountOf(a)>0?0:1,pb=paidAmountOf(b)>0?0:1;
-      if(a.date!==b.date)return a.date<b.date?-1:1;
-      return pa-pb;
-    })[0];
-  h+='<div class="v3-section"><h3>'+(dark?"Hoje e próximos dias":"Próxima ação")+'</h3><button data-pending>Ver pendências</button></div>';
-  if(next){
-    var partial=paidAmountOf(next)>0,verb=next.type==="receita"?"Receber":"Pagar";
-    var when=dueInfo(next.date).label.replace(/^vence /,"").toUpperCase();
-    h+='<button class="v3-next" data-pay-tx="'+next.id+'" aria-label="'+verb+" "+esc(next.desc)+", falta "+fmt(remainingOf(next))+'">'+
-      '<span class="v3-next-top"><span class="v3-pill">'+esc(when)+"</span>"+
-      (partial?'<span class="v3-pill partial">Parcial</span>':"")+"</span>"+
-      '<span class="v3-next-main"><b>'+esc(next.desc)+'</b><strong>falta '+masked(remainingOf(next))+"</strong></span>"+
-      "<p>"+(partial?(next.type==="receita"?"Recebido ":"Pago ")+fmt(paidAmountOf(next))+" de "+fmt(next.amount)+" · histórico guardado":
-        dateBR(next.date)+" · "+esc(next.category)+" · fora do saldo até confirmar")+"</p>"+
-      (partial?'<span class="bar"><i style="width:'+Math.min(100,Math.round(paidAmountOf(next)/next.amount*100))+'%"></i></span>':"")+
-      "</button>";
-  }else{
-    h+='<div class="v3-empty-next"><b>Nada pendente nos próximos 30 dias</b>Quando uma conta ou receita ficar pendente, ela aparece aqui sem misturar com o saldo.</div>';
-  }
   h+='<div class="v3-actions">'+
     '<button class="v3-action" data-pix><span class="qa-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 9-7 9-7-9z"/><circle cx="12" cy="12" r="2.4"/></svg></span>Pix print</button>'+
     '<button class="v3-action" data-pending-type="despesa"><span class="qa-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>Pagar</button>'+
     '<button class="v3-action" data-pending-type="receita"><span class="qa-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 9-7 9-7-9z"/><circle cx="12" cy="12" r="2.4"/></svg></span>Receber</button>'+
     '<button class="v3-action" data-goto="metas"><span class="qa-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>Meta</button></div>';
-  h+='<div class="v3-outside" aria-label="Pendências fora do saldo"><div><small>Fora do saldo</small><b class="pay">A pagar</b><span>'+masked(aPagar)+" · "+pendPay.length+(pendPay.length===1?" conta":" contas")+'</span></div>'+
-    '<div><small>&nbsp;</small><b class="receive">A receber</b><span>'+masked(aReceber)+" · "+pendRec.length+(pendRec.length===1?" receita":" receitas")+"</span></div></div>";
+  var allPendPay=db.txs.filter(function(t){return t.type==="despesa"&&remainingOf(t)>0});
+  var allPendRec=db.txs.filter(function(t){return t.type==="receita"&&remainingOf(t)>0});
+  var overdue=allPendPay.concat(allPendRec).filter(function(t){return t.date<todayISO()});
+  h+='<div class="v3-outside" aria-label="Pendências fora do saldo"><div><small>Fora do saldo</small><b class="pay">A pagar</b><span>'+masked(sumRemaining(allPendPay))+" · "+allPendPay.length+(allPendPay.length===1?" conta":" contas")+'</span></div>'+
+    '<div><small>&nbsp;</small><b class="receive">A receber</b><span>'+masked(sumRemaining(allPendRec))+" · "+allPendRec.length+(allPendRec.length===1?" receita":" receitas")+"</span></div>"+
+    '<div class="outside-foot"><span>'+(overdue.length?overdue.length+(overdue.length===1?" vencida":" vencidas")+" · "+masked(sumRemaining(overdue))+" em atraso":"Nada vencido")+'</span>'+
+    '<button class="btn btn-green btn-sm" data-pending>Ver vencimentos</button></div></div>';
   h+='<div class="v3-section"><h3>'+(dark?"Contas e cartão":"Contas")+'</h3><button data-goto="contas">Gerenciar</button></div><div class="v3-accounts">'+
     db.accounts.map(function(a){
       return '<button class="v3-account" data-goto="contas"><span class="qa-ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10 12 3l9 7M5 10v9M10 10v9M14 10v9M19 10v9M3 21h18"/></svg></span>'+
@@ -1265,14 +1257,6 @@ function viewInicio(){
     h+='<div class="box" style="margin-top:18px"><div class="empty"><b>Seu Meu Bolso começa vazio</b>Toque em <b>Lançar</b> para lançar a primeira receita ou despesa, ler um print do Pix ou cadastrar uma despesa fixa.<br><br><button class="btn btn-green" data-quick>Novo lançamento</button></div></div>';
   }
   h+='<button class="backup-note" data-goto="ajustes" style="margin-top:18px"><span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Dados só neste aparelho.</b>Faça backup para não perder.</span></button>';
-  h+='<div class="grid2"><div class="box"><h3>Próximos vencimentos</h3>'+
-    (dues.length?'<div class="list">'+dues.map(function(d){return d.html}).join("")+"</div>":'<div class="empty">Nada vencendo nos próximos 30 dias.</div>')+"</div>";
-  h+='<div class="box"><h3>Últimos lançamentos<span class="spacer"></span><button class="btn btn-ghost btn-sm" data-goto="lancamentos">Ver todos</button></h3>'+
-    (recent.length?'<div class="list">'+recent.map(function(t){
-      return '<div class="row"><div class="grow"><div class="t">'+esc(t.desc)+' '+statusTag(t)+'</div><div class="s">'+esc(t.category)+" · "+relDate(t.date)+"</div></div>"+
-      '<span class="amt '+(t.type==="receita"?"pos":"neg")+'">'+(t.type==="receita"?"+":"−")+" "+fmt(t.amount)+"</span>"+
-      '<button class="icon-btn" data-edit-tx="'+t.id+'" aria-label="Editar lançamento">✎</button></div>';
-    }).join("")+"</div>":'<div class="empty">Nenhum lançamento ainda.</div>')+"</div></div>";
   if(db.goals.length){
     h+='<div class="box"><h3>Metas<span class="spacer"></span><button class="btn btn-ghost btn-sm" data-goto="metas">Ver metas</button></h3>'+
       db.goals.slice(0,3).map(goalProgressHTML).join("")+"</div>";
@@ -1288,31 +1272,53 @@ function goalProgressHTML(g){
     (falta>0?" · faltam <b>"+fmt(falta)+"</b>":" · <b>meta alcançada</b>")+"</div></div>";
 }
 function viewLancamentos(){
-  var txs=monthTxs(ui.month).sort(function(a,b){return a.date>b.date?-1:a.date<b.date?1:0});
-  if(ui.txFilter==="receitas")txs=txs.filter(function(t){return t.type==="receita"});
-  if(ui.txFilter==="despesas")txs=txs.filter(function(t){return t.type==="despesa"});
-  if(ui.txFilter==="pendentes")txs=txs.filter(function(t){return !isSettled(t)});
-  if(ui.txFilter==="ajustes")txs=txs.filter(isAdjustment);
+  var today=todayISO();
+  var dueMode=["pendentes","vencidos","hoje","proximos"].indexOf(ui.txFilter)>-1;
+  var txs;
+  if(dueMode){
+    txs=db.txs.filter(function(t){return !isAdjustment(t)&&remainingOf(t)>0});
+    if(ui.txFilter==="vencidos")txs=txs.filter(function(t){return t.date<today});
+    if(ui.txFilter==="hoje")txs=txs.filter(function(t){return t.date===today});
+    if(ui.txFilter==="proximos")txs=txs.filter(function(t){return t.date>today});
+    txs.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+  }else{
+    txs=monthTxs(ui.month).sort(function(a,b){return a.date>b.date?-1:a.date<b.date?1:0});
+    if(ui.txFilter==="receitas")txs=txs.filter(function(t){return t.type==="receita"});
+    if(ui.txFilter==="despesas")txs=txs.filter(function(t){return t.type==="despesa"});
+    if(ui.txFilter==="ajustes")txs=txs.filter(isAdjustment);
+  }
+  if(ui.txType)txs=txs.filter(function(t){return t.type===ui.txType});
+  if(ui.txCategory)txs=txs.filter(function(t){return t.category===ui.txCategory});
   if(ui.tagFilter)txs=txs.filter(function(t){return (t.tags||[]).indexOf(ui.tagFilter)>-1});
   if(ui.txSearch){
     var q=normText(ui.txSearch);
-    txs=txs.filter(function(t){return normText(t.desc+" "+t.category).indexOf(q)>-1});
+    txs=txs.filter(function(t){return normText(t.desc+" "+t.category+" "+(t.tags||[]).join(" ")).indexOf(q)>-1});
   }
-  var chips=[["todas","Todas"],["receitas","Receitas"],["despesas","Despesas"],["pendentes","Pendentes"],["ajustes","Ajustes"]];
-  var h='<div class="panel-head"><h2>Lançamentos</h2><span class="spacer"></span>'+monthNavHTML()+"</div>";
-  var pendAll=monthTxs(ui.month).filter(function(t){return remainingOf(t)>0});
+  var chips=[["pendentes","Pendentes"],["vencidos","Vencidos"],["hoje","Hoje"],["proximos","Próximos"],
+    ["todas","Todos"],["receitas","Receitas"],["despesas","Despesas"],["ajustes","Ajustes"]];
+  var h='<div class="panel-head"><h2>Lançamentos e vencimentos</h2><span class="spacer"></span>'+
+    (dueMode?"":monthNavHTML())+"</div>";
+  var pendAll=db.txs.filter(function(t){return !isAdjustment(t)&&remainingOf(t)>0});
   if(pendAll.length){
     var pp=sumRemaining(pendAll.filter(function(t){return t.type==="despesa"}));
     var pr=sumRemaining(pendAll.filter(function(t){return t.type==="receita"}));
+    var od=pendAll.filter(function(t){return t.date<today});
     h+='<div class="v3-pending-summary"><span class="v3-eyebrow">Pendências · fora do saldo</span>'+
       '<div class="total">'+fmt(pp+pr)+'</div><p>'+
       (pp>0?"A pagar <b>"+fmt(pp)+"</b>":"")+(pp>0&&pr>0?" · ":"")+(pr>0?"A receber <b>"+fmt(pr)+"</b>":"")+
+      (od.length?"<br><b>"+od.length+(od.length===1?" vencida":" vencidas")+"</b> · "+fmt(sumRemaining(od))+" em atraso":"")+
       '<br>Só o valor marcado pago ou recebido mexe no saldo. Parcial mantém restante e histórico.</p></div>';
   }
-  h+='<div class="filters">'+chips.map(function(c){
-      return '<button class="chip'+(ui.txFilter===c[0]?" active":"")+'" data-filter="'+c[0]+'">'+c[1]+"</button>";
+  var cats=[];
+  db.txs.forEach(function(t){if(t.category&&cats.indexOf(t.category)<0)cats.push(t.category)});
+  cats.sort();
+  h+='<div class="due-filters" role="group" aria-label="Filtros de lançamentos">'+chips.map(function(c){
+      return '<button class="chip'+(ui.txFilter===c[0]?" active":"")+'" data-filter="'+c[0]+'" aria-pressed="'+(ui.txFilter===c[0])+'">'+c[1]+"</button>";
     }).join("")+
+    '<select class="search" id="txCategory" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option>'+
+    cats.map(function(c){return '<option value="'+esc(c)+'"'+(ui.txCategory===c?" selected":"")+">"+esc(c)+"</option>"}).join("")+"</select>"+
     '<input class="search" id="txSearch" placeholder="Buscar lançamento…" value="'+esc(ui.txSearch)+'"></div>';
+  if(ui.txType)h+='<div class="select-bar"><div class="grow"><b>Só '+(ui.txType==="receita"?"receitas":"despesas")+'</b></div><button class="btn btn-ghost btn-sm" id="txTypeClear">Limpar filtro</button></div>';
   var visiblePending=txs.filter(function(t){return !isAdjustment(t)&&!t.cardId&&remainingOf(t)>0});
   if(visiblePending.length&&!ui.selectMode)
     h+='<div style="margin:4px 0 12px"><button class="btn btn-ghost btn-sm" id="selectModeBtn">☑ Selecionar para pagar/receber</button></div>';
@@ -1327,9 +1333,12 @@ function viewLancamentos(){
       '<button class="btn btn-green" id="settleSelectedBtn" '+(sel.length?"":"disabled")+'>'+(selRec>0&&!selPay?"Receber selecionadas":selPay>0&&selRec>0?"Baixar selecionadas":"Pagar selecionadas")+'</button></div>';
   }
   if(ui.tagFilter)h+='<div class="select-bar"><div class="grow"><b>Tag: '+esc(ui.tagFilter)+'</b></div><button class="btn btn-ghost btn-sm" id="tagFilterClear">Limpar filtro</button></div>';
+  var emptyMsg={pendentes:"Nada pendente. Tudo confirmado.",vencidos:"Nada vencido. Em dia!",
+    hoje:"Nada vencendo hoje.",proximos:"Nada vencendo daqui pra frente."}[ui.txFilter]||
+    "Nada por aqui neste mês";
   h+='<div class="box">';
   h+=txs.length?'<div class="list">'+txs.map(txRow).join("")+"</div>"
-    :'<div class="empty"><b>Nada por aqui neste mês</b>Toque no botão <b>+</b> para lançar.</div>';
+    :'<div class="empty"><b>'+emptyMsg+'</b>Toque no botão <b>+</b> para lançar.</div>';
   h+="</div>";
   return h;
 }
@@ -1365,13 +1374,10 @@ function viewContas(){
         '<button class="btn btn-ghost" data-edit-card="'+c.id+'">Editar cartão</button></div></div>';
     }).join("");
   }
-  var horizon=addMonthsISO(todayISO(),1);
-  var aPagar=db.txs.filter(function(t){return !t.paid&&t.type==="despesa"&&t.date<=horizon})
-    .sort(function(a,b){return a.date<b.date?-1:1}).slice(0,10);
-  h+='<div class="box"><h3>Contas a pagar</h3>';
-  h+=aPagar.length?'<div class="list">'+aPagar.map(dueRowHTML).join("")+"</div>"
-    :'<div class="empty">Nenhuma conta a pagar nos próximos 30 dias.</div>';
-  h+="</div>";
+  var pendContas=db.txs.filter(function(t){return t.type==="despesa"&&remainingOf(t)>0});
+  h+='<div class="box"><h3>Contas a pagar</h3><p style="color:var(--muted);line-height:1.6;margin-bottom:12px">'+
+    (pendContas.length?pendContas.length+(pendContas.length===1?" conta pendente":" contas pendentes")+" · "+fmt(sumRemaining(pendContas))+" fora do saldo. A lista completa fica na aba Lançamentos.":"Nenhuma conta a pagar pendente.")+
+    '</p><button class="btn btn-ghost btn-sm" data-pending>Ver vencimentos</button></div>';
   h+='<div class="box"><div class="switch-row" style="padding:0"><div class="grow">Avisar 2 dias antes do vencimento'+
     '<small>O aviso aparece aqui no app quando você abrir. Sem servidor, ele não dispara com o app fechado.</small></div>'+
     '<label class="switch"><input type="checkbox" id="notify2"'+(db.prefs&&db.prefs.notify2days?" checked":"")+'><i></i></label></div></div>';
@@ -1771,9 +1777,8 @@ function parseCSVImport(text){
   });
   return{txs:out,errors:errors,total:round2(out.reduce(function(s,t){return s+t.amount},0))};
 }
-var HOME_CARDS=[["saldo","Saldo"],["proxima","Próxima ação"],["acoes","Ações rápidas"],
-  ["pendencias","Pendências fora do saldo"],["contas","Contas e cartão"],
-  ["vencimentos","Próximos vencimentos"],["recentes","Últimos lançamentos"],["metas","Metas"]];
+var HOME_CARDS=[["saldo","Saldo"],["acoes","Ações rápidas"],
+  ["pendencias","Pendências fora do saldo (resumo)"],["contas","Contas e cartão"],["metas","Metas"]];
 function homeCardsPref(){
   var saved=(db.prefs&&db.prefs.homeCards)||HOME_CARDS.map(function(c){return c[0]});
   return saved.filter(function(id){return HOME_CARDS.some(function(c){return c[0]===id})});
@@ -1801,7 +1806,7 @@ function openMorePanel(){
       item("tema","◐","Tema","Claro, escuro ou sistema")+
       item("backup","💾","Backup","Baixar ou restaurar seus dados")+
       item("fixas","🔁","Fixas e parceladas","Recorrências dos próximos meses")+
-      item("lancamentos","🧾","Lançamentos","Todos, com busca e filtros")+"</div>";
+      item("lancamentos","🧾","Lançamentos e vencimentos","Pendentes, vencidos, hoje e próximos")+"</div>";
   }else{
     body='<p class="hint">Meu Bolso · versão '+APP_VERSION+'<br>Controle financeiro pessoal: saldo só com pago/recebido, parcial com histórico, Pix por print e dados só neste aparelho, sem login.</p>'+
       '<div class="quick">'+item("ajuda","❓","Ajuda","Como funciona a regra do saldo")+
@@ -2015,29 +2020,24 @@ function applyHomeCards(main){
     var order=homeCardsPref();
     var blocks={
       saldo:home.querySelector("section"),
-      proxima:null,acoes:home.querySelector(".v3-actions"),
+      acoes:home.querySelector(".v3-actions"),
       pendencias:home.querySelector(".v3-outside"),
-      contas:null,vencimentos:null,recentes:null,metas:null
+      contas:null,metas:null
     };
     var sections=home.querySelectorAll(".v3-section");
-    if(sections[0])blocks.proxima=sections[0];
-    if(sections[1])blocks.contas=sections[1];
+    if(sections[0])blocks.contas=sections[0];
     var accounts=home.querySelector(".v3-accounts");
     var boxes=home.querySelectorAll(".box");
     boxes.forEach(function(b){
       var t=b.textContent||"";
-      if(t.indexOf("Próximos vencimentos")>-1)blocks.vencimentos=b;
-      if(t.indexOf("Últimos lançamentos")>-1)blocks.recentes=b;
       if(t.indexOf("Metas")>-1&&!blocks.metas)blocks.metas=b;
     });
-    var nextBtn=home.querySelector(".v3-next,.v3-empty-next");
     home.style.display="flex";home.style.flexDirection="column";
     HOME_CARDS.forEach(function(c){
       var el=blocks[c[0]];if(!el)return;
       var on=order.indexOf(c[0])>-1;
       el.style.display=on?"":"none";
       el.style.order=on?String(order.indexOf(c[0])+2):"99";
-      if(c[0]==="proxima"&&nextBtn){nextBtn.style.display=on?"":"none";nextBtn.style.order=String(order.indexOf(c[0])+2)}
       if(c[0]==="contas"&&accounts){accounts.style.display=on?"":"none";accounts.style.order=String(order.indexOf(c[0])+2)}
     });
     var top=home.querySelector(".v3-top");if(top)top.style.order="1";
@@ -2153,8 +2153,10 @@ function bindView(main){
   if(n2)n2.onchange=function(){db.prefs=db.prefs||{};db.prefs.notify2days=n2.checked;save();
     toast(n2.checked?"Aviso ligado: ao abrir o app, mostro o que vence em até 2 dias.":"Aviso de vencimento desligado.")};
   $$("[data-theme-choice]",main).forEach(function(b){b.onclick=function(){setTheme(b.dataset.themeChoice);toast("Tema: "+(b.dataset.themeChoice==="light"?"claro":b.dataset.themeChoice==="dark"?"escuro":"sistema")+".")}});
-  $$("[data-pending]",main).forEach(function(b){b.onclick=function(){ui.tab="lancamentos";ui.txFilter="pendentes";render();window.scrollTo(0,0)}});
-  $$("[data-pending-type]",main).forEach(function(b){b.onclick=function(){ui.tab="lancamentos";ui.txFilter=b.dataset.pendingType==="receita"?"receitas":"despesas";render();window.scrollTo(0,0)}});
+  $$("[data-pending]",main).forEach(function(b){b.onclick=function(){ui.tab="lancamentos";ui.txFilter="pendentes";ui.txType="";render();window.scrollTo(0,0)}});
+  $$("[data-pending-type]",main).forEach(function(b){b.onclick=function(){ui.tab="lancamentos";ui.txFilter="pendentes";ui.txType=b.dataset.pendingType;render();window.scrollTo(0,0)}});
+  var tc=$("#txCategory",main);if(tc)tc.onchange=function(){ui.txCategory=tc.value;render()};
+  var ttc=$("#txTypeClear",main);if(ttc)ttc.onclick=function(){ui.txType="";render()};
   var tfc=$("#tagFilterClear",main);if(tfc)tfc.onclick=function(){ui.tagFilter="";render()};
   var smb=$("#selectModeBtn",main);if(smb)smb.onclick=function(){ui.selectMode=true;ui.selected={};render()};
   var sab=$("#selectAllBtn",main);if(sab)sab.onclick=function(){
