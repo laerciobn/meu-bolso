@@ -849,11 +849,101 @@ function upcomingDues(limit){
 var LS_KEY="meu-bolso-v1";
 var APP_VERSION="1.3.1";
 var CATEGORIES=["Moradia","Alimentação","Transporte","Saúde","Educação","Lazer","Compras","Contas e serviços","Cartão de crédito","Salário","Outras receitas","Outros"];
+var CAT_COLORS=["#00875a","#2f6fed","#d98a00","#8b5cf6","#e5484d","#0e7490","#db2777","#475569"];
+var CAT_ICONS=["🏠","🛒","🚗","💊","🎓","🎉","🛍️","🧾","💳","💰","⭐","📌"];
+function customCategories(){return Array.isArray(db.categories)?db.categories:[]}
+function categoriesFor(type){
+  var out=CATEGORIES.slice();
+  customCategories().forEach(function(c){
+    if((c.type===type||c.type==="ambas")&&out.indexOf(c.name)<0)out.push(c.name);
+  });
+  return out;
+}
+function categoryMeta(name){
+  var c=customCategories().filter(function(x){return x.name===name})[0];
+  return c||{name:name,color:null,icon:null};
+}
+function categoryInUse(name){
+  return db.txs.filter(function(t){return t.category===name}).length+
+    (db.recurring||[]).filter(function(r){return r.category===name}).length;
+}
+function saveCategory(existing,data){
+  var name=String(data.name||"").trim();
+  if(!name)return{error:"Informe o nome da categoria."};
+  var dup=CATEGORIES.some(function(c){return normText(c)===normText(name)})||
+    customCategories().some(function(c){return c!==existing&&normText(c.name)===normText(name)&&
+      (c.type===data.type||c.type==="ambas"||data.type==="ambas")});
+  if(dup)return{error:"Já existe categoria com esse nome nesse tipo."};
+  db.categories=customCategories();
+  if(existing){
+    var old=existing.name;
+    existing.name=name;existing.type=data.type;existing.color=data.color;existing.icon=data.icon;
+    if(old!==name){ /* renomear move histórico junto, sem perder */
+      db.txs.forEach(function(t){if(t.category===old)t.category=name});
+      (db.recurring||[]).forEach(function(r){if(r.category===old)r.category=name});
+      Object.keys(db.learned||{}).forEach(function(k){if(db.learned[k]===old)db.learned[k]=name});
+    }
+    return{cat:existing};
+  }
+  var cat={id:uid(),name:name,type:data.type,color:data.color,icon:data.icon};
+  db.categories.push(cat);return{cat:cat};
+}
+function deleteCategory(cat,moveTo){
+  var used=categoryInUse(cat.name);
+  if(used>0&&!moveTo)return{error:"Categoria em uso: escolha para onde mover os lançamentos."};
+  if(moveTo){
+    db.txs.forEach(function(t){if(t.category===cat.name)t.category=moveTo});
+    (db.recurring||[]).forEach(function(r){if(r.category===cat.name)r.category=moveTo});
+    Object.keys(db.learned||{}).forEach(function(k){if(db.learned[k]===cat.name)db.learned[k]=moveTo});
+  }
+  db.categories=customCategories().filter(function(c){return c!==cat});
+  return{ok:true,moved:used};
+}
+function openCategoryForm(existing){
+  var type=existing?existing.type:"despesa",color=existing?existing.color:CAT_COLORS[0],icon=existing?existing.icon:CAT_ICONS[11];
+  openModal("<h3>"+(existing?"Editar categoria":"Nova categoria")+'</h3><p class="hint">Categoria sua, para despesa, receita ou as duas. Aparece em Lançar, Pix, fixas e relatórios.</p>'+
+    field("Nome",'<input id="catName" value="'+esc(existing?existing.name:"")+'" placeholder="Ex.: Combustível do trabalho">')+
+    field("Tipo",'<select id="catType"><option value="despesa">Despesa</option><option value="receita">Receita</option><option value="ambas">Despesa e receita</option></select>')+
+    field("Cor",'<div class="cat-chips" id="catColors">'+CAT_COLORS.map(function(c){return '<button type="button" class="cat-chip" data-cat-color="'+c+'" style="background:'+c+';color:#fff;border-color:transparent" aria-label="Cor '+c+'">●</button>'}).join("")+"</div>")+
+    field("Ícone",'<div class="cat-chips" id="catIcons">'+CAT_ICONS.map(function(i){return '<button type="button" class="cat-chip" data-cat-icon="'+i+'">'+i+"</button>"}).join("")+"</div>")+
+    '<div class="modal-actions">'+(existing?'<button class="btn btn-danger" id="catDelete">Excluir</button>':"")+
+    '<button class="btn btn-ghost" id="catCancel">Cancelar</button><button class="btn btn-green" id="catSave">Salvar categoria</button></div>');
+  $("#catType").value=type;
+  function paint(){
+    $$("[data-cat-color]").forEach(function(b){b.style.outline=b.dataset.catColor===color?"3px solid var(--focus)":"none"});
+    $$("[data-cat-icon]").forEach(function(b){b.classList.toggle("active",b.dataset.catIcon===icon)});
+  }
+  $$("[data-cat-color]").forEach(function(b){b.onclick=function(){color=b.dataset.catColor;paint()}});
+  $$("[data-cat-icon]").forEach(function(b){b.onclick=function(){icon=b.dataset.catIcon;paint()}});
+  paint();
+  $("#catCancel").onclick=closeModal;
+  $("#catSave").onclick=function(){
+    var r=saveCategory(existing,{name:$("#catName").value,type:$("#catType").value,color:color,icon:icon});
+    if(r.error)return toast(r.error);
+    save();closeModal();render();toast("Categoria \""+r.cat.name+"\" salva.");
+  };
+  var del=$("#catDelete");
+  if(del)del.onclick=function(){
+    var used=categoryInUse(existing.name);
+    if(!used){deleteCategory(existing);save();closeModal();render();return toast("Categoria excluída.")}
+    var opts=categoriesFor(existing.type==="receita"?"receita":"despesa").filter(function(n){return n!==existing.name});
+    openModal("<h3>Excluir \""+esc(existing.name)+"\"</h3><p class=\"hint\">Ela está em "+used+" lançamento(s). Mova para outra categoria para não perder o histórico.</p>"+
+      field("Mover lançamentos para",'<select id="catMoveTo">'+opts.map(function(n){return "<option>"+esc(n)+"</option>"}).join("")+"</select>")+
+      '<div class="modal-actions"><button class="btn btn-ghost" id="catMoveCancel">Voltar</button>'+
+      '<button class="btn btn-danger" id="catMoveSave">Mover e excluir</button></div>');
+    $("#catMoveCancel").onclick=closeModal;
+    $("#catMoveSave").onclick=function(){
+      var r=deleteCategory(existing,$("#catMoveTo").value);
+      if(r.error)return toast(r.error);
+      save();closeModal();render();toast("Lançamentos movidos e categoria excluída.");
+    };
+  };
+}
 function emptyDB(){
   return {
     accounts:[{id:"conta-principal",name:"Conta principal",initial:0},{id:"dinheiro",name:"Dinheiro",initial:0}],
     cards:[],txs:[],recurring:[],goals:[],
-    learned:{},deletedOccurrences:[],lastBackupAt:null,prefs:{notify2days:false,hideBalance:false,theme:"system"}
+    learned:{},categories:[],deletedOccurrences:[],lastBackupAt:null,prefs:{notify2days:false,hideBalance:false,theme:"system"}
   };
 }
 var db=loadDB();
@@ -1616,6 +1706,12 @@ function viewAjustes(){
   [["light","☀ Claro"],["dark","☾ Escuro"],["system","◐ Sistema"]].map(function(o){
     return '<button type="button" data-theme-choice="'+o[0]+'" class="'+(tc===o[0]?"active":"")+'" aria-pressed="'+(tc===o[0])+'">'+o[1]+"</button>";
   }).join("")+"</div></div>"+
+  '<div class="box"><h3>Minhas categorias</h3><p style="color:var(--muted);line-height:1.6;margin-bottom:14px">Crie categorias suas de despesa e receita, com cor e ícone. As padrão continuam. Excluir categoria em uso pede para onde mover os lançamentos.</p>'+
+  (customCategories().length?'<div class="list">'+customCategories().map(function(c){
+    return '<div class="row"><span class="dot" style="background:'+(c.color||"var(--green)")+'"></span><div class="grow"><div class="t">'+(c.icon?c.icon+" ":"")+esc(c.name)+'</div><div class="s">'+(c.type==="ambas"?"Despesa e receita":c.type==="receita"?"Receita":"Despesa")+" · "+categoryInUse(c.name)+' lançamento(s)</div></div>'+
+    '<button class="pay-btn" data-edit-category="'+c.id+'">Editar</button></div>';
+  }).join("")+"</div>":'<div class="empty"><b>Nenhuma categoria sua ainda</b>As padrão já estão valendo.</div>')+
+  '<button class="btn btn-green btn-sm" id="addCategory" style="margin-top:12px">+ Nova categoria</button></div>'+
   backupCardHTML()+
   '<div class="box"><p style="color:var(--muted);line-height:1.65">Seus lançamentos ficam somente neste navegador, sem login e sem servidor. Restaurar <b>substitui</b> os dados atuais deste aparelho pelos do arquivo.</p></div>'+
   '<div class="box"><h3>Instalar no celular</h3>'+
@@ -1638,6 +1734,9 @@ function bindView(main){
    ["#addRecurring",function(){openRecurringForm()}],["#addRecurring2",function(){openRecurringForm()}],
    ["#addGoal",function(){openGoalForm()}],["#addGoal2",function(){openGoalForm()}]
   ].forEach(function(pair){var el=$(pair[0],main);if(el)el.onclick=pair[1]});
+  var ac=$("#addCategory",main);if(ac)ac.onclick=function(){openCategoryForm(null)};
+  $$("[data-edit-category]",main).forEach(function(b){b.onclick=function(){
+    openCategoryForm(customCategories().filter(function(c){return c.id===b.dataset.editCategory})[0])}});
   $$("[data-adjust-account]",main).forEach(function(b){b.onclick=function(){openAdjustment(null,b.dataset.adjustAccount)}});
   $$("[data-edit-account]",main).forEach(function(b){b.onclick=function(){openAccountForm(accountById(b.dataset.editAccount))}});
   $$("[data-edit-card]",main).forEach(function(b){b.onclick=function(){openCardForm(cardById(b.dataset.editCard))}});
@@ -1882,8 +1981,8 @@ function confirmModal(title,text,okLabel,onOk,danger){
   $("#cfYes").onclick=function(){closeModal();onOk()};
 }
 function field(label,inner){return '<div class="field"><label>'+label+"</label>"+inner+"</div>"}
-function categoryOptions(sel){
-  return CATEGORIES.map(function(c){return '<option'+(c===sel?" selected":"")+">"+esc(c)+"</option>"}).join("");
+function categoryOptions(sel,type){
+  return categoriesFor(type||"despesa").map(function(c){return '<option'+(c===sel?" selected":"")+">"+esc(c)+"</option>"}).join("");
 }
 function whereOptions(selAccount,selCard){
   var h='<optgroup label="Contas">'+db.accounts.map(function(a){
@@ -1922,7 +2021,7 @@ function openTxForm(tx,presetType,prefill){
     field("Valor",'<div class="amount-wrap"><span>R$</span><input id="fAmount" inputmode="decimal" placeholder="0,00" value="'+(t.amount?moneyInput(t.amount):"")+'" aria-label="Valor em reais"></div>')+
     field("Descrição",'<input id="fDesc" placeholder="Ex.: Mercado, salário, aluguel" value="'+esc(t.desc)+'">')+
     '<div class="field"><label>Categoria</label><div class="cat-chips" id="catChips">'+
-      CATEGORIES.map(function(c){return '<button type="button" class="cat-chip'+(c===cat?" active":"")+'" data-cat="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(c)+"</button>"}).join("")+
+      categoriesFor(type).map(function(c){var m=categoryMeta(c);return '<button type="button" class="cat-chip'+(c===cat?" active":"")+'" data-cat="'+esc(c)+'" aria-pressed="'+(c===cat)+'"'+(m.color?' style="border-color:'+m.color+'"':"")+'>'+(m.icon?m.icon+" ":"")+esc(c)+"</button>"}).join("")+
     "</div></div>"+
     '<div class="field-row">'+
       field("Data",'<input id="fDate" type="date" value="'+t.date+'">')+
@@ -2435,7 +2534,7 @@ function confirmPix(p,rawText){
     '<div class="switch-row"><div class="grow">Já paguei<small>Ligue só se o Pix já saiu da conta. Desligado fica pendente e não mexe no saldo.</small></div>'+
     '<label class="switch"><input type="checkbox" id="pPaid"><i></i></label></div>'+
     '<div class="field"><label>Categoria</label><div class="cat-chips" id="pCatChips">'+
-      CATEGORIES.map(function(c){return '<button type="button" class="cat-chip'+(c===suggested?" active":"")+'" data-cat="'+esc(c)+'" aria-pressed="'+(c===suggested)+'">'+esc(c)+"</button>"}).join("")+
+      categoriesFor("despesa").map(function(c){var m=categoryMeta(c);return '<button type="button" class="cat-chip'+(c===suggested?" active":"")+'" data-cat="'+esc(c)+'" aria-pressed="'+(c===suggested)+'"'+(m.color?' style="border-color:'+m.color+'"':"")+'>'+(m.icon?m.icon+" ":"")+esc(c)+"</button>"}).join("")+
     "</div></div>"+
     '<div class="modal-actions"><button class="btn btn-ghost" id="pCancel">Corrigir / cancelar</button>'+
     '<button class="btn btn-green" id="pSave">Confirmar e lançar</button></div>');
