@@ -1110,6 +1110,14 @@ button.v17-flow-item:focus-visible{outline:3px solid var(--green);outline-offset
 .cat-new-panel{margin-top:10px;padding:12px;border:1px dashed var(--border);border-radius:14px;background:var(--surface2)}
 .cat-new-panel .field{margin-bottom:10px}
 .cat-new-panel .modal-actions{margin-top:4px}
+
+.home-cal-btn{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface);color:var(--green-d);display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease,transform .1s ease}
+.home-cal-btn:active{background:var(--surface2);transform:scale(.96)}
+.home-cal-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.v17-top{align-items:center}
+@media(prefers-reduced-motion:reduce){.home-cal-btn{transition:none}.home-cal-btn:active{transform:none}}
 </style>
 </head>
 <body>
@@ -1949,7 +1957,7 @@ function viewInicio(){
   var bankIc='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7M5 10v9M10 10v9M14 10v9M19 10v9M3 21h18"/></svg>';
   var h='<div class="v3-home v17-home">';
   /* topo: mês com setinha, seletor flutuante e deslize (monthNavHTML) */
-  h+='<div class="v3-top v17-top">'+monthNavHTML()+"</div>";
+  h+='<div class="v3-top v17-top">'+monthNavHTML()+'<button type="button" class="home-cal-btn" data-open-calendar aria-label="Abrir calendário financeiro" title="Calendário financeiro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div>';
   /* saldo em contas + olho + receitas/despesas confirmadas do mês */
   h+='<section class="v17-hero" aria-label="Saldo em contas e movimento do mês">'+
     '<span class="v17-hero-label">Saldo em contas</span>'+
@@ -2704,7 +2712,7 @@ function openHelp(){
    ["💾 Backup e restaurar","Em Ajustes, Baixar backup guarda um arquivo com tudo. Restaurar substitui os dados deste aparelho pelos do arquivo (confirme antes). Trocar de celular = baixar o backup num e restaurar no outro."],
    ["🎚️ Orçamento por categoria","Em Mais opções > Orçamento, defina um limite mensal para Alimentação, Transporte etc. O app mostra gasto confirmado, pendente/comprometido e quanto resta; avisa ao chegar no percentual escolhido e ao passar do limite."],
    ["🗓️ Mês e ano","No topo fica só o mês (ex.: Janeiro ▾). Toque nele para abrir a caixinha: o ano fica em cima, com setas para passar o ano, e os meses em JAN. FEV. MAR. Toque num mês para ir direto, CANCELAR fecha sem mudar e MÊS ATUAL volta para hoje. Dá para deslizar: na barra do mês, deslizar passa o mês anterior/próximo; dentro da caixinha, deslizar passa o ano. Vale para Início, Lançamentos, Relatórios e Calendário. Naquele mês você edita, paga/recebe (inclusive parcial), exclui com confirmação e lança novo já com data daquele mês. Chips Pendentes/Vencidos/Hoje/Próximos cruzam os meses para nenhuma conta vencida sumir."],
-   ["📅 Calendário financeiro","Em Mais opções > Calendário, veja por dia o que entrou/saiu confirmado e o que vence. Toque num dia para ver os lançamentos dele."],
+   ["📅 Calendário financeiro","Toque no ícone de calendário no topo do Início (ou em Mais opções > Calendário) e veja por dia o que entrou/saiu confirmado e o que vence. Toque num dia para ver os lançamentos dele."],
    ["🧳 Viagens e projetos","Crie um projeto em Mais opções e escolha ele ao lançar. Dá para ver total gasto, confirmado, pendente e quanto falta para o teto da viagem/projeto."],
    ["📎 Comprovante e 🔐 PIN","Ao lançar ou editar, anexe uma foto do comprovante (fica só neste aparelho e entra no backup). Em Mais opções > PIN do app você pode travar a abertura; guarde o PIN, pois sem ele não há recuperação pelo servidor."],
    ["🔒 Privacidade","Sem login, sem servidor e sem anúncios: lançamentos, fila de confirmação e categorias ficam só neste aparelho. A leitura de notificações/SMS é opcional, só dos bancos que você escolher, e dá para desligar tudo em Ajustes."]
@@ -3084,7 +3092,7 @@ function bindView(main){
   [["#txAccount","txAccount"],["#txProject","txProject"],["#txStatus","txStatus"],["#txCategory","txCategory"]].forEach(function(pair){var el=$(pair[0],main);if(el)el.onchange=function(){ui[pair[1]]=el.value;render()}});
   $$("[data-view-attachment]",main).forEach(function(b){b.onclick=function(){viewAttachment(txById(b.dataset.viewAttachment))}});
   $$("[data-open-budgets]",main).forEach(function(b){b.onclick=function(){ui.tab="orcamentos";render()}});
-  $$("[data-open-calendar]",main).forEach(function(b){b.onclick=function(){ui.tab="calendario";render()}});
+  $$("[data-open-calendar]",main).forEach(function(b){b.onclick=function(){ui.tab="calendario";render();window.scrollTo(0,0)}});
   $$("[data-cal-day]",main).forEach(function(b){b.onclick=function(){ui.calendarDay=b.dataset.calDay;ui.month=monthOf(ui.calendarDay);render()}});
   $$("[data-edit-budget]",main).forEach(function(b){b.onclick=function(){openBudgetForm(budgetById(b.dataset.editBudget))}});
   var ab=$("#addBudget",main);if(ab)ab.onclick=function(){openBudgetForm(null)};
